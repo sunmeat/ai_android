@@ -98,6 +98,10 @@ const menu = document.querySelector("#menu");
 function showMenu(open) {
   sidebar.classList.toggle("is-open", open);
   menu.setAttribute("aria-expanded", String(open));
+  if (open) {
+    updateCurrentSection();
+    revealCurrentLink();
+  }
 }
 
 menu.addEventListener("click", () => showMenu(menu.getAttribute("aria-expanded") === "false"));
@@ -147,7 +151,7 @@ function updateRoute() {
   const android = routeForm.elements.device.value === "android";
   const play = routeForm.elements.goal.value === "play";
   const start = cloud
-    ? `Почни з ${routeLink("Android у Google AI Studio", 3)}. Для локальної збірки ${routeLink("експортуй ZIP", 4)} і відкрий у Studio.`
+    ? `Почни з ${routeLink("Android у Google AI Studio", 3)}. Для локальної збірки ${routeLink("склонуй репозиторій GitHub або відкрий ZIP у Studio", 4)}.`
     : `Встанови ${routeLink("Android Studio", 2)}, створи Empty Activity і дай агенту ${routeLink("промпт із розділу про перший проєкт", 3)}.`;
   const test = android
     ? `Перевір застосунок на ${routeLink("фізичному Android", 5)}.`
@@ -204,6 +208,7 @@ function updateSearch() {
   const query = normalize(search.value);
   searchView.hidden = !query;
   course.hidden = Boolean(query);
+  scheduleSectionUpdate();
   searchResults.replaceChildren();
   if (!query) {
     searchStatus.textContent = "";
@@ -229,20 +234,60 @@ searchForm.addEventListener("submit", (event) => {
   searchResults.querySelector("a")?.focus();
 });
 
-function currentSection() {
-  let target = document.getElementById(location.hash.slice(1));
-  if (target?.tagName === "DETAILS") {
-    target.open = true;
-    target = target.closest("article");
-  }
-  for (const link of sidebar.querySelectorAll("nav a")) {
-    if (target && link.hash === `#${target.id}`) {
-      link.setAttribute("aria-current", "location");
-    } else {
-      link.removeAttribute("aria-current");
-    }
+const sectionLinks = [...sidebar.querySelectorAll("nav a")].reverse().map((link) => ({
+  link,
+  section: document.getElementById(link.hash.slice(1)),
+}));
+let currentLink;
+let sectionFrame;
+
+function revealCurrentLink() {
+  if (!currentLink || !sidebar.clientHeight) return;
+  const item = currentLink.getBoundingClientRect();
+  const panel = sidebar.getBoundingClientRect();
+  const top = panel.top + sidebar.clientTop;
+  const bottom = top + sidebar.clientHeight;
+  if (item.top < top) {
+    sidebar.scrollTop += item.top - top;
+  } else if (item.bottom > bottom) {
+    sidebar.scrollTop += item.bottom - bottom;
   }
 }
+
+function updateCurrentSection() {
+  const root = document.documentElement;
+  const readingLine = Number.parseFloat(getComputedStyle(root).scrollPaddingTop) + 1;
+  const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= root.scrollHeight;
+  const visibleSection = atBottom ? sectionLinks[0] : sectionLinks.find(({ section }) =>
+    section.getBoundingClientRect().top <= readingLine
+  );
+  const nextLink = course.hidden ? undefined : visibleSection?.link;
+
+  if (nextLink === currentLink) return;
+  currentLink?.removeAttribute("aria-current");
+  currentLink = nextLink;
+  currentLink?.setAttribute("aria-current", "location");
+  revealCurrentLink();
+}
+
+function scheduleSectionUpdate() {
+  if (sectionFrame) return;
+  sectionFrame = requestAnimationFrame(() => {
+    sectionFrame = undefined;
+    updateCurrentSection();
+  });
+}
+
+function openLinkedDetails() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.tagName === "DETAILS") target.open = true;
+  scheduleSectionUpdate();
+}
+
+window.addEventListener("scroll", scheduleSectionUpdate, { passive: true });
+window.addEventListener("resize", scheduleSectionUpdate);
+window.addEventListener("pageshow", openLinkedDetails);
+course.addEventListener("toggle", scheduleSectionUpdate, true);
 
 function resetSearch() {
   if (search.value) {
@@ -253,7 +298,7 @@ function resetSearch() {
 
 window.addEventListener("hashchange", () => {
   resetSearch();
-  currentSection();
+  openLinkedDetails();
 });
 document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href^="#"]');
@@ -276,4 +321,4 @@ document.addEventListener("click", (event) => {
     requestAnimationFrame(() => focusTarget.focus({ preventScroll: true }));
   }
 });
-currentSection();
+openLinkedDetails();

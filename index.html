@@ -10,8 +10,8 @@
   <meta property="og:url" content="https://sunmeat.github.io/ai_android/">
   <link rel="canonical" href="https://sunmeat.github.io/ai_android/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/app.js" defer></script>
+  <link rel="stylesheet" href="assets/styles.css?v=2">
+  <script src="assets/app.js?v=2" defer></script>
   <title>Android AI Lab — від промпту до Google Play</title>
 </head>
 <body>
@@ -41,7 +41,7 @@
 <a href="#lesson-1" data-index="1"><span class="nav-number">01</span><span>Ідея та маршрут</span></a>
 <a href="#lesson-2" data-index="2"><span class="nav-number">02</span><span>Встановлення Android Studio</span></a>
 <a href="#lesson-3" data-index="3"><span class="nav-number">03</span><span>Перший проєкт в AI Studio</span></a>
-<a href="#lesson-4" data-index="4"><span class="nav-number">04</span><span>Експорт ZIP та GitHub</span></a>
+<a href="#lesson-4" data-index="4"><span class="nav-number">04</span><span>GitHub, клонування та ZIP</span></a>
 <h2>Запуск і тести</h2>
 <a href="#lesson-5" data-index="5"><span class="nav-number">05</span><span>Реальний телефон або планшет</span></a>
 <a href="#lesson-6" data-index="6"><span class="nav-number">06</span><span>Емулятор для власників iPhone</span></a>
@@ -138,16 +138,29 @@
   <label class="donebox"><input type="checkbox" data-done="3"> Розділ пройдено</label>
 </article>
 <article id="lesson-4" class="lesson" aria-labelledby="title-4">
-  <header class="lesson-header"><span class="lesson-number">04</span><h2 id="title-4">Експорт ZIP та GitHub</h2><a class="anchor" href="#lesson-4" aria-label="Посилання на розділ 4">#</a></header>
-  <p>ZIP переносить знімок вихідного коду. Git зберігає історію, а GitHub дає віддалену копію та спільний доступ.</p>
-<ol><li>В Android-проєкті AI Studio вибери <b>Export → Download as .zip file</b> (завантажити вихідний код). Розпакуй архів в окрему папку. Знайди рівень із <code>settings.gradle.kts</code> або <code>settings.gradle</code>, <code>gradlew</code>, <code>gradle/wrapper</code> і модулем <code>app</code>.</li><li>У Studio натисни <b>Open</b> і вибери цей корінь. Дочекайся Gradle Sync або запусти <b>File → Sync Project with Gradle Files</b>. Перша синхронізація завантажує залежності. Якщо не видно модуля <code>app</code>, перевір рівень папки. Якщо бракує SDK або JDK, повернися до <a href="#lesson-2">налаштування</a>.</li><li>Створи в GitHub репозиторій звичним способом. Для готового локального проєкту залиш його порожнім: не додавай README, ліцензію чи шаблон .gitignore під час створення. У Studio відкрий <b>VCS → Enable Version Control Integration → Git</b>. Перевір <code>.gitignore</code>: <code>local.properties</code>, <code>.gradle/</code>, <code>**/build/</code>, <code>*.jks</code>, <code>*.keystore</code>, <code>keystore.properties</code>, <code>.env</code>. Gradle Wrapper і сценарії збірки мають бути в репозиторії.</li><li>Відкрий <b>View → Tool Windows → Commit</b>, вибери файли, переглянь зміни, введи коротку назву («Перший запуск Моїх справ») і натисни <b>Commit</b>. Так ти зберігаєш знімок на своєму комп’ютері. У <b>Git → Manage Remotes</b> додай HTTPS-адресу GitHub як <code>origin</code>. Натисни <b>Git → Push</b>, увійди за підказкою Studio й відкрий GitHub для перевірки файлів і коміту. Якщо GitHub відхилив push через наявну історію, звір гілки й інтегруй зміни без примусового перезапису.</li><li>На іншому ПК відкрий GitHub → <b>Code → HTTPS</b>, скопіюй URL. У Studio вибери <b>Clone Repository / Get from VCS</b>, встав URL, вибери нову папку й натисни <b>Clone</b>. Успіх — Studio відкриває той самий проєкт і проходить Sync.</li></ol>
-<p><strong>Стан на 04.12.2026.</strong> Прямого GitHub-експорту для Android немає в офіційній документації. Замість кнопки, знайомої з вебпроєктів AI Studio, використовуй маршрут ZIP → Android Studio → Commit → Push.</p>
+  <header class="lesson-header"><span class="lesson-number">04</span><h2 id="title-4">GitHub, клонування та ZIP</h2><a class="anchor" href="#lesson-4" aria-label="Посилання на розділ 4">#</a></header>
+  <p>Щоб продовжити роботу в Android Studio, спершу отримай вихідний код. Якщо він уже на GitHub, одразу переходь до <a href="#clone-android-studio">клонування</a>. Для проєктів без <b>GitHub sync</b> скористайся <a href="#export-android-zip">експортом ZIP</a>.</p>
+  <h3 id="aistudio-github">Опублікуй код з AI Studio в GitHub</h3>
+  <ol>
+    <li>Якщо у твоєму проєкті є вкладка <b>GitHub</b>, відкрий її, вибери акаунт у <b>GitHub account</b> і натисни <b>Create new repository</b>. Підтвердь доступ, якщо AI Studio його запитає. Для вже підключеного проєкту відкрий наявний репозиторій.</li>
+    <li>На GitHub натисни <b>Code</b> і перевір вміст. У нативному Android-проєкті знайди <code>settings.gradle.kts</code> або <code>settings.gradle</code>, файли Gradle Wrapper та модуль <code>app</code> з <code>AndroidManifest.xml</code>. Якщо в репозиторії вебпроєкт із <code>package.json</code> і без модуля Android, повернися в AI Studio, вибери платформу <b>Android</b> та створи нативний проєкт.</li>
+  </ol>
+  <p>Загальна документація AI Studio описує <b>GitHub sync</b>, а Android-довідка станом на 04.12.2026 усе ще вказує ZIP-експорт. Орієнтуйся на кнопки у своєму проєкті та перевір, які файли фактично з’явилися на GitHub.</p>
+  <h3 id="clone-android-studio">Як клонувати репозиторій в Android Studio</h3>
+  <ol>
+    <li>У своєму репозиторії на GitHub натисни <b>Code → HTTPS</b> і скопіюй URL. Для приватного репозиторію увійди в Android Studio під акаунтом, який має доступ.</li>
+    <li>На стартовому екрані Android Studio натисни <b>Clone Repository / Get from VCS</b>. Якщо вже відкрито інший проєкт, скористайся <b>File → New → Project from Version Control</b> або <b>Git → Clone</b>, залежно від версії Studio.</li>
+    <li>Вибери <b>Git</b>, встав адресу в поле <b>URL</b>, у <b>Directory</b> вибери нову папку та натисни <b>Clone</b>. Якщо Studio просить підтвердити довіру, натисни <b>Trust Project</b> для репозиторію, який ти перевірив. Якщо корінь Gradle лежить у підпапці, відкрий її через <b>File → Open</b>.</li>
+    <li>Дочекайся <b>Gradle Sync</b>. Якщо синхронізація не запустилась, вибери <b>File → Sync Project with Gradle Files</b>. Для помилок доступу звір URL і акаунт, для помилок Gradle перевір перше повідомлення у <b>Build</b> та <a href="#lesson-2">налаштування SDK і JDK</a>. Коли з’явиться модуль <code>app</code>, вибери емулятор або телефон і натисни <b>Run</b>.</li>
+  </ol>
+  <h3 id="export-android-zip">Експорт ZIP і перший Push</h3>
+  <ol><li>В Android-проєкті AI Studio вибери <b>Export → Download as .zip file</b> (завантажити вихідний код). Розпакуй архів в окрему папку. Знайди рівень із <code>settings.gradle.kts</code> або <code>settings.gradle</code>, <code>gradlew</code>, <code>gradle/wrapper</code> і модулем <code>app</code>.</li><li>У Studio натисни <b>Open</b> і вибери цей корінь. Дочекайся Gradle Sync або запусти <b>File → Sync Project with Gradle Files</b>. Перша синхронізація завантажує залежності. Якщо не видно модуля <code>app</code>, перевір рівень папки. Якщо бракує SDK або JDK, повернися до <a href="#lesson-2">налаштування</a>.</li><li>Створи в GitHub репозиторій звичним способом. Для готового локального проєкту залиш його порожнім: не додавай README, ліцензію чи шаблон .gitignore під час створення. У Studio відкрий <b>VCS → Enable Version Control Integration → Git</b>. Перевір <code>.gitignore</code>: <code>local.properties</code>, <code>.gradle/</code>, <code>**/build/</code>, <code>*.jks</code>, <code>*.keystore</code>, <code>keystore.properties</code>, <code>.env</code>. Gradle Wrapper і сценарії збірки мають бути в репозиторії.</li><li>Відкрий <b>View → Tool Windows → Commit</b>, вибери файли, переглянь зміни, введи коротку назву («Перший запуск Моїх справ») і натисни <b>Commit</b>. Так ти зберігаєш знімок на своєму комп’ютері. У <b>Git → Manage Remotes</b> додай HTTPS-адресу GitHub як <code>origin</code>. Натисни <b>Git → Push</b>, увійди за підказкою Studio й відкрий GitHub для перевірки файлів і коміту. Якщо GitHub відхилив push через наявну історію, звір гілки й інтегруй зміни без примусового перезапису.</li></ol>
 
   <div class="prompt">
   <div class="prompt-head"><h3>Промпт до розділу 4</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 4">Копіювати</button></div>
   <pre>Перевір структуру ZIP-проєкту, Gradle Wrapper, .gitignore та скажи, яку папку відкрити. Не коміть local.properties, ключі або build.</pre>
 </div>
-  <p class="sources"><b>Джерела</b> <a href="https://aistudio.google.com/docs/aistudio-android#export-limitations">Android ZIP і обмеження</a> · <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">Створення репозиторію</a> · <a href="https://www.jetbrains.com/help/idea/set-up-a-git-repository.html">Налаштування Git у редакторі</a> · <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository">Клонування</a></p>
+  <p class="sources"><b>Джерела</b> <a href="https://aistudio.google.com/docs/aistudio-android#export-limitations">Android ZIP і обмеження</a> · <a href="https://aistudio.google.com/docs/aistudio-build-mode#github-integration">GitHub sync в AI Studio</a> · <a href="https://www.jetbrains.com/guide/tips/clone-from-github/">Клонування в IDE</a> · <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">Створення репозиторію</a> · <a href="https://www.jetbrains.com/help/idea/set-up-a-git-repository.html">Налаштування Git у редакторі</a> · <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository">Клонування</a></p>
   <label class="donebox"><input type="checkbox" data-done="4"> Розділ пройдено</label>
 </article>
 <article id="lesson-5" class="lesson" aria-labelledby="title-5">
@@ -177,7 +190,7 @@
 </article>
 <article id="lesson-7" class="lesson" aria-labelledby="title-7">
   <header class="lesson-header"><span class="lesson-number">07</span><h2 id="title-7">Оновлення коду через ZIP або Git</h2><a class="anchor" href="#lesson-7" aria-label="Посилання на розділ 7">#</a></header>
-  <ol><li>Збережи робочий стан через <b>Commit</b>. У старому проєкті перевір <b>Git → Log</b>, щоб бачити точку повернення.</li><li><b>Правки в AI Studio.</b> Попроси одну зміну, перевір Preview та розпакуй новий ZIP в іншу папку. Порівняй файли через <b>Compare Files</b> у Studio або засіб порівняння папок. Перенеси змінені вихідні файли й лише потрібні правки Gradle. Збережи свою <code>.git</code>, конфігурацію SDK, секрети та ключі в їхніх місцях.</li><li><b>Коміт агента в GitHub.</b> Підтвердь, що він у твоїй гілці, або об’єднай його PR. У Studio вибери <b>Git → Pull</b>, перевір <code>origin</code> і назву гілки. У <b>Git → Log</b> має з’явитися коміт агента.</li><li>У разі конфлікту відкрий вікно <b>Merge Conflicts → Merge</b>. Звір обидві версії, перевір підсумковий файл і завершуй злиття після Sync і тесту. Наприклад, якщо обидві версії змінюють заголовок списку, обери потрібний український текст, а незалежні зміни в інших рядках залиш. Якщо сумніваєшся, збережи копію правок і скасуй незавершене злиття. Уже опублікований коміт можна відкотити новим <b>Revert Commit</b> у Git Log.</li><li>Зроби <b>Sync → Run</b>, перевір старі справи й нову функцію. Для ZIP після перевірки виконай <b>Commit → Push</b>. У GitHub має бути видимий саме перевірений коміт.</li></ol>
+  <ol><li>Збережи робочий стан через <b>Commit</b>. У старому проєкті перевір <b>Git → Log</b>, щоб бачити точку повернення.</li><li><b>Правки в AI Studio через ZIP.</b> Якщо працюєш через архів, попроси одну зміну, перевір Preview та розпакуй новий ZIP в іншу папку. Порівняй файли через <b>Compare Files</b> у Studio або засіб порівняння папок. Перенеси змінені вихідні файли й лише потрібні правки Gradle. Збережи свою <code>.git</code>, конфігурацію SDK, секрети та ключі в їхніх місцях.</li><li><b>Зміни через GitHub.</b> Якщо користуєшся GitHub sync в AI Studio, надішли зміни з вкладки <b>GitHub</b> і перевір новий коміт у репозиторії. Якщо правки надійшли від іншого агента чи учасника, звір гілку або об’єднай його PR. У Studio вибери <b>Git → Pull</b>, перевір <code>origin</code> і назву гілки. У <b>Git → Log</b> має з’явитися коміт агента.</li><li>У разі конфлікту відкрий вікно <b>Merge Conflicts → Merge</b>. Звір обидві версії, перевір підсумковий файл і завершуй злиття після Sync і тесту. Наприклад, якщо обидві версії змінюють заголовок списку, обери потрібний український текст, а незалежні зміни в інших рядках залиш. Якщо сумніваєшся, збережи копію правок і скасуй незавершене злиття. Уже опублікований коміт можна відкотити новим <b>Revert Commit</b> у Git Log.</li><li>Зроби <b>Sync → Run</b>, перевір старі справи й нову функцію. Для ZIP після перевірки виконай <b>Commit → Push</b>. У GitHub має бути видимий саме перевірений коміт.</li></ol>
   <figure class="diagram"><img src="assets/zip-git.svg" alt="ZIP порівняй і перенеси, зміни з GitHub отримай через Pull. Потім Sync і Run" width="420" height="216" loading="lazy"><figcaption>Схема</figcaption></figure>
   <div class="prompt">
   <div class="prompt-head"><h3>Промпт до розділу 7</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 7">Копіювати</button></div>
@@ -410,7 +423,7 @@
 <li><a href="#lesson-1">Ідея та маршрут · промпт у розділі 1</a></li>
 <li><a href="#lesson-2">Встановлення Android Studio · промпт у розділі 2</a></li>
 <li><a href="#lesson-3">Перший проєкт в AI Studio · промпт у розділі 3</a></li>
-<li><a href="#lesson-4">Експорт ZIP та GitHub · промпт у розділі 4</a></li>
+<li><a href="#lesson-4">GitHub, клонування та ZIP · промпт у розділі 4</a></li>
 </ul></details>
 <details class="prompt-group" id="prompt-group-2"><summary>Зміни</summary>
 <div class="prompt">
@@ -538,7 +551,7 @@
 <details id="faq-4"><summary>Чи відкриється APK на iPhone?</summary><p>APK призначений для Android. На iPhone можна відкрити браузерний інтерфейс, якщо він доступний, а перевіряти APK слід на Android.</p></details>
 <details id="faq-5"><summary>Де знайти Android-режим AI Studio?</summary><p>У Build вибери Android у перемикачі платформи. Якщо режим недоступний, використай локальний шаблон Empty Activity та агента. <a href="#lesson-3">Альтернатива</a>.</p></details>
 <details id="faq-6"><summary>Чи працює ZIP як Git Pull?</summary><p>ZIP дає копію файлів на момент експорту. Pull отримує та інтегрує коміти з віддаленої гілки. <a href="#lesson-7">Процес змін</a>.</p></details>
-<details id="faq-7"><summary>Чи є прямий GitHub-експорт з Android-проєкту AI Studio?</summary><p>За Android-документацією, перевіреною 04.12.2026, доступний ZIP. <a href="https://aistudio.google.com/docs/aistudio-android#export-limitations">Обмеження експорту</a>.</p></details>
+<details id="faq-7"><summary>Чи є прямий GitHub-експорт з Android-проєкту AI Studio?</summary><p>Якщо у твоєму проєкті є <b>GitHub sync</b>, перевір, що GitHub отримав нативний Gradle-проєкт, і клонуй його в Studio. Якщо ця вкладка недоступна, завантаж ZIP. <a href="#lesson-4">Обидва способи</a>.</p></details>
 <details id="faq-8"><summary>Яку папку відкривати після ZIP?</summary><p>Ту, де є settings.gradle.kts або settings.gradle і Gradle Wrapper. <a href="#lesson-4">Відкриття проєкту</a>.</p></details>
 <details id="faq-9"><summary>Чому Gradle Sync не працює?</summary><p>Перевір першу помилку у Build, SDK, Gradle JDK, мережу та корінь проєкту. <a href="#lesson-8">Діагностика</a>.</p></details>
 <details id="faq-10"><summary>Чому телефон не видно в Studio?</summary><p>Перевір кабель передачі даних, USB debugging, RSA-підтвердження та драйвер на Windows. <a href="#lesson-5">Підключення</a>.</p></details>

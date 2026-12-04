@@ -147,7 +147,13 @@ progress::-webkit-progress-value { background: var(--green); }
 progress::-moz-progress-bar { background: var(--green); }
 .sidebar nav h2 { margin: 16px 8px 4px; font-size: .82rem; color: var(--muted); letter-spacing: .045em; text-transform: uppercase; }
 .sidebar nav a { display: flex; gap: 9px; align-items: baseline; min-height: 35px; padding: 7px 8px; border-radius: 8px; color: var(--ink); font-size: .875rem; line-height: 1.35; text-decoration: none; }
-.sidebar nav a:hover, .sidebar nav a[aria-current] { background: var(--nav-hover); color: var(--green); }
+.sidebar nav a:hover { background: var(--nav-hover); color: var(--green); }
+.sidebar nav a[aria-current="location"] {
+  background: var(--soft);
+  box-shadow: inset 3px 0 var(--green);
+  color: var(--green);
+  font-weight: 750;
+}
 .nav-number { flex: none; min-width: 19px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .sidebar nav a.done .nav-number { color: var(--green); font-weight: 800; }
 .sidebar nav a.done::after { content: "✓" / ""; margin-left: auto; color: var(--green); font-weight: 800; }
@@ -257,7 +263,7 @@ select { padding: 5px 8px; margin-top: 4px; }
   #menu { display: inline-flex; }
   #theme span { display: none; }
   .layout { display: block; padding-top: 14px; }
-  .sidebar { display: none; position: static; border: 1px solid var(--line); border-radius: 14px; margin: 0 0 14px; padding: 12px; background: var(--nav); max-height: min(55vh, 460px); }
+  .sidebar { display: none; position: fixed; inset: calc(var(--header-height) + 5px) 16px auto; z-index: 2; border: 1px solid var(--line); border-radius: 14px; margin: 0; padding: 12px; background: var(--nav); max-height: min(55vh, 460px); box-shadow: 0 12px 30px #101b1730; }
   .sidebar.is-open { display: block; }
   .progress-panel { margin-bottom: 8px; }
   .hero { min-height: 0; padding: 22px; }
