@@ -132,8 +132,23 @@
 
   <div class="prompt">
   <div class="prompt-head"><h3>Промпт до розділу 3</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 3">Копіювати</button></div>
-  <pre>Створи нативний Android-застосунок «Мої справи» на Kotlin і Jetpack Compose Material 3. Український інтерфейс, додавання, редагування, видалення, виконання справ, локальне збереження і темна тема. Без реєстрації, мережі, реклами та зайвих дозволів. Перевір збірку. Реалізуй збереження локально, наприклад через Room. Покажи, як перевірити додавання, редагування, видалення, позначення виконання та збереження після перезапуску.</pre>
+  <pre>Створи нативний Android-застосунок «Мої справи» на Kotlin і Jetpack Compose Material 3. Український інтерфейс, додавання, редагування, видалення, виконання справ, локальне збереження і темна тема. Без реєстрації, мережі, реклами та зайвих дозволів. Перевір збірку. Реалізуй збереження локально, наприклад через Room. Покажи, як перевірити додавання, редагування, видалення, позначення виконання та збереження після перезапуску. Підготуй проєкт для подальшого локального запуску в Android Studio: збережи хмарний debug-ключ, якщо він доступний, та передбач стандартний локальний debug-підпис за його відсутності. Не змінюй release-підпис. Перевір Gradle Wrapper та assembleDebug.</pre>
 </div>
+  <h3>Одразу готуй проєкт до Android Studio</h3>
+  <p>Додай цей універсальний промпт до свого першого запиту або надішли його перед експортом. AI Studio може обмежувати зміни службових файлів, тому після клонування все одно перевір збірку.</p>
+<div class="prompt" id="aistudio-local-prompt">
+  <div class="prompt-head"><h3>Підготовка до локального запуску</h3><button class="copy" type="button" aria-label="Копіювати: Підготовка до локального запуску">Копіювати</button></div>
+  <pre>Підготуй цей нативний Android-проєкт до експорту в GitHub або ZIP і подальшого запуску в локальній Android Studio на Windows, macOS та Linux.
+
+1. Збережи сумісність із хмарним Preview та Install on Device у Google AI Studio.
+2. У app/build.gradle.kts перевір debug-підпис: якщо спеціальний debug.keystore у корені існує, використовуй debugConfig від AI Studio; якщо ні — стандартний signingConfigs.getByName("debug"), який Android Gradle Plugin створює локально за потреби. Не змінюй release-підпис, applicationId і ключі публікації.
+3. Перевір повноту Gradle Wrapper: gradlew, gradlew.bat, gradle/wrapper/gradle-wrapper.jar і gradle-wrapper.properties. Не додавай абсолютні локальні шляхи. Збережи сумісні версії Gradle, AGP, SDK та JDK.
+4. Не публікуй .env, local.properties, *.keystore, *.jks або секрети. Додай безпечні шаблони налаштувань, якщо вони потрібні.
+5. Виконай assembleDebug, якщо середовище дозволяє. Окремо перевір сценарій чистого клону без хмарного debug.keystore, якщо це можливо без зміни хмарних ключів. Не стверджуй, що локальна збірка перевірена, якщо її не запускав.
+6. У README поясни, як відкрити корінь проєкту в Android Studio, виконати Gradle Sync і Run, які SDK/JDK потрібні та що робити з відсутніми конфігураціями.
+Якщо AI Studio не дозволяє змінити службові файли або експортує їх заново, покажи точний локальний патч після клонування. Не вимикай перевірку підпису.</pre>
+</div>
+  <p>Якщо після експорту з’явиться помилка підпису, скористайся <a href="#debug-keystore-fix">готовим виправленням</a>.</p>
   <p class="sources"><b>Джерела</b> <a href="https://aistudio.google.com/docs/aistudio-android">Android у Google AI Studio</a> · <a href="https://ai.google.dev/gemini-api/docs/aistudio-build-mode">Огляд Build</a></p>
   <label class="donebox"><input type="checkbox" data-done="3"> Розділ пройдено</label>
 </article>
@@ -153,6 +168,25 @@
     <li>Вибери <b>Git</b>, встав адресу в поле <b>URL</b>, у <b>Directory</b> вибери нову папку та натисни <b>Clone</b>. Якщо Studio просить підтвердити довіру, натисни <b>Trust Project</b> для репозиторію, який ти перевірив. Якщо корінь Gradle лежить у підпапці, відкрий її через <b>File → Open</b>.</li>
     <li>Дочекайся <b>Gradle Sync</b>. Якщо синхронізація не запустилась, вибери <b>File → Sync Project with Gradle Files</b>. Для помилок доступу звір URL і акаунт, для помилок Gradle перевір перше повідомлення у <b>Build</b> та <a href="#lesson-2">налаштування SDK і JDK</a>. Коли з’явиться модуль <code>app</code>, вибери емулятор або телефон і натисни <b>Run</b>.</li>
   </ol>
+  <h3 id="debug-keystore-fix">Помилка debug.keystore після клонування</h3>
+  <p>У реальному <a href="https://github.com/sunmeat/weather_google_ai_studio_test">тестовому проєкті погоди</a> з Google AI Studio під час Run виникла помилка:</p>
+  <pre>Execution failed for task ':app:validateSigningDebug'.
+Keystore file '…/debug.keystore' not found for signing config 'debugConfig'.</pre>
+  <p>AI Studio налаштувала власний debugConfig, але файл ключа не потрапив до GitHub. Це не помилка Kotlin. Залиш хмарну конфігурацію та додай автоматичний вибір стандартного локального debug-ключа.</p>
+  <ol><li>В Android Studio відкрий <b>Gradle Scripts → build.gradle.kts (Module :app)</b> або файл <code>app/build.gradle.kts</code>.</li><li>У блоці <code>buildTypes</code> знайди <code>debug</code> та заміни призначення signingConfig наведеним нижче варіантом. Інші налаштування debug залиш без змін.</li><li>Натисни <b>File → Sync Project with Gradle Files</b>, потім <b>Run</b>. Gradle створить стандартний локальний ключ, якщо його ще немає.</li></ol>
+  <pre><code>debug {
+    signingConfig = if (rootProject.file("debug.keystore").isFile) {
+        signingConfigs.getByName("debugConfig")
+    } else {
+        signingConfigs.getByName("debug")
+    }
+}</code></pre>
+  <p>Цей приклад підходить для шаблону AI Studio з наявним <code>debugConfig</code>. Якщо його немає, достатньо стандартного debug-підпису. Не додавай keystore в GitHub, не змінюй release-підпис. Якщо попередня копія застосунку підписана іншим ключем, Android не дозволить оновлення: використай той самий ключ або видали стару копію (це стирає її локальні дані).</p>
+  <div class="prompt">
+  <div class="prompt-head"><h3>Виправлення через ШІ</h3><button class="copy" type="button" aria-label="Копіювати: Виправлення через ШІ">Копіювати</button></div>
+  <pre>Виправ помилку :app:validateSigningDebug — Keystore file debug.keystore not found for signing config debugConfig після клонування з Google AI Studio. У app/build.gradle.kts залиш хмарний debugConfig, але використовуй його лише якщо rootProject.file("debug.keystore").isFile; інакше використовуй signingConfigs.getByName("debug"). Не змінюй release-підпис, applicationId, не коміть ключі. Виконай assembleDebug, якщо можливо, і чесно повідом результат.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://developer.android.com/studio/publish/app-signing#debug-mode">Стандартний debug-підпис</a> · <a href="https://github.com/sunmeat/weather_google_ai_studio_test/commit/1f69fc69b2a6bcdac4fb41b5f59a475156ebb2ab">Реальне виправлення в GitHub</a></p>
   <h3 id="export-android-zip">Експорт ZIP і перший Push</h3>
   <ol><li>В Android-проєкті AI Studio вибери <b>Export → Download as .zip file</b> (завантажити вихідний код). Розпакуй архів в окрему папку. Знайди рівень із <code>settings.gradle.kts</code> або <code>settings.gradle</code>, <code>gradlew</code>, <code>gradle/wrapper</code> і модулем <code>app</code>.</li><li>У Studio натисни <b>Open</b> і вибери цей корінь. Дочекайся Gradle Sync або запусти <b>File → Sync Project with Gradle Files</b>. Перша синхронізація завантажує залежності. Якщо не видно модуля <code>app</code>, перевір рівень папки. Якщо бракує SDK або JDK, повернися до <a href="#lesson-2">налаштування</a>.</li><li>Створи в GitHub репозиторій звичним способом. Для готового локального проєкту залиш його порожнім: не додавай README, ліцензію чи шаблон .gitignore під час створення. У Studio відкрий <b>VCS → Enable Version Control Integration → Git</b>. Перевір <code>.gitignore</code>: <code>local.properties</code>, <code>.gradle/</code>, <code>**/build/</code>, <code>*.jks</code>, <code>*.keystore</code>, <code>keystore.properties</code>, <code>.env</code>. Gradle Wrapper і сценарії збірки мають бути в репозиторії.</li><li>Відкрий <b>View → Tool Windows → Commit</b>, вибери файли, переглянь зміни, введи коротку назву («Перший запуск Моїх справ») і натисни <b>Commit</b>. Так ти зберігаєш знімок на своєму комп’ютері. У <b>Git → Manage Remotes</b> додай HTTPS-адресу GitHub як <code>origin</code>. Натисни <b>Git → Push</b>, увійди за підказкою Studio й відкрий GitHub для перевірки файлів і коміту. Якщо GitHub відхилив push через наявну історію, звір гілки й інтегруй зміни без примусового перезапису.</li></ol>
 
@@ -203,7 +237,7 @@
   <header class="lesson-header"><span class="lesson-number">08</span><h2 id="title-8">Помилки та Logcat</h2><a class="anchor" href="#lesson-8" aria-label="Посилання на розділ 8">#</a></header>
   <p>У <b>Build</b> видно, чому код не зібрався. У <b>Logcat</b> видно, що відбулося після запуску застосунку. Відтворюй збій після кожного мінімального виправлення.</p>
 <ol><li>Для збірки відкрий <b>View → Tool Windows → Build</b> і знайди першу змістовну помилку, файл та рядок.</li><li>Для падіння відкрий <b>View → Tool Windows → Logcat</b>, вибери потрібний пристрій, введи <code>package:mine is:crash</code> і повтори дію. Знайди <code>FATAL EXCEPTION</code>, відповідний <code>Caused by</code> і перший рядок зі своїм пакетом.</li><li>Запиши кроки, очікуваний і фактичний результат, модель/API, версію та кілька релевантних рядків. Вилучи токени, e-mail, особисті дані, шляхи з іменами та ключі перед надсиланням ШІ.</li></ol>
-<table><thead><tr><th scope="col">Симптом</th><th scope="col">Що перевірити</th><th scope="col">Ознака виправлення</th></tr></thead><tbody><tr><td>SDK location not found</td><td>Шлях SDK у Studio, корінь Gradle-проєкту</td><td>Sync успішний</td></tr><tr><td>Unsupported class file / Java version</td><td>Gradle JDK і сумісність із Gradle Wrapper та AGP</td><td>Gradle виконує збірку</td></tr><tr><td>adb unauthorized</td><td>Дозвіл RSA на розблокованому телефоні</td><td><code>adb devices</code> показує <code>device</code></td></tr><tr><td>INSTALL_FAILED_UPDATE_INCOMPATIBLE</td><td>Однаковий пакет з іншим підписом</td><td>Встановлення підписано сумісним ключем. Видалення старої копії стирає її дані</td></tr><tr><td>FATAL EXCEPTION</td><td>Причина і рядок застосунку в Logcat</td><td>Ті самі дії більше не спричиняють падіння</td></tr></tbody></table>
+<table><thead><tr><th scope="col">Симптом</th><th scope="col">Що перевірити</th><th scope="col">Ознака виправлення</th></tr></thead><tbody><tr><td>validateSigningDebug / debug.keystore not found</td><td><a href="#debug-keystore-fix">Автоматичний вибір debug-підпису</a></td><td>assembleDebug успішний без хмарного ключа</td></tr><tr><td>SDK location not found</td><td>Шлях SDK у Studio, корінь Gradle-проєкту</td><td>Sync успішний</td></tr><tr><td>Unsupported class file / Java version</td><td>Gradle JDK і сумісність із Gradle Wrapper та AGP</td><td>Gradle виконує збірку</td></tr><tr><td>adb unauthorized</td><td>Дозвіл RSA на розблокованому телефоні</td><td><code>adb devices</code> показує <code>device</code></td></tr><tr><td>INSTALL_FAILED_UPDATE_INCOMPATIBLE</td><td>Однаковий пакет з іншим підписом</td><td>Встановлення підписано сумісним ключем. Видалення старої копії стирає її дані</td></tr><tr><td>FATAL EXCEPTION</td><td>Причина і рядок застосунку в Logcat</td><td>Ті самі дії більше не спричиняють падіння</td></tr></tbody></table>
   <figure class="diagram"><img src="assets/logcat.svg" alt="Logcat: фільтр падінь, причина, рядок застосунку" width="420" height="216" loading="lazy"><figcaption>Схема</figcaption></figure>
   <div class="prompt">
   <div class="prompt-head"><h3>Промпт до розділу 8</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 8">Копіювати</button></div>
@@ -423,6 +457,8 @@
 <li><a href="#lesson-1">Ідея та маршрут · промпт у розділі 1</a></li>
 <li><a href="#lesson-2">Встановлення Android Studio · промпт у розділі 2</a></li>
 <li><a href="#lesson-3">Перший проєкт в AI Studio · промпт у розділі 3</a></li>
+<li><a href="#aistudio-local-prompt">Універсальний промпт: підготовка до Android Studio</a></li>
+<li><a href="#debug-keystore-fix">Виправлення debug.keystore після експорту</a></li>
 <li><a href="#lesson-4">GitHub, клонування та ZIP · промпт у розділі 4</a></li>
 </ul></details>
 <details class="prompt-group" id="prompt-group-2"><summary>Зміни</summary>
@@ -554,6 +590,7 @@
 <details id="faq-7"><summary>Чи є прямий GitHub-експорт з Android-проєкту AI Studio?</summary><p>Якщо у твоєму проєкті є <b>GitHub sync</b>, перевір, що GitHub отримав нативний Gradle-проєкт, і клонуй його в Studio. Якщо ця вкладка недоступна, завантаж ZIP. <a href="#lesson-4">Обидва способи</a>.</p></details>
 <details id="faq-8"><summary>Яку папку відкривати після ZIP?</summary><p>Ту, де є settings.gradle.kts або settings.gradle і Gradle Wrapper. <a href="#lesson-4">Відкриття проєкту</a>.</p></details>
 <details id="faq-9"><summary>Чому Gradle Sync не працює?</summary><p>Перевір першу помилку у Build, SDK, Gradle JDK, мережу та корінь проєкту. <a href="#lesson-8">Діагностика</a>.</p></details>
+<details id="faq-debug-keystore"><summary>Чому AI Studio працює, а після клонування немає debug.keystore?</summary><p>Хмарний ключ не був експортований. Збережи debugConfig для AI Studio та використовуй стандартний debug-підпис локально за відсутності файлу. <a href="#debug-keystore-fix">Покрокове виправлення і промпт</a>.</p></details>
 <details id="faq-10"><summary>Чому телефон не видно в Studio?</summary><p>Перевір кабель передачі даних, USB debugging, RSA-підтвердження та драйвер на Windows. <a href="#lesson-5">Підключення</a>.</p></details>
 <details id="faq-11"><summary>Що означає unauthorized у adb?</summary><p>Пристрій видно, але він ще не підтвердив довіру до цього комп’ютера. Розблокуй його та підтвердь RSA.</p></details>
 <details id="faq-12"><summary>Де шукати помилку після натискання кнопки?</summary><p>У Logcat вибери пристрій і відфільтруй <code>package:mine is:crash</code>. <a href="#lesson-8">Порядок дій</a>.</p></details>
