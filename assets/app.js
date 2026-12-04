@@ -94,6 +94,24 @@ applyTheme();
 
 const sidebar = document.querySelector("#sidebar");
 const menu = document.querySelector("#menu");
+const mobileLayout = matchMedia("(max-width: 760px)");
+
+for (const table of document.querySelectorAll("main table")) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "table-scroll";
+  const article = table.closest("article");
+  if (article) {
+    wrapper.setAttribute("role", "region");
+    wrapper.setAttribute("aria-label", table.caption?.textContent || article.querySelector("h2")?.textContent || "Таблиця");
+  }
+  table.before(wrapper);
+  wrapper.append(table);
+  const measure = () => {
+    if (wrapper.scrollWidth > wrapper.clientWidth) wrapper.tabIndex = 0;
+    else wrapper.removeAttribute("tabindex");
+  };
+  new ResizeObserver(measure).observe(wrapper);
+}
 
 function showMenu(open) {
   sidebar.classList.toggle("is-open", open);
@@ -105,6 +123,15 @@ function showMenu(open) {
 }
 
 menu.addEventListener("click", () => showMenu(menu.getAttribute("aria-expanded") === "false"));
+mobileLayout.addEventListener("change", () => showMenu(false));
+document.addEventListener("pointerdown", event => {
+  if (sidebar.classList.contains("is-open") && !sidebar.contains(event.target) && !menu.contains(event.target)) {
+    showMenu(false);
+  }
+});
+menu.addEventListener("keydown", event => {
+  if (event.key === "Escape" && sidebar.classList.contains("is-open")) showMenu(false);
+});
 sidebar.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && sidebar.classList.contains("is-open")) {
     showMenu(false);
@@ -234,7 +261,7 @@ searchForm.addEventListener("submit", (event) => {
   searchResults.querySelector("a")?.focus();
 });
 
-const sectionLinks = [...sidebar.querySelectorAll("nav a")].reverse().map((link) => ({
+const sectionLinks = [...sidebar.querySelectorAll('nav a[href^="#"]')].reverse().map((link) => ({
   link,
   section: document.getElementById(link.hash.slice(1)),
 }));

@@ -2,7 +2,7 @@
 
 Україномовний практикум зі створення Android-застосунку за допомогою ШІ. У 18 розділах студенти створюють офлайн-застосунок «Мої справи», тестують його, готують APK/AAB та проходять шлях публікації. Матеріали розраховані на людей, які вже користуються GitHub і Google AI Studio та вперше відкривають Android Studio. Для вправ із Git достатньо її графічного інтерфейсу.
 
-[Відкрити курс на GitHub Pages](https://sunmeat.github.io/ai_android/)
+[Відкрити Android AI Lab](https://sunmeat.github.io/ai_android/) · [Windows AI Lab](https://sunmeat.github.io/ai_windows/) · [Firebase AI Lab](https://sunmeat.github.io/ai_android/firebase/)
 
 ## Локальний запуск
 
@@ -20,6 +20,7 @@ python3 -m http.server 4173
 - `assets/styles.css` містить теми, адаптивну верстку та стилі фокусу.
 - `assets/app.js` забезпечує пошук, навігацію, тему, прогрес, чекліст, копіювання та вибір маршруту.
 - `assets/favicon.svg`, `assets/phone.svg` і п’ять навчальних SVG у `assets/` є власними схематичними ілюстраціями.
+- `firebase/` — окрема лабораторія Firebase і Vercel, яку публікує той самий GitHub Pages workflow із гілки `main`.
 - `.nojekyll` вмикає обслуговування статичних файлів GitHub Pages без Jekyll.
 
 Сайт не має залежностей, етапу компіляції чи бекенду. Тема й позначки зберігаються у браузері. Зовнішні сервіси використовуються тільки за посиланнями для проходження відповідних вправ.
