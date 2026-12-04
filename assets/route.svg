@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 216" width="420" height="216">
+<rect width="420" height="216" rx="18" fill="#18392d"/>
+<g fill="none" stroke="#bafa7b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M200 49h20m-5-5 5 5-5 5M308 81v14H112v24m-5-5 5 5 5-5M200 157h20m-5-5 5 5-5 5"/></g>
+<rect x="24" y="18" width="176" height="62" rx="12" fill="#264e3e" stroke="#78a38a"/>
+<g text-anchor="middle" font-family="system-ui,sans-serif" fill="#f0faeb">
+<text x="112" y="45" font-size="19" font-weight="700">Ідея</text>
+<text x="112" y="66" font-size="16">Мої справи</text>
+</g>
+<rect x="220" y="18" width="176" height="62" rx="12" fill="#264e3e" stroke="#78a38a"/>
+<g text-anchor="middle" font-family="system-ui,sans-serif" fill="#f0faeb">
+<text x="308" y="45" font-size="19" font-weight="700">Застосунок</text>
+<text x="308" y="66" font-size="16">Kotlin і Compose</text>
+</g>
+<rect x="24" y="126" width="176" height="62" rx="12" fill="#264e3e" stroke="#78a38a"/>
+<g text-anchor="middle" font-family="system-ui,sans-serif" fill="#f0faeb">
+<text x="112" y="153" font-size="19" font-weight="700">Тестування</text>
+<text x="112" y="174" font-size="16">Android або AVD</text>
+</g>
+<rect x="220" y="126" width="176" height="62" rx="12" fill="#bafa7b" stroke="#78a38a"/>
+<g text-anchor="middle" font-family="system-ui,sans-serif" fill="#152d23">
+<text x="308" y="153" font-size="19" font-weight="700">Поширення</text>
+<text x="308" y="174" font-size="16">APK або Play</text>
+</g>
+</svg>

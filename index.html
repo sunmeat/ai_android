@@ -1,5 +1,565 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Android AI Lab — практичний мінікурс створення Android-застосунків за допомогою ШІ"><title>Android AI Lab — від промпту до Google Play</title><style>
-:root{color-scheme:light;--bg:#f4f7f4;--surface:#fff;--ink:#152b22;--muted:#52685c;--accent:#176b49;--soft:#e4f3e8;--border:#d5e2d8}html.dark{color-scheme:dark;--bg:#111a16;--surface:#1b2922;--ink:#eff9f1;--muted:#b5cbbc;--accent:#9be5b2;--soft:#294235;--border:#3a5244}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,sans-serif}a{color:var(--accent)}button,input{font:inherit}button{cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:8px 12px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}header{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--border)}.top{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:12px}.brand{font-weight:850;margin-right:auto;letter-spacing:-.04em}.top progress{width:100px;accent-color:var(--accent)}.hero{max-width:1180px;margin:22px auto;background:radial-gradient(circle at 95% 5%,#3a875f,transparent 55%),#102e22;color:#edfff1;border-radius:25px;padding:clamp(24px,6vw,65px)}.hero h1{font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.02;letter-spacing:-.06em;max-width:850px;margin:15px 0}.hero p{max-width:720px}.hero a{display:inline-block;background:#b7f6c7;color:#102e22;border-radius:12px;padding:10px 18px;font-weight:750;text-decoration:none}.tag{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800}.route{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.route span{background:#ffffff19;padding:6px 10px;border-radius:8px;font-size:.82rem}.layout{max-width:1180px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px}.side{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}.side input{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)}nav a{display:block;text-decoration:none;color:var(--muted);padding:6px 8px;line-height:1.4;font-size:.9rem;border-radius:8px}nav a:hover{background:var(--soft);color:var(--accent)}nav a.done:after{content:' ✓';color:var(--accent)}article{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:clamp(20px,4vw,35px);margin-bottom:16px}article .tag{color:var(--accent)}h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;margin:8px 0 15px;letter-spacing:-.035em}.prompt{background:var(--soft);border-radius:12px;padding:16px;margin:18px 0}.prompt div{display:flex;justify-content:space-between;align-items:center;gap:8px}.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:10px 0 0}.donebox{display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:12px;border-top:1px solid var(--border)}input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}footer{max-width:1180px;margin:20px auto;color:var(--muted);padding:20px} [hidden]{display:none!important}@media(max-width:1220px){.hero,.layout{margin-left:16px;margin-right:16px}}@media(max-width:780px){.layout{display:block}.side{position:static;max-height:unset;margin-bottom:20px}.side nav{max-height:240px;overflow:auto}.top progress{width:48px}.top{gap:7px;padding:10px}.hero{margin:12px}.hero h1{font-size:2.55rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{header,.side,button{display:none}.layout{display:block}.hero{background:white;color:black}.hero a{display:none}}
-</style></head><body><header><div class="top"><strong class="brand">Android AI Lab</strong><progress id="progress" max="18" value="0" aria-label="Прогрес навчання"></progress><small id="count" aria-live="polite">0/18</small><button id="theme" type="button">Тема ◐</button></div></header><section class="hero"><div class="tag">Практичний мінікурс · 04.12.2026</div><h1>Від першого промпту до Google Play.</h1><p>Створи власний Android-застосунок за допомогою ШІ, навіть якщо ніколи не писав код.</p><div class="route"><span>Ідея</span><span>→ AI Studio</span><span>→ Android Studio</span><span>→ Тести</span><span>→ APK / AAB</span><span>→ Публікація</span></div><a href="#lesson-1">Почати навчання →</a></section><div class="layout"><aside class="side"><label for="search"><b>Зміст курсу</b></label><input id="search" placeholder="Пошук за текстом…"><nav><a href="#lesson-1" data-index="1">01 · Ідея та маршрут</a><a href="#lesson-2" data-index="2">02 · Встановлення Android Studio</a><a href="#lesson-3" data-index="3">03 · Перший проєкт в AI Studio</a><a href="#lesson-4" data-index="4">04 · Експорт та GitHub</a><a href="#lesson-5" data-index="5">05 · Реальний телефон або планшет</a><a href="#lesson-6" data-index="6">06 · Емулятор для щасливих власників iPhone</a><a href="#lesson-7" data-index="7">07 · Оновлення коду</a><a href="#lesson-8" data-index="8">08 · Помилки та Logcat</a><a href="#lesson-9" data-index="9">09 · Тестування</a><a href="#lesson-10" data-index="10">10 · Функції ШІ</a><a href="#lesson-11" data-index="11">11 · Безпека та приватність</a><a href="#lesson-12" data-index="12">12 · Підготовка релізу</a><a href="#lesson-13" data-index="13">13 · Підписані APK та AAB</a><a href="#lesson-14" data-index="14">14 · Поширення поза Play</a><a href="#lesson-15" data-index="15">15 · Google Play Console</a><a href="#lesson-16" data-index="16">16 · Декларації та сторінка Play</a><a href="#lesson-17" data-index="17">17 · Тестові канали та публікація</a><a href="#lesson-18" data-index="18">18 · Наступна версія</a></nav></aside><main><article><div class="tag">Перед початком</div><h2>Твій перший застосунок — без вивчення Kotlin</h2><p>Для навчання достатньо Google-акаунта, комп’ютера й доступу до AI Studio. Android Studio, Git та GitHub допомагають перевіряти і зберігати код. Публікація у Play необов’язкова. Виконуй розділи послідовно; позначай завершені кроки.</p></article><p id="empty" hidden>Нічого не знайдено.</p><article id="lesson-1" class="lesson"><div class="tag">Розділ 01 / 18</div><h2>Ідея та маршрут</h2><p>Почни з маленького офлайн-застосунку: наприклад, список справ. APK — файл для встановлення на Android, AAB — пакет для Google Play. AI Studio генерує код; Android Studio збирає й тестує його. Реєстрація у Play не потрібна для локальної розробки.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Запропонуй 10 простих ідей Android-застосунків без платних API. Для кожної визнач три основні функції.</pre></div><a href="https://aistudio.google.com/apps" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="1"> Розділ пройдено</label></article><article id="lesson-2" class="lesson"><div class="tag">Розділ 02 / 18</div><h2>Встановлення Android Studio</h2><p>Завантаж Stable-версію для своєї ОС. Запусти інсталятор → Standard Setup → прийми ліцензії SDK. У Tools → SDK Manager перевір SDK Platform, Platform-Tools та Build-Tools. Для емулятора потрібен Android Emulator. Використовуй рекомендований Gradle JDK; не встановлюй Java окремо без потреби. Встанови Git з git-scm.com.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Поясни встановлення Android Studio на мою ОС, включно з SDK та Git, крок за кроком.</pre></div><a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="2"> Розділ пройдено</label></article><article id="lesson-3" class="lesson"><div class="tag">Розділ 03 / 18</div><h2>Перший проєкт в AI Studio</h2><p>Відкрий AI Studio → Build → Android (не Web). Встав промпт, дочекайся збірки, перевір preview. Тестуй кожну зміну. Якщо Android-режиму немає, використовуй Android Studio та агента, який працює з локальним кодом.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Створи нативний Android-застосунок «Мої справи» на Kotlin і Jetpack Compose Material 3. Український інтерфейс, додавання, редагування, видалення, виконання справ, локальне збереження і темна тема. Без реєстрації, мережі, реклами та зайвих дозволів. Перевір збірку.</pre></div><a href="https://ai.google.dev/gemini-api/docs/aistudio-android" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="3"> Розділ пройдено</label></article><article id="lesson-4" class="lesson"><div class="tag">Розділ 04 / 18</div><h2>Експорт та GitHub</h2><p>Export → ZIP. Розпакуй у нову папку. Android Studio → Open → папка, де є settings.gradle.kts → Gradle Sync. Для GitHub увімкни Git у Studio, створи порожній репозиторій, додай remote, зроби Commit і Push. Якщо проєкт уже на GitHub: Code → HTTPS → скопіюй URL → Studio → Clone Repository / Get from VCS. Прямий Android GitHub-експорт може бути недоступний: не плутай з вебрежимом.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Перевір структуру ZIP-проєкту, Gradle Wrapper, .gitignore та скажи, яку папку відкрити. Не коміть local.properties, ключі або build.</pre></div><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="4"> Розділ пройдено</label></article><article id="lesson-5" class="lesson"><div class="tag">Розділ 05 / 18</div><h2>Реальний телефон або планшет</h2><p>Налаштування → Про телефон → Номер збірки (зазвичай 7 натискань). Параметри розробника → USB debugging. Підключи кабель з передачею даних, розблокуй телефон, підтвердь RSA для свого ПК. У Studio обери пристрій і Run ▶. Якщо пристрою немає, перевір кабель, драйвер та adb devices. Android 11+ підтримує Wireless debugging. Після роботи вимкни налагодження за потреби.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Телефон не видно в Android Studio. Модель: [модель], Android: [версія], adb devices: [результат]. Дай послідовність безпечної діагностики.</pre></div><a href="https://developer.android.com/studio/run/device" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="5"> Розділ пройдено</label></article><article id="lesson-6" class="lesson"><div class="tag">Розділ 06 / 18</div><h2>Емулятор для щасливих власників iPhone</h2><p>iPhone не встановлює APK. У Studio відкрий Tools → Device Manager → Create Virtual Device → Pixel → завантаж системний образ, сумісний з minSdk. Finish → Launch → Run. Для Google Play services обери відповідний образ. Якщо повільно, перевір апаратну віртуалізацію або використовуй хмарний preview AI Studio.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Мій ПК: [ОС, процесор, RAM]. Підкажи, як створити Android Virtual Device і перевірити апаратне прискорення.</pre></div><a href="https://developer.android.com/studio/run/managing-avds" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="6"> Розділ пройдено</label></article><article id="lesson-7" class="lesson"><div class="tag">Розділ 07 / 18</div><h2>Оновлення коду</h2><p>Перед правками збережи локальний стан через Commit. Після змін в AI Studio експортуй ZIP у окрему папку, порівняй код і перенеси зміни. Не перезаписуй .git, keystore та local.properties. Виконай Sync → Run → Commit → Push. Якщо агент змінив GitHub, а не AI Studio, використай Git → Pull після збереження локальних змін. Конфлікти вирішуй після порівняння.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Додай фільтр Усі / Активні / Виконані. Збережи дані, не переписуй проєкт. Перевір збірку і переліч зміни.</pre></div><a href="https://git-scm.com/docs/git-pull" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="7"> Розділ пройдено</label></article><article id="lesson-8" class="lesson"><div class="tag">Розділ 08 / 18</div><h2>Помилки та Logcat</h2><p>Помилка збірки: Build → перша причина помилки. Падіння: View → Tool Windows → Logcat → свій пристрій і процес → package:mine is:crash. Повтори проблему, знайди FATAL EXCEPTION та Caused by. Скопіюй повідомлення й кроки відтворення без секретів. Після патча повтори тест.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Очікувана поведінка: […]. Фактична: […]. Кроки: […]. Logcat або Build: […]. Знайди першопричину, дай мінімальне виправлення й тест. Не вигадуй даних.</pre></div><a href="https://developer.android.com/studio/debug/logcat" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="8"> Розділ пройдено</label></article><article id="lesson-9" class="lesson"><div class="tag">Розділ 09 / 18</div><h2>Тестування</h2><p>Перевір порожні й довгі поля, кнопки, повернення назад, поворот, темну тему, великий шрифт, перезапуск, планшет, відсутність мережі, відмову в дозволах. Запиши очікуваний та фактичний результат. Перед релізом перевір саме release-збірку.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Створи 20 ручних тест-кейсів для мого застосунку, з очікуваними результатами та пріоритетами.</pre></div><a href="https://developer.android.com/quality" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="9"> Розділ пройдено</label></article><article id="lesson-10" class="lesson"><div class="tag">Розділ 10 / 18</div><h2>Функції ШІ</h2><p>Для Gemini використовуй Firebase AI Logic з App Check або захищений сервер. Не вбудовуй секретний API key у APK — його можна витягти. Перевір квоти, тарифи, правила Firebase, production App Check, обробку помилок і ліміти. Бюджетні сповіщення не є жорстким обмеженням витрат.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Додай кнопку «Запропонувати план» через Firebase AI Logic та App Check. Без секретів в APK. Передбач тайм-аут, ліміти, відмову від надсилання даних та офлайн-режим.</pre></div><a href="https://firebase.google.com/docs/ai-logic" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="10"> Розділ пройдено</label></article><article id="lesson-11" class="lesson"><div class="tag">Розділ 11 / 18</div><h2>Безпека та приватність</h2><p>Перевір AndroidManifest.xml, SDK, дозволи, мережеві виклики, аналітику. Підготуй політику конфіденційності за фактичними даними. Якщо є акаунти, перевір правила видалення акаунта та даних. Для генеративного ШІ перевір вимоги до забороненого контенту і скарг. Не вигадуй відповіді для Data safety.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Проведи аудит дозволів, даних, SDK, секретів і логування. Для кожного висновку наведи файл або доказ.</pre></div><a href="https://support.google.com/googleplay/android-developer/answer/10144311" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="11"> Розділ пройдено</label></article><article id="lesson-12" class="lesson"><div class="tag">Розділ 12 / 18</div><h2>Підготовка релізу</h2><p>Визнач унікальний applicationId, versionName 1.0.0, versionCode 1. minSdk визначає мінімальну ОС, targetSdk — цільовий API. Для нових мобільних застосунків та оновлень Play станом на 04.12.2026 потрібен API 36 або вище. Створи іконку через res → New → Image Asset, перевір назву та скриншоти.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Підготуй назву, adaptive icon, versionCode, versionName та targetSdk. Не змінюй applicationId вже опублікованого застосунку.</pre></div><a href="https://support.google.com/googleplay/android-developer/answer/11926878" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="12"> Розділ пройдено</label></article><article id="lesson-13" class="lesson"><div class="tag">Розділ 13 / 18</div><h2>Підписані APK та AAB</h2><p>Build → Generate Signed App Bundle or APK → APK (поширення) або Android App Bundle (Play) → app → Create new keystore. Збережи .jks поза GitHub, захисти паролем та зроби резервну копію. Обери release → Finish → Locate. AAB не встановлюється безпосередньо як APK. Для оновлень потрібні той самий applicationId і сумісний підпис. Play App Signing розрізняє upload key та app signing key.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Поясни підписування release APK та AAB через Android Studio. Не зберігай паролі в коді й не проси мене передавати ключ.</pre></div><a href="https://developer.android.com/studio/publish/app-signing" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="13"> Розділ пройдено</label></article><article id="lesson-14" class="lesson"><div class="tag">Розділ 14 / 18</div><h2>Поширення поза Play</h2><p>GitHub → Releases → Draft a new release → тег v1.0.0 → додай APK як asset → Publish release. itch.io підходить для відповідних ігор і застосунків; F-Droid та IzzyOnDroid — для проєктів з відкритим кодом за їхніми правилами. Не вимикай Play Protect. Android developer verification почала діяти в окремих країнах 30.09.2026; 19.11.2026 оголошено розширення безкоштовного limited distribution до 50 авторизованих пристроїв. Перевір регіональні правила.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Напиши release notes та безпечну інструкцію встановлення мого APK з GitHub Releases.</pre></div><a href="https://developer.android.com/developer-verification" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="14"> Розділ пройдено</label></article><article id="lesson-15" class="lesson"><div class="tag">Розділ 15 / 18</div><h2>Google Play Console</h2><p>Відкрий play.google.com/console/signup. Обери Personal або Organization; одноразовий внесок $25 США. Пройди перевірку особи та контактів; для відповідних нових особистих акаунтів потрібна перевірка реального Android, для організацій — дані юридичної особи та D-U-N-S. Create app → назва, мова, App/Game, Free/Paid. Не купуй чужі акаунти.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Склади список даних для реєстрації Play Console в Україні, відокрем публічні дані від перевірочних. Не проси документи чи паролі в чаті.</pre></div><a href="https://support.google.com/googleplay/android-developer/answer/6112435" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="15"> Розділ пройдено</label></article><article id="lesson-16" class="lesson"><div class="tag">Розділ 16 / 18</div><h2>Декларації та сторінка Play</h2><p>App content: Privacy policy, App access (тестовий доступ для рецензента за потреби), Ads, Content rating IARC, Target audience, Data safety. Заповни додаткові форми за фактичними функціями: Advertising ID, foreground services, фінанси, медицина та інші. Store listing: назва до 30 символів, короткий опис до 80, повний до 4000; іконка 512×512, feature graphic 1024×500, скриншоти й контактний e-mail. Перевір актуальні вимоги у Console.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Проаналізуй код і SDK. Склади таблицю декларацій Play: фактична поведінка, відповідь, доказ та невідомі дані. Не вигадуй відповідей.</pre></div><a href="https://support.google.com/googleplay/android-developer/answer/9859455" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="16"> Розділ пройдено</label></article><article id="lesson-17" class="lesson"><div class="tag">Розділ 17 / 18</div><h2>Тестові канали та публікація</h2><p>Test and release → Internal testing → AAB → тестери. Для нових personal accounts після 13.11.2023 потрібне Closed testing: щонайменше 12 тестерів opted in безперервно 14 днів. Збери справжній відгук, виправ помилки, подай Apply for production access. Після схвалення → Production → Create new release → AAB, країни, release notes → перевірка → публікація. Внутрішній тест AI Studio не є публічним релізом.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Склади план закритого тестування для групи студентів на 14 днів, форму відгуків та критерії готовності. Не вигадуй результати.</pre></div><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="17"> Розділ пройдено</label></article><article id="lesson-18" class="lesson"><div class="tag">Розділ 18 / 18</div><h2>Наступна версія</h2><p>Збережи applicationId і сумісний підпис; збільш versionCode, наприклад до 2, versionName до 1.0.1. Збери APK/AAB, перевір оновлення поверх старої версії без втрати даних. Онови декларації, якщо змінилась поведінка. Створи GitHub Release або новий реліз Play. Слідкуй за Android vitals та відгуками.</p><div class="prompt"><div><strong>Готовий промпт для ШІ</strong><button class="copy" type="button">Копіювати</button></div><pre>Підготуй версію 1.0.1: [зміни]. Збережи дані, збільш versionCode, склади changelog і план тестування.</pre></div><a href="https://developer.android.com/studio/publish/versioning" target="_blank" rel="noopener noreferrer">Офіційне джерело ↗</a><label class="donebox"><input type="checkbox" data-done="18"> Розділ пройдено</label></article><article><h2>Перед публікацією</h2><p>Перевір release-збірку, підпис, резервну копію ключа, дозволи, політику конфіденційності, скриншоти, версію, фактичні декларації та результати тестування. Не публікуй секрети. Правила Google можуть змінюватися — перевіряй офіційні джерела перед релізом.</p></article></main></div><footer>Android AI Lab · Навчальний матеріал українською · <a href="https://github.com/sunmeat/ai_android">GitHub</a> · Правила перевірено станом на 04.12.2026</footer><script>
-const storage={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};let completed=[];try{completed=JSON.parse(storage.get('android-ai-lab-progress')||'[]');if(!Array.isArray(completed))completed=[]}catch{};const boxes=[...document.querySelectorAll('[data-done]')];function render(){boxes.forEach(b=>{b.checked=completed.includes(b.dataset.done);document.querySelector('[data-index="'+b.dataset.done+'"]').classList.toggle('done',b.checked)});document.getElementById('progress').value=boxes.filter(b=>b.checked).length;document.getElementById('count').textContent=boxes.filter(b=>b.checked).length+'/18'}boxes.forEach(b=>b.addEventListener('change',()=>{completed=boxes.filter(x=>x.checked).map(x=>x.dataset.done);storage.set('android-ai-lab-progress',JSON.stringify(completed));render()}));render();const theme=document.getElementById('theme');document.documentElement.classList.toggle('dark',storage.get('android-ai-lab-theme')==='dark'||(!storage.get('android-ai-lab-theme')&&matchMedia('(prefers-color-scheme: dark)').matches));theme.onclick=()=>{document.documentElement.classList.toggle('dark');storage.set('android-ai-lab-theme',document.documentElement.classList.contains('dark')?'dark':'light')};document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.closest('.prompt').querySelector('pre').textContent);b.textContent='Скопійовано';setTimeout(()=>b.textContent='Копіювати',1500)}catch{b.textContent='Виділи текст вручну'}}));document.getElementById('search').addEventListener('input',event=>{const q=event.target.value.trim().toLocaleLowerCase('uk');let visible=0;document.querySelectorAll('.lesson').forEach((el,i)=>{const ok=el.textContent.toLocaleLowerCase('uk').includes(q);el.hidden=!ok;document.querySelector('[data-index="'+(i+1)+'"]').hidden=!ok;if(ok)visible++});document.getElementById('empty').hidden=visible!==0});
-</script></body></html>
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Безкоштовний український курс із 18 практичних розділів. Створи Android-застосунок із ШІ, протестуй, збери APK і підготуй публікацію у Google Play.">
+  <meta property="og:title" content="Android AI Lab — від промпту до Google Play">
+  <meta property="og:description" content="Практичний український курс зі створення Android-застосунків за допомогою ШІ.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sunmeat.github.io/ai_android/">
+  <link rel="canonical" href="https://sunmeat.github.io/ai_android/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+  <title>Android AI Lab — від промпту до Google Play</title>
+</head>
+<body>
+  <a class="skip" href="#main">До основного вмісту</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="34" height="34"><strong>Android <span>AI Lab</span></strong></a>
+      <form role="search" id="search-form" class="search">
+        <label class="sr-only" for="search">Пошук по курсу</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="search" type="search" placeholder="Пошук по курсу" autocomplete="off">
+      </form>
+      <button id="menu" class="icon-button" type="button" aria-expanded="false" aria-controls="sidebar">Зміст</button>
+      <button id="theme" class="icon-button" type="button" aria-label="Темна тема" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.3A9 9 0 0 1 10.7 3a9 9 0 1 0 10.3 10.3Z"/></svg><span>Тема</span>
+      </button>
+    </div>
+  </header>
+  <div id="top" class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Зміст курсу">
+      <div class="progress-panel">
+        <div><label for="progress">Твій прогрес</label><output id="count" for="progress">0 / 18</output></div>
+        <progress id="progress" max="18" value="0"></progress>
+      </div>
+      <nav aria-label="Розділи й матеріали">
+        <h2>Старт</h2>
+<a href="#lesson-1" data-index="1"><span class="nav-number">01</span><span>Ідея та маршрут</span></a>
+<a href="#lesson-2" data-index="2"><span class="nav-number">02</span><span>Встановлення Android Studio</span></a>
+<a href="#lesson-3" data-index="3"><span class="nav-number">03</span><span>Перший проєкт в AI Studio</span></a>
+<a href="#lesson-4" data-index="4"><span class="nav-number">04</span><span>Експорт ZIP та GitHub</span></a>
+<h2>Запуск і тести</h2>
+<a href="#lesson-5" data-index="5"><span class="nav-number">05</span><span>Реальний телефон або планшет</span></a>
+<a href="#lesson-6" data-index="6"><span class="nav-number">06</span><span>Емулятор для власників iPhone</span></a>
+<a href="#lesson-7" data-index="7"><span class="nav-number">07</span><span>Оновлення коду через ZIP або Git</span></a>
+<a href="#lesson-8" data-index="8"><span class="nav-number">08</span><span>Помилки та Logcat</span></a>
+<a href="#lesson-9" data-index="9"><span class="nav-number">09</span><span>Тестування застосунку</span></a>
+<h2>ШІ та збірка</h2>
+<a href="#lesson-10" data-index="10"><span class="nav-number">10</span><span>Функції ШІ з Gemini</span></a>
+<a href="#lesson-11" data-index="11"><span class="nav-number">11</span><span>Безпека та приватність</span></a>
+<a href="#lesson-12" data-index="12"><span class="nav-number">12</span><span>Підготовка застосунку до релізу</span></a>
+<a href="#lesson-13" data-index="13"><span class="nav-number">13</span><span>Підписані APK та AAB</span></a>
+<h2>Публікація</h2>
+<a href="#lesson-14" data-index="14"><span class="nav-number">14</span><span>Поширення поза Google Play</span></a>
+<a href="#lesson-15" data-index="15"><span class="nav-number">15</span><span>Реєстрація в Google Play Console</span></a>
+<a href="#lesson-16" data-index="16"><span class="nav-number">16</span><span>Декларації та сторінка Play</span></a>
+<a href="#lesson-17" data-index="17"><span class="nav-number">17</span><span>Тестові канали та публікація</span></a>
+<a href="#lesson-18" data-index="18"><span class="nav-number">18</span><span>Оновлення після релізу</span></a>
+<h2>Матеріали</h2>
+<a href="#route" class="resource-link">Помічник маршруту</a>
+<a href="#costs" class="resource-link">Витрати</a>
+<a href="#release-checklist" class="resource-link">Чекліст релізу</a>
+<a href="#group-testing" class="resource-link">Групове тестування</a>
+<a href="#privacy" class="resource-link">Політика конфіденційності</a>
+<a href="#ideas" class="resource-link">15 ідей</a>
+<a href="#prompts" class="resource-link">Банк промптів</a>
+<a href="#glossary" class="resource-link">Глосарій</a>
+<a href="#faq" class="resource-link">Часті запитання</a>
+      </nav>
+    </aside>
+    <main id="main" tabindex="-1">
+      <section id="search-view" class="search-view" aria-labelledby="search-title" hidden>
+        <h1 id="search-title">Результати пошуку</h1>
+        <p id="search-status" role="status"></p>
+        <ul id="search-results"></ul>
+      </section>
+      <div id="course">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> Україномовний практикум</p>
+            <h1 id="hero-title">Від промпту до <em>Google Play</em></h1>
+            <p>Створи свій перший Android-застосунок із допомогою ШІ. Пройди шлях від ідеї «Мої справи» до підписаного релізу.</p>
+            <div class="hero-actions"><a class="primary" href="#lesson-1">Почати навчання</a><a class="secondary" href="#route">Обрати маршрут</a></div>
+          </div>
+          <img class="hero-art" src="assets/phone.svg" alt="Ілюстрація застосунку «Мої справи» з позначками виконання" width="360" height="330">
+          <div class="hero-meta"><span>18 розділів</span><span>Для початківців</span><span>Kotlin · Jetpack Compose</span></div>
+        </section>
+        <div class="shortcuts" aria-label="Швидкі посилання">
+          <a href="#prompts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7 5 5-5 5m6 0h5M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>Банк промптів</a>
+          <a href="#release-checklist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v16h14V5h-4M9 3h6v5H9zM8 14l3 3 5-5"/></svg>Чекліст релізу</a>
+          <a href="#costs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h3"/></svg>Витрати</a>
+        </div>
+        <section class="intro" aria-labelledby="intro-title">
+          <h2 id="intro-title">Перший застосунок</h2>
+          <p>Якщо ти вже створював репозиторії на GitHub і вивантажував вебпроєкти з AI Studio, ця навичка стане в пригоді. Android Studio пояснюємо з нуля, а дії Git виконуємо через меню IDE. Замість власного Android можна використовувати емулятор.</p>
+        </section>
+        <article id="lesson-1" class="lesson" aria-labelledby="title-1">
+  <header class="lesson-header"><span class="lesson-number">01</span><h2 id="title-1">Ідея та маршрут</h2><a class="anchor" href="#lesson-1" aria-label="Посилання на розділ 1">#</a></header>
+  <p>Ти створиш «Мої справи» — нативний застосунок для Android із локальним списком завдань. Після курсу зможеш зібрати файл для встановлення, поширити його серед тестерів і підготувати публікацію у Google Play.</p>
+<dl class="definitions"><dt>Нативний застосунок</dt><dd>Працює в Android і використовує його інтерфейс та системні можливості. У курсі це Kotlin, Jetpack Compose і компоненти Material 3.</dd><dt>Вебзастосунок</dt><dd>Відкривається в браузері за URL. У Google AI Studio для цих двох типів є різні режими.</dd><dt>APK та AAB</dt><dd>APK можна встановити на Android. AAB передають у Google Play, який формує APK для конкретного пристрою.</dd><dt>Створено за допомогою ШІ</dt><dd>Модель допомагає тобі підготувати код. «Мої справи» працюють офлайн. У розділі <a href="#lesson-10">про Gemini</a> ти факультативно додаси функцію ШІ для користувача.</dd></dl>
+<ol><li>Використай свій досвід роботи з GitHub та AI Studio. У цьому курсі всі дії Git виконуються кнопками в Android Studio, тому команди Git запам’ятовувати не потрібно. Запиши мету одним реченням, наприклад «Хочу додавати справи й бачити, що вже виконано». До першої версії включи додавання, редагування, видалення, відмітка про виконання та збереження після перезапуску.</li><li>Вибери тестовий пристрій і кінцеву мету в <a href="#route">помічнику маршруту</a>. Для основного сценарію потрібен комп’ютер, а окремий Android можна замінити емулятором.</li><li>Звір витрати. Android Studio, Git і базова робота з локальним проєктом безкоштовні. Внесок Play і можливі витрати на Gemini винесені в <a href="#costs">таблицю витрат</a>.</li></ol>
+<p><strong>Перевірка.</strong> Ти можеш назвати мінімальні функції та спосіб запуску. Якщо ідея потребує оплати, акаунтів або сервера, відклади їх до наступної версії й залиш одну дію, яку можна перевірити офлайн.</p>
+  <figure class="diagram"><img src="assets/route.svg" alt="Ідея, застосунок, тестування, APK або Play" width="420" height="216" loading="lazy"><figcaption>Схема</figcaption></figure>
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 1</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 1">Копіювати</button></div>
+  <pre>Запропонуй 10 простих ідей Android-застосунків без платних API. Для кожної визнач три основні функції.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://developer.android.com/studio/publish">Формати Android</a> · <a href="https://ai.google.dev/gemini-api/docs/aistudio-build-mode">Google AI Studio Build</a></p>
+  <label class="donebox"><input type="checkbox" data-done="1"> Розділ пройдено</label>
+</article>
+<article id="lesson-2" class="lesson" aria-labelledby="title-2">
+  <header class="lesson-header"><span class="lesson-number">02</span><h2 id="title-2">Встановлення Android Studio</h2><a class="anchor" href="#lesson-2" aria-label="Посилання на розділ 2">#</a></header>
+  <p>Android Studio збирає код у застосунок, а SDK надає інструменти Android. Відкрий офіційну сторінку завантаження й вибери <b>Stable</b> для своєї ОС. Перед завантаженням звір таблицю <b>System requirements</b> для Studio і режиму Studio + Emulator. Вимоги до пам’яті, диска та процесора різняться.</p>
+<ol><li><b>Windows.</b> запусти інсталятор <code>.exe</code>. <b>macOS.</b> вибери Apple Silicon або Intel, відкрий <code>.dmg</code> і перенеси Android Studio у Applications. <b>Linux.</b> розпакуй архів, запусти <code>android-studio/bin/studio.sh</code> та звір системні бібліотеки в інструкції для Linux.</li><li>На першому запуску пройди <b>Setup Wizard → Standard</b>, погодь ліцензії й дочекайся завершення завантажень. У <b>Tools → SDK Manager</b> (на стартовому екрані <b>More Actions → SDK Manager</b>) встанови платформу для <code>compileSdk</code> проєкту, <b>Android SDK Platform-Tools</b> та потрібні <b>Build-Tools</b>. Для віртуального телефона додай <b>Android Emulator</b>.</li><li>Відкрий <b>Settings → Build, Execution, Deployment → Build Tools → Gradle</b> (на macOS через <b>Android Studio → Settings</b>). Для Gradle JDK вибери рекомендовану для проєкту JDK, зазвичай вбудовану JBR або запропоновану Studio. Встановлюй окрему JDK лише за конкретної вимоги Gradle або Android Gradle Plugin.</li><li>Встанови Git для своєї ОС. У Studio перевір <b>Settings → Version Control → Git → Test</b>. Має з’явитися повідомлення з версією Git. Якщо Studio не бачить Git, перезапусти її або вкажи шлях до виконуваного файла Git.</li></ol>
+<p><strong>Перевірка.</strong> SDK Manager показує потрібні компоненти як <b>Installed</b>. Якщо інсталяція зупинилася, перевір місце на диску, мережу й прийняття ліцензій. За слабкого ПК використовуй фізичний Android або почни з хмарного перегляду.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 2</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 2">Копіювати</button></div>
+  <pre>Поясни встановлення Android Studio на мою ОС, включно з SDK та Git, крок за кроком.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://developer.android.com/studio">Завантаження та вимоги</a> · <a href="https://developer.android.com/studio/install">Інсталяція</a> · <a href="https://developer.android.com/build/jdks">JDK і Gradle</a> · <a href="https://git-scm.com/downloads">Git</a></p>
+  <label class="donebox"><input type="checkbox" data-done="2"> Розділ пройдено</label>
+</article>
+<article id="lesson-3" class="lesson" aria-labelledby="title-3">
+  <header class="lesson-header"><span class="lesson-number">03</span><h2 id="title-3">Перший проєкт в AI Studio</h2><a class="anchor" href="#lesson-3" aria-label="Посилання на розділ 3">#</a></header>
+  <p>У Google AI Studio відкрий <b>Build</b> та вибери <b>Android</b>. Встав промпт нижче. Дочекайся завершення збірки та відкрий <b>Preview</b>, де застосунок запуститься у хмарному емуляторі. На відміну від вебпроєкту, Android Preview відтворює екран віртуального телефона. У ньому недоступні камера, NFC, Bluetooth і Google Play services, а GPS симулюється.</p>
+<ol><li>Додай «Купити хліб», відміть справу виконаною, відредагуй і видали. Перезапусти застосунок і перевір збереження в тій самій інсталяції. Скидання середовища чи перевстановлення може стерти дані перегляду.</li><li>Попроси одну зміну за раз, наприклад додати порожній стан списку. Дочекайся нової збірки й повтори попередні дії. Якщо попередній сценарій зламався, повернись до робочої версії або попроси виправити першу помилку збірки.</li><li>Хмарний перегляд підходить для перших перевірок інтерфейсу. Реальний USB, датчики, продуктивність, різні пристрої й підписану версію перевіряй окремо.</li></ol>
+<p><strong>Якщо Android недоступний.</strong> У Studio вибери <b>New Project → Empty Activity</b> із Kotlin і Compose. Збережи проєкт, зроби перший коміт і відкрий цю папку в агенті з доступом до локального репозиторію. Дай йому той самий промпт і попроси змінити поточний проєкт та показати результат <code>assembleDebug</code>. Потім натисни <b>Run</b> у Studio й повтори сценарій вручну.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 3</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 3">Копіювати</button></div>
+  <pre>Створи нативний Android-застосунок «Мої справи» на Kotlin і Jetpack Compose Material 3. Український інтерфейс, додавання, редагування, видалення, виконання справ, локальне збереження і темна тема. Без реєстрації, мережі, реклами та зайвих дозволів. Перевір збірку. Реалізуй збереження локально, наприклад через Room. Покажи, як перевірити додавання, редагування, видалення, позначення виконання та збереження після перезапуску.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://aistudio.google.com/docs/aistudio-android">Android у Google AI Studio</a> · <a href="https://ai.google.dev/gemini-api/docs/aistudio-build-mode">Огляд Build</a></p>
+  <label class="donebox"><input type="checkbox" data-done="3"> Розділ пройдено</label>
+</article>
+<article id="lesson-4" class="lesson" aria-labelledby="title-4">
+  <header class="lesson-header"><span class="lesson-number">04</span><h2 id="title-4">Експорт ZIP та GitHub</h2><a class="anchor" href="#lesson-4" aria-label="Посилання на розділ 4">#</a></header>
+  <p>ZIP переносить знімок вихідного коду. Git зберігає історію, а GitHub дає віддалену копію та спільний доступ.</p>
+<ol><li>В Android-проєкті AI Studio вибери <b>Export → Download as .zip file</b> (завантажити вихідний код). Розпакуй архів в окрему папку. Знайди рівень із <code>settings.gradle.kts</code> або <code>settings.gradle</code>, <code>gradlew</code>, <code>gradle/wrapper</code> і модулем <code>app</code>.</li><li>У Studio натисни <b>Open</b> і вибери цей корінь. Дочекайся Gradle Sync або запусти <b>File → Sync Project with Gradle Files</b>. Перша синхронізація завантажує залежності. Якщо не видно модуля <code>app</code>, перевір рівень папки. Якщо бракує SDK або JDK, повернися до <a href="#lesson-2">налаштування</a>.</li><li>Створи в GitHub репозиторій звичним способом. Для готового локального проєкту залиш його порожнім: не додавай README, ліцензію чи шаблон .gitignore під час створення. У Studio відкрий <b>VCS → Enable Version Control Integration → Git</b>. Перевір <code>.gitignore</code>: <code>local.properties</code>, <code>.gradle/</code>, <code>**/build/</code>, <code>*.jks</code>, <code>*.keystore</code>, <code>keystore.properties</code>, <code>.env</code>. Gradle Wrapper і сценарії збірки мають бути в репозиторії.</li><li>Відкрий <b>View → Tool Windows → Commit</b>, вибери файли, переглянь зміни, введи коротку назву («Перший запуск Моїх справ») і натисни <b>Commit</b>. Так ти зберігаєш знімок на своєму комп’ютері. У <b>Git → Manage Remotes</b> додай HTTPS-адресу GitHub як <code>origin</code>. Натисни <b>Git → Push</b>, увійди за підказкою Studio й відкрий GitHub для перевірки файлів і коміту. Якщо GitHub відхилив push через наявну історію, звір гілки й інтегруй зміни без примусового перезапису.</li><li>На іншому ПК відкрий GitHub → <b>Code → HTTPS</b>, скопіюй URL. У Studio вибери <b>Clone Repository / Get from VCS</b>, встав URL, вибери нову папку й натисни <b>Clone</b>. Успіх — Studio відкриває той самий проєкт і проходить Sync.</li></ol>
+<p><strong>Стан на 04.12.2026.</strong> Прямого GitHub-експорту для Android немає в офіційній документації. Замість кнопки, знайомої з вебпроєктів AI Studio, використовуй маршрут ZIP → Android Studio → Commit → Push.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 4</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 4">Копіювати</button></div>
+  <pre>Перевір структуру ZIP-проєкту, Gradle Wrapper, .gitignore та скажи, яку папку відкрити. Не коміть local.properties, ключі або build.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://aistudio.google.com/docs/aistudio-android#export-limitations">Android ZIP і обмеження</a> · <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">Створення репозиторію</a> · <a href="https://www.jetbrains.com/help/idea/set-up-a-git-repository.html">Налаштування Git у редакторі</a> · <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository">Клонування</a></p>
+  <label class="donebox"><input type="checkbox" data-done="4"> Розділ пройдено</label>
+</article>
+<article id="lesson-5" class="lesson" aria-labelledby="title-5">
+  <header class="lesson-header"><span class="lesson-number">05</span><h2 id="title-5">Реальний телефон або планшет</h2><a class="anchor" href="#lesson-5" aria-label="Посилання на розділ 5">#</a></header>
+  <ol><li>На телефоні відкрий <b>Settings → About phone → Build number</b> (на деяких моделях усередині <b>Software information</b>). Натисни номер збірки сім разів і підтверди PIN за запитом. У <b>Developer options</b> увімкни <b>USB debugging</b>.</li><li>Під’єднай кабелем з передачею даних, розблокуй телефон і підтверди RSA-запит <b>Allow USB debugging?</b> для свого комп’ютера. На Windows за потреби встанови Google USB Driver через SDK Manager для відповідних пристроїв або драйвер виробника. У Linux звір USB-правила доступу, якщо система блокує пристрій.</li><li>У терміналі з Android SDK Platform-Tools виконай <code>adb devices</code>. Рядок із серійним номером і станом <code>device</code> означає, що підключення готове. За <code>unauthorized</code> підтвердь RSA на екрані телефона. Якщо список порожній, заміни кабель або порт і перевір драйвер. Якщо команда невідома, запусти <code>adb</code> з папки <code>platform-tools</code>.</li><li>У Studio вибери телефон у списку пристроїв, конфігурацію <code>app</code> і натисни <b>Run</b>. На телефоні відкриється «Мої справи». Якщо інсталяцію відхилено, прочитай точний код помилки у вікні <b>Run</b>.</li><li>Для Android 11+ на спільній мережі ввімкни <b>Wireless debugging</b>. У Studio відкрий <b>Pair Devices Using Wi-Fi</b> і виконай сполучення QR-кодом або кодом. Якщо корпоративна мережа заважає, під’єднай USB.</li></ol>
+<p>На комп’ютері для Chrome або Edge з підтримкою WebUSB AI Studio також пропонує <b>Install on Device</b>. Під’єднай Android через USB, вибери пристрій у діалозі браузера, підтвердь довіру на телефоні й дочекайся запуску. Якщо браузер чи USB-дозвіл не дає вибрати пристрій, скористайся Studio.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 5</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 5">Копіювати</button></div>
+  <pre>Телефон не видно в Android Studio. Модель: [модель], Android: [версія], adb devices: [результат]. Дай послідовність безпечної діагностики.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://developer.android.com/studio/run/device">Android на пристрої</a> · <a href="https://aistudio.google.com/docs/aistudio-android#adb">Install on Device</a></p>
+  <label class="donebox"><input type="checkbox" data-done="5"> Розділ пройдено</label>
+</article>
+<article id="lesson-6" class="lesson" aria-labelledby="title-6">
+  <header class="lesson-header"><span class="lesson-number">06</span><h2 id="title-6">Емулятор для власників iPhone</h2><a class="anchor" href="#lesson-6" aria-label="Посилання на розділ 6">#</a></header>
+  <p>APK встановлюється на Android. На iPhone тестуй через віртуальний Android на комп’ютері або хмарний <b>Preview</b> у браузері.</p>
+<ol><li>У Studio відкрий <b>Tools → Device Manager</b> і натисни <b>Create device / Add a new device</b>. Вибери профіль Pixel, потім образ Android із рівнем API не нижчим за <code>minSdk</code>. Для звичайних офлайн-перевірок достатньо сумісного образу. <b>Google APIs</b> додає API Google, а <b>Google Play</b> дає Play Store для перевірки сценаріїв через магазин.</li><li>Якщо образу ще немає, натисни <b>Download</b>, прийми ліцензію, натисни <b>Finish</b>. Запусти пристрій кнопкою відтворення в Device Manager, дочекайся домашнього екрана, вибери його вгорі Studio й натисни <b>Run</b>.</li><li>Якщо емулятор повільний або не стартує, звір апаратне прискорення: гіпервізор Windows, підтримку віртуалізації macOS або KVM у Linux. Для слабкого ПК підійде <b>Preview</b> в AI Studio. Підписаний реліз перевір у локальному емуляторі чи на Android іншого учасника.</li></ol>
+<p><strong>Перевірка.</strong> Віртуальний Android відкрив «Мої справи», а ти можеш повторити сценарій додавання і збереження справи.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 6</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 6">Копіювати</button></div>
+  <pre>Мій ПК: [ОС, процесор, RAM]. Підкажи, як створити Android Virtual Device і перевірити апаратне прискорення.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://developer.android.com/studio/run/managing-avds">Device Manager</a> · <a href="https://developer.android.com/studio/run/emulator-acceleration">Апаратне прискорення</a> · <a href="https://aistudio.google.com/docs/aistudio-android#emulator">Хмарний емулятор AI Studio</a></p>
+  <label class="donebox"><input type="checkbox" data-done="6"> Розділ пройдено</label>
+</article>
+<article id="lesson-7" class="lesson" aria-labelledby="title-7">
+  <header class="lesson-header"><span class="lesson-number">07</span><h2 id="title-7">Оновлення коду через ZIP або Git</h2><a class="anchor" href="#lesson-7" aria-label="Посилання на розділ 7">#</a></header>
+  <ol><li>Збережи робочий стан через <b>Commit</b>. У старому проєкті перевір <b>Git → Log</b>, щоб бачити точку повернення.</li><li><b>Правки в AI Studio.</b> Попроси одну зміну, перевір Preview та розпакуй новий ZIP в іншу папку. Порівняй файли через <b>Compare Files</b> у Studio або засіб порівняння папок. Перенеси змінені вихідні файли й лише потрібні правки Gradle. Збережи свою <code>.git</code>, конфігурацію SDK, секрети та ключі в їхніх місцях.</li><li><b>Коміт агента в GitHub.</b> Підтвердь, що він у твоїй гілці, або об’єднай його PR. У Studio вибери <b>Git → Pull</b>, перевір <code>origin</code> і назву гілки. У <b>Git → Log</b> має з’явитися коміт агента.</li><li>У разі конфлікту відкрий вікно <b>Merge Conflicts → Merge</b>. Звір обидві версії, перевір підсумковий файл і завершуй злиття після Sync і тесту. Наприклад, якщо обидві версії змінюють заголовок списку, обери потрібний український текст, а незалежні зміни в інших рядках залиш. Якщо сумніваєшся, збережи копію правок і скасуй незавершене злиття. Уже опублікований коміт можна відкотити новим <b>Revert Commit</b> у Git Log.</li><li>Зроби <b>Sync → Run</b>, перевір старі справи й нову функцію. Для ZIP після перевірки виконай <b>Commit → Push</b>. У GitHub має бути видимий саме перевірений коміт.</li></ol>
+  <figure class="diagram"><img src="assets/zip-git.svg" alt="ZIP порівняй і перенеси, зміни з GitHub отримай через Pull. Потім Sync і Run" width="420" height="216" loading="lazy"><figcaption>Схема</figcaption></figure>
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 7</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 7">Копіювати</button></div>
+  <pre>Додай фільтр Усі / Активні / Виконані. Збережи дані, не переписуй проєкт. Перевір збірку і переліч зміни.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://aistudio.google.com/docs/aistudio-android#export-limitations">Обмеження експорту</a> · <a href="https://docs.github.com/en/get-started/using-git/getting-changes-from-a-remote-repository">Отримання віддалених змін</a> · <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/about-merge-conflicts">Розв’язання конфліктів</a></p>
+  <label class="donebox"><input type="checkbox" data-done="7"> Розділ пройдено</label>
+</article>
+<article id="lesson-8" class="lesson" aria-labelledby="title-8">
+  <header class="lesson-header"><span class="lesson-number">08</span><h2 id="title-8">Помилки та Logcat</h2><a class="anchor" href="#lesson-8" aria-label="Посилання на розділ 8">#</a></header>
+  <p>У <b>Build</b> видно, чому код не зібрався. У <b>Logcat</b> видно, що відбулося після запуску застосунку. Відтворюй збій після кожного мінімального виправлення.</p>
+<ol><li>Для збірки відкрий <b>View → Tool Windows → Build</b> і знайди першу змістовну помилку, файл та рядок.</li><li>Для падіння відкрий <b>View → Tool Windows → Logcat</b>, вибери потрібний пристрій, введи <code>package:mine is:crash</code> і повтори дію. Знайди <code>FATAL EXCEPTION</code>, відповідний <code>Caused by</code> і перший рядок зі своїм пакетом.</li><li>Запиши кроки, очікуваний і фактичний результат, модель/API, версію та кілька релевантних рядків. Вилучи токени, e-mail, особисті дані, шляхи з іменами та ключі перед надсиланням ШІ.</li></ol>
+<table><thead><tr><th scope="col">Симптом</th><th scope="col">Що перевірити</th><th scope="col">Ознака виправлення</th></tr></thead><tbody><tr><td>SDK location not found</td><td>Шлях SDK у Studio, корінь Gradle-проєкту</td><td>Sync успішний</td></tr><tr><td>Unsupported class file / Java version</td><td>Gradle JDK і сумісність із Gradle Wrapper та AGP</td><td>Gradle виконує збірку</td></tr><tr><td>adb unauthorized</td><td>Дозвіл RSA на розблокованому телефоні</td><td><code>adb devices</code> показує <code>device</code></td></tr><tr><td>INSTALL_FAILED_UPDATE_INCOMPATIBLE</td><td>Однаковий пакет з іншим підписом</td><td>Встановлення підписано сумісним ключем. Видалення старої копії стирає її дані</td></tr><tr><td>FATAL EXCEPTION</td><td>Причина і рядок застосунку в Logcat</td><td>Ті самі дії більше не спричиняють падіння</td></tr></tbody></table>
+  <figure class="diagram"><img src="assets/logcat.svg" alt="Logcat: фільтр падінь, причина, рядок застосунку" width="420" height="216" loading="lazy"><figcaption>Схема</figcaption></figure>
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 8</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 8">Копіювати</button></div>
+  <pre>Очікувана поведінка: […]. Фактична: […]. Кроки: […]. Logcat або Build: […]. Знайди першопричину, дай мінімальне виправлення й тест. Не вигадуй даних.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://developer.android.com/studio/debug/logcat">Фільтри Logcat</a> · <a href="https://developer.android.com/studio/debug">Налагодження</a></p>
+  <label class="donebox"><input type="checkbox" data-done="8"> Розділ пройдено</label>
+</article>
+<article id="lesson-9" class="lesson" aria-labelledby="title-9">
+  <header class="lesson-header"><span class="lesson-number">09</span><h2 id="title-9">Тестування застосунку</h2><a class="anchor" href="#lesson-9" aria-label="Посилання на розділ 9">#</a></header>
+  <p>Перед тестом запиши версію збірки, пристрій, API та початковий стан. Для кожного кейсу запиши результат і короткі кроки відтворення, якщо він відрізняється від очікуваного.</p>
+<table><thead><tr><th scope="col">Сценарій</th><th scope="col">Що зробити</th><th scope="col">Очікування</th></tr></thead><tbody><tr><td>Основні дії</td><td>Додай, перейменуй, познач виконаною, видали справу. Спробуй зберегти порожній текст</td><td>Список оновлюється, порожній запис не створюється</td></tr><tr><td>Перезапуск та офлайн</td><td>Закрий застосунок, увімкни режим польоту й відкрий знову</td><td>Справи збережені, усі базові дії працюють</td></tr><tr><td>Тема, поворот і планшет</td><td>Увімкни темну тему, поверни пристрій, повтори на широкому екрані</td><td>Текст читабельний, кнопки видимі, введення й список зберігаються</td></tr><tr><td>Доступність</td><td>Збільш системний шрифт, перевір TalkBack і навігацію зовнішньою клавіатурою</td><td>Елементи мають зрозумілі назви, стан справи доступний, фокус видимий</td></tr><tr><td>Дозволи</td><td>Перевір відсутність діалогів у базовій версії. Для факультативної функції з дозволом натисни <b>Don’t allow</b></td><td>Інші функції працюють, є зрозуміле пояснення відмови</td></tr><tr><td>Release</td><td>Встанови підписаний APK або AAB через тестовий канал і повтори кейси</td><td>Основні дії та збереження працюють і в релізній конфігурації</td></tr></tbody></table>
+<p>У разі дефекту спочатку повтори його на тій самій збірці, потім виправ, онови збірку й повтори пов’язаний кейс та основні дії.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 9</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 9">Копіювати</button></div>
+  <pre>Створи 20 ручних тест-кейсів для мого застосунку, з очікуваними результатами та пріоритетами.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://developer.android.com/training/testing">Тестування Android</a> · <a href="https://developer.android.com/guide/topics/ui/accessibility/testing">Доступність</a></p>
+  <label class="donebox"><input type="checkbox" data-done="9"> Розділ пройдено</label>
+</article>
+<article id="lesson-10" class="lesson" aria-labelledby="title-10">
+  <header class="lesson-header"><span class="lesson-number">10</span><h2 id="title-10">Функції ШІ з Gemini</h2><a class="anchor" href="#lesson-10" aria-label="Посилання на розділ 10">#</a></header>
+  <p>Факультативне доповнення до «Моїх справ» — кнопка «Розбити справу на кроки». Локальне збереження й редагування лишаються доступними без мережі. Перед відправленням покажи, який фрагмент тексту піде в Gemini, і попроси явну дію користувача.</p>
+<ol><li><b>Firebase AI Logic.</b> Створи проєкт Firebase, додай Android-застосунок із тим самим <code>applicationId</code>, пройди налаштування <b>AI Logic</b>, вибери провайдера Gemini та підключи Android SDK за документацією. Попроси агента додати один екран із викликом і станами очікування, помилки та результату. У AI Studio Android інтеграція може налаштовуватися через підключений Firebase-проєкт. Перевір, якому акаунту належить проєкт і які квоти спільні.</li><li>У Firebase Console відкрий <b>App Check</b>. Для локальної перевірки використовуй офіційний debug provider із зареєстрованим токеном, а для релізу налаштуй Play Integrity. Перевір легітимний release у цільовому каналі поширення до ввімкнення enforcement. Debug-токен тримай приватно.</li><li><b>Власний сервер.</b> Android викликає твій HTTPS-ендпоїнт, а сервер використовує ключ Gemini зі сховища секретів. Сервер перевіряє доступ, обмежує частоту й розмір вводу, контролює витрати та обробляє помилки. Секретні ключі Gemini, service account і серверні токени не вбудовуй в APK та не додавай у GitHub. Публічна конфігурація Firebase SDK потребує коректних обмежень і App Check.</li><li>У консолях провайдера звір доступність моделі, тариф, квоти й білінг. Задай межі на запит і користувача, тайм-аут, бюджетне сповіщення. Сповіщення про бюджет саме по собі не зупиняє витрати. Для 429 покажи повідомлення про ліміт і затримку перед повтором. Для офлайн або тайм-ауту збережи ввід і запропонуй повторити дію пізніше.</li></ol>
+<p><strong>Перевірка.</strong> Результат з’являється після дії користувача, його можна відредагувати, а за відсутності мережі звичайні справи доступні. Якщо реліз отримує 403, звір реєстрацію застосунку, підпис і метрики App Check.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 10</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 10">Копіювати</button></div>
+  <pre>Додай до «Моїх справ» факультативну кнопку «Розбити справу на кроки» через Firebase AI Logic з App Check. Покажи користувачу, який текст відправиться. Додай обробку офлайн, тайм-ауту та ліміту запитів. Залиш базові функції доступними локально. Секрети в проєкт не додавай.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://firebase.google.com/docs/ai-logic">Firebase AI Logic</a> · <a href="https://firebase.google.com/docs/ai-logic/app-check">App Check</a> · <a href="https://aistudio.google.com/docs/aistudio-android#firebase-integration">Firebase у AI Studio</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Тарифи Gemini</a></p>
+  <label class="donebox"><input type="checkbox" data-done="10"> Розділ пройдено</label>
+</article>
+<article id="lesson-11" class="lesson" aria-labelledby="title-11">
+  <header class="lesson-header"><span class="lesson-number">11</span><h2 id="title-11">Безпека та приватність</h2><a class="anchor" href="#lesson-11" aria-label="Посилання на розділ 11">#</a></header>
+  <ol><li>У Studio відкрий <code>AndroidManifest.xml → Merged Manifest</code> для release. Порівняй <code>uses-permission</code>, експортовані компоненти та джерела записів із функціями застосунку. У файлах Gradle перевір SDK, включно з транзитивними залежностями. Прибери зайві дозволи та бібліотеки, збери повторно.</li><li>Запиши, які дані зберігаються локально, коли відправляються через мережу, кому передаються, навіщо й коли видаляються. Перевір резервне копіювання Android, журнали, SDK, хмарні правила і фактичні мережеві виклики. Для офлайн-версії окремо перевір роботу в режимі польоту.</li><li>Опублікуй <a href="#privacy">політику конфіденційності</a> за загальнодоступним URL і додай посилання в застосунку та Play. Якщо можна створити акаунт із застосунку, запропонуй запуск видалення акаунта й пов’язаних даних у застосунку та поза ним через вебпосилання. Зазнач фактичні винятки і строки збереження.</li><li>Якщо функція генерує контент у межах політики Play щодо ШІ, додай захист від забороненого контенту та вбудовану дію <b>Поскаржитися</b> на результат. Перевір відправлення скарги й обробку без виходу із застосунку. Для кожного SDK і декларації запиши доказ, а невідомі відповіді перевіряй до подання.</li></ol>
+<p><strong>Стан на 04.12.2026.</strong> Вимоги про видалення залежать від створення акаунта, а політика генеративного ШІ — від функцій застосунку. Наприклад, застосунок із генерацією тексту за запитом і застосунок, що лише показує готовий контент, мають різні сценарії аудиту.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 11</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 11">Копіювати</button></div>
+  <pre>Проведи аудит дозволів, даних, SDK, секретів і логування. Для кожного висновку наведи файл або доказ.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://developer.android.com/studio/build/manage-manifests">Злиття Manifest</a> · <a href="https://support.google.com/googleplay/android-developer/answer/10787469">Data safety</a> · <a href="https://support.google.com/googleplay/android-developer/answer/13327111">Видалення акаунта</a> · <a href="https://support.google.com/googleplay/android-developer/answer/13985936">AI-generated content</a></p>
+  <label class="donebox"><input type="checkbox" data-done="11"> Розділ пройдено</label>
+</article>
+<article id="lesson-12" class="lesson" aria-labelledby="title-12">
+  <header class="lesson-header"><span class="lesson-number">12</span><h2 id="title-12">Підготовка застосунку до релізу</h2><a class="anchor" href="#lesson-12" aria-label="Посилання на розділ 12">#</a></header>
+  <ol><li>У <code>app/build.gradle.kts</code> перевір <code>applicationId</code> як унікальний ідентифікатор, який залишиться для майбутніх оновлень. <code>minSdk</code> задає найстарішу підтримувану платформу. <code>targetSdk</code> визначає цільову платформу й відповідну поведінку системи, а <code>compileSdk</code> — API для компіляції.</li><li>Для першого релізу задай <code>versionName = "1.0.0"</code> та <code>versionCode = 1</code>, синхронізуй Gradle. Перевір підтримуваний пристрій із найнижчим обраним API та актуальний Android.</li><li>У проєкті вибери <b>res → New → Image Asset</b> та <b>Launcher Icons (Adaptive and Legacy)</b>. Налаштуй передній і задній шари, переглянь різні системні маски, установи реліз і перевір іконку в launcher.</li><li>Зроби справжні скриншоти «Моїх справ» із вигаданими демонстраційними справами. Підготуй назву, короткий і повний опис, окрему іконку магазину й feature graphic. Розміри та приклади є в <a href="#lesson-16">розділі Store listing</a>.</li></ol>
+<p><strong>Стан на 04.12.2026.</strong> Для нового мобільного застосунку або оновлення в Play потрібен <code>targetSdk</code> 36 або вище. Для нових застосунків та оновлень Wear OS і Android Automotive OS поріг 35, для Android TV і Android XR — 34. Для видимості існуючих застосунків новим користувачам діють окремі пороги.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 12</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 12">Копіювати</button></div>
+  <pre>Підготуй назву, adaptive icon, versionCode, versionName та targetSdk. Не змінюй applicationId вже опублікованого застосунку.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://support.google.com/googleplay/android-developer/answer/11926878">Цільові рівні API Play</a> · <a href="https://developer.android.com/studio/publish/versioning">Версії Android-застосунку</a> · <a href="https://developer.android.com/develop/ui/views/launch/icon_design_adaptive">Adaptive icons</a></p>
+  <label class="donebox"><input type="checkbox" data-done="12"> Розділ пройдено</label>
+</article>
+<article id="lesson-13" class="lesson" aria-labelledby="title-13">
+  <header class="lesson-header"><span class="lesson-number">13</span><h2 id="title-13">Підписані APK та AAB</h2><a class="anchor" href="#lesson-13" aria-label="Посилання на розділ 13">#</a></header>
+  <ol><li>У Studio вибери <b>Build → Generate Signed App Bundle or APK</b>. Для Play вибери <b>Android App Bundle</b>, для прямого поширення — <b>APK</b>. Обери модуль <code>app</code>.</li><li>За першої збірки натисни <b>Create new</b>, вибери шлях до <code>.jks</code> поза Git, задай пароль сховища, ім’я ключа (<b>Key alias</b>) і пароль ключа. Зроби зашифровану резервну копію, збережи відомості про відновлення окремо. Паролі, <code>.jks</code> і налаштування підпису із секретами не коміть.</li><li>Вибери варіант <b>release</b> та папку призначення. Після <b>Create</b> або <b>Finish</b> натисни <b>Locate</b> в повідомленні Studio. Також перевір <code>app/build/outputs/</code> у разі збірки стандартними задачами Gradle. Має з’явитися <code>.apk</code> або <code>.aab</code>. Встанови APK на Android, AAB завантаж у тестовий канал.</li><li>У <b>Play App Signing</b> підписуй AAB ключем завантаження (<b>upload key</b>). Google перевіряє його, а APK для користувачів підписує ключем застосунку (<b>app signing key</b>). Для прямого APK використовуй ключ, сумісний із раніше встановленою версією. Порівняй SHA-256 сертифікатів. APK із підписом upload key може не оновити APK із Play.</li></ol>
+<p>Якщо збірка не проходить, перевір alias, паролі й шлях до сховища. Якщо загубився upload key, перевір процедуру його скидання у Play Console. Для прямого розповсюдження втрата ключа може позбавити можливості випускати сумісні оновлення.</p>
+  <figure class="diagram"><img src="assets/signing.svg" alt="AAB підписуєш ключем завантаження, Google підписує APK ключем застосунку" width="420" height="216" loading="lazy"><figcaption>Схема</figcaption></figure>
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 13</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 13">Копіювати</button></div>
+  <pre>Поясни підписування release APK та AAB через Android Studio. Не зберігай паролі в коді й не проси мене передавати ключ.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://developer.android.com/studio/publish/app-signing">Підпис застосунків</a></p>
+  <label class="donebox"><input type="checkbox" data-done="13"> Розділ пройдено</label>
+</article>
+<article id="lesson-14" class="lesson" aria-labelledby="title-14">
+  <header class="lesson-header"><span class="lesson-number">14</span><h2 id="title-14">Поширення поза Google Play</h2><a class="anchor" href="#lesson-14" aria-label="Посилання на розділ 14">#</a></header>
+  <ol><li>Збери підписаний APK і встанови його на тестовий Android. Зафіксуй версію, підтримувані ОС та SHA-256 файла, щоб одержувачі могли звірити копію.</li><li>На GitHub відкрий <b>Releases → Draft a new release</b>. Створи тег <code>v1.0.0</code> для перевіреного коміту, заповни назву й опис змін, додай APK як asset та натисни <b>Publish release</b>. Відкрий реліз без входу, якщо він має бути публічним, і перевір завантажений файл.</li><li>На Android відкрий APK із джерела, якому довіряєш. За потреби тимчасово дозволь <b>Install unknown apps</b> саме для браузера чи файлового менеджера, перевір попередження Android, після встановлення відклич дозвіл. Play Protect залиш увімкненим. Якщо система заблокувала встановлення, перевір джерело, підпис, сумісність та правила регіону.</li></ol>
+<table><thead><tr><th scope="col">Канал</th><th scope="col">Що підготувати</th><th scope="col">Оплата та перевірка</th></tr></thead><tbody><tr><td>GitHub Releases / прямий URL</td><td>Готовий підписаний APK, власне посилання, інструкція, SHA-256</td><td>Публічний реліз GitHub доступний без внеску в магазин. Власний хостинг має свої витрати. Діють правила платформи й Android</td></tr><tr><td>itch.io</td><td>Сторінка гри або застосунку, APK із відповідною платформою, опис</td><td>Можливе безкоштовне поширення. Продажі залежать від умов платежів і комісій. Діють правила контенту та індексації</td></tr><tr><td>F-Droid</td><td>Відкрита ліцензія, доступний код і залежності, можливість складання за правилами каталогу</td><td>Без внеску за подання. Заявку та збірку перевіряє проєкт</td></tr><tr><td>IzzyOnDroid</td><td>Відкритий код та релізні APK з upstream, сумісні з критеріями каталогу</td><td>Без внеску за подання. Застосунок перевіряють за правилами включення</td></tr><tr><td>Інші магазини, наприклад Galaxy Store</td><td>Акаунт продавця, пакет, метадані й вимоги магазину до регіону та пристроїв</td><td>Модерація й комерційні умови залежать від магазину. Звір їх перед поданням</td></tr></tbody></table>
+<p><strong>Стан на 04.12.2026.</strong> Android developer verification стартувала 30.09.2026 для встановлень із магазинів-учасників на сертифікованих пристроях у Бразилії, Індонезії, Сінгапурі й Таїланді. Від 19.11.2026 оголошено збільшення ліміту <b>limited distribution</b> з 20 до 50 авторизованих пристроїв без реєстраційного внеску та державного посвідчення особи. Глобальне розгортання починається в січні 2027 з магазинами-партнерами й поступово охоплюватиме всі країни та джерела встановлення протягом наступних місяців. Для своєї аудиторії перевір поточні правила й доступність режиму в Android Developer Console.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 14</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 14">Копіювати</button></div>
+  <pre>Напиши release notes та безпечну інструкцію встановлення мого APK з GitHub Releases.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository">GitHub Releases</a> · <a href="https://developer.android.com/developer-verification">Android developer verification</a> · <a href="https://developer.android.com/blog/posts/android-developer-verification-2027">Графік розширення у 2027</a> · <a href="https://f-droid.org/en/docs/Inclusion_Policy/">F-Droid</a> · <a href="https://izzyondroid.org/docs/general/AppInclusionPolicy/">IzzyOnDroid</a> · <a href="https://itch.io/docs/creators/payments">Платежі itch.io</a> · <a href="https://itch.io/docs/creators/pricing">Ціни itch.io</a> · <a href="https://developer.samsung.com/galaxy-store/prepare.html">Galaxy Store</a></p>
+  <label class="donebox"><input type="checkbox" data-done="14"> Розділ пройдено</label>
+</article>
+<article id="lesson-15" class="lesson" aria-labelledby="title-15">
+  <header class="lesson-header"><span class="lesson-number">15</span><h2 id="title-15">Реєстрація в Google Play Console</h2><a class="anchor" href="#lesson-15" aria-label="Посилання на розділ 15">#</a></header>
+  <ol><li>Відкрий <a href="https://play.google.com/console/signup">Play Console</a> під своїм Google-акаунтом. Вибери <b>Personal</b> для фізичної особи або <b>Organization</b> для організації. Переглянь угоду й сплати одноразовий реєстраційний внесок 25 доларів США.</li><li>У профілі розробника та платіжному профілі підтвердь особу і контакти за інструкціями Console. Організації зазвичай подають D‑U‑N‑S і документи юридичної особи. Якщо цей номер недоступний або є виняток для держорганізації, користуйся процедурою підтримки Google.</li><li>Якщо на Dashboard з’явилась вимога перевірити пристрій для нового особистого акаунта, відкрий її, встанови або відкрий застосунок <b>Google Play Console</b> на реальному пристрої з Android 10 або новішим без root-доступу і підтвердь пристрій тим самим акаунтом. Перевір статус <b>Verified</b>. Якщо розділ просить додаткові докази, виконай його поточні вимоги.</li><li>Звір, що буде публічним у профілі, й окремо перевір службові контакти. Для особистого акаунта Play показує юридичне ім’я, країну та e-mail розробника. Монетизація, статус продавця й місцеві правила можуть вимагати публікації повної адреси або телефона. Для організації звір публічну юридичну адресу та контакти окремо від контактів для верифікації. У Play Console скористайся попереднім переглядом публічної інформації.</li><li>Натисни <b>All apps → Create app</b>. Вкажи назву «Мої справи», українську мову за замовчуванням, <b>App</b> і <b>Free</b>, заповни підтвердження й відкрий Dashboard. Якщо плануєш <b>Paid</b>, уточни правила: після публікації безкоштовного застосунку той самий запис не можна перетворити на платний.</li></ol>
+<p><strong>Стан на 04.12.2026.</strong> Перевір у Dashboard статус особи, контактів і пристрою. Для акаунта з обмеженнями відкрий незавершений пункт і повтори перевірку за повідомленням Google.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 15</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 15">Копіювати</button></div>
+  <pre>Склади список даних для реєстрації Play Console в Україні, відокрем публічні дані від перевірочних. Не проси документи чи паролі в чаті.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://support.google.com/googleplay/android-developer/answer/6112435">Створення акаунта</a> · <a href="https://support.google.com/googleplay/android-developer/answer/13628312">Відомості про розробника</a> · <a href="https://support.google.com/googleplay/android-developer/answer/14316361">Перевірка пристрою</a> · <a href="https://support.google.com/googleplay/android-developer/answer/9859152">Створення застосунку</a></p>
+  <label class="donebox"><input type="checkbox" data-done="15"> Розділ пройдено</label>
+</article>
+<article id="lesson-16" class="lesson" aria-labelledby="title-16">
+  <header class="lesson-header"><span class="lesson-number">16</span><h2 id="title-16">Декларації та сторінка Play</h2><a class="anchor" href="#lesson-16" aria-label="Посилання на розділ 16">#</a></header>
+  <p>У <b>Policy and programs → App content</b> відкрий кожну доступну форму. Використовуй звіт із <a href="#lesson-11">аудиту</a> саме тієї AAB, яку подаєш. Відповіді нижче умовні й залежать від реалізації.</p>
+<table><thead><tr><th scope="col">Форма</th><th scope="col">Офлайн «Мої справи»</th><th scope="col">З варіантом Gemini/Firebase</th></tr></thead><tbody><tr><td>App access / Ads</td><td>Якщо аудит підтвердив вільний доступ без акаунта та відсутність реклами, відобрази це у формах</td><td>Для закритих функцій дай рецензенту робочі кроки й тестовий доступ. Рекламу звір окремо зі складом SDK</td></tr><tr><td>Content rating (IARC) / Target audience</td><td>Відповідай за фактичним контентом і запланованими віковими групами</td><td>Врахуй згенерований контент, фільтри та правила для обраних вікових груп</td></tr><tr><td>Data safety / Privacy policy</td><td>За відсутності передачі після повного аудиту зазнач відповідну поведінку. Опублікуй політику і поясни локальне зберігання</td><td>Перевір текст промпту, дані App Check, журнали, призначення обробки, строки та політики провайдера. Класифікуй збір і передачу за формою Google</td></tr><tr><td>Account deletion</td><td>Уточни, чи взагалі підтримується створення акаунта</td><td>Якщо акаунти створюються в застосунку, додай видалення всередині та робочий вебшлях</td></tr><tr><td>Advertising ID / Foreground services</td><td>Перевір merged manifest та бібліотеки на <code>AD_ID</code> і <code>FOREGROUND_SERVICE</code></td><td>Для застосовних типів сервісу поясни мету та надай підтвердження згідно з формою. Gemini сам по собі не визначає відповідей</td></tr><tr><td>Умовні форми</td><td colspan="2">Звір health apps, financial features, news/magazines, government affiliation та інші доступні форми. Оціни чутливі дозволи, спеціальні категорії, доступ дітей і застосовність правил AI-generated content.</td></tr></tbody></table>
+<p>Відкрий <b>Grow users → Store presence → Main store listing</b>. Назва до 30 символів («Мої справи»), короткий опис до 80 («Плануй і відмічай справи навіть без інтернету»), повний до 4000. Вкажи підтримувані функції, контактний e-mail і додай матеріали нижче.</p>
+<ul><li>Іконка 512 × 512, 32-бітний PNG, до 1 МБ.</li><li>Feature graphic 1024 × 500, JPEG або 24-бітний PNG без альфа-каналу.</li><li>Щонайменше два скриншоти, JPEG або 24-бітний PNG без альфа-каналу. Сторони від 320 до 3840 пікселів, довша сторона не перевищує коротшу більш ніж удвічі. Для показу застосунку у форматах рекомендацій зі скриншотами потрібно щонайменше чотири знімки від 1920 × 1080 (16:9) або 1080 × 1920 (9:16). Для складних екранів, Wear OS, TV, Automotive та XR перевір окремі правила.</li></ul>
+<p><strong>Стан на 04.12.2026.</strong> Для мобільного подання й оновлення орієнтуйся на API 36 та <a href="#lesson-12">винятки за формфактором</a>. Data safety потрібна також для Closed і Open testing. Застосунок, активний лише в Internal testing, має виняток. Збережи сторінку, переглянь прев’ю й перевір, що потрібні форми готові. Перед поданням виправ помилки, позначені Console.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 16</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 16">Копіювати</button></div>
+  <pre>Проаналізуй код і SDK. Склади таблицю декларацій Play: фактична поведінка, відповідь, доказ та невідомі дані. Не вигадуй відповідей.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://support.google.com/googleplay/android-developer/answer/9859455">App content</a> · <a href="https://support.google.com/googleplay/android-developer/answer/10787469">Data safety</a> · <a href="https://support.google.com/googleplay/android-developer/answer/9859152">Сторінка магазину</a> · <a href="https://support.google.com/googleplay/android-developer/answer/9866151">Іконка та скриншоти</a> · <a href="https://support.google.com/googleplay/android-developer/answer/11926878">Цільовий API</a></p>
+  <label class="donebox"><input type="checkbox" data-done="16"> Розділ пройдено</label>
+</article>
+<article id="lesson-17" class="lesson" aria-labelledby="title-17">
+  <header class="lesson-header"><span class="lesson-number">17</span><h2 id="title-17">Тестові канали та публікація</h2><a class="anchor" href="#lesson-17" aria-label="Посилання на розділ 17">#</a></header>
+  <ol><li>У <b>Test and release → Internal testing</b> створи реліз, завантаж AAB, додай список тестерів і надішли opt-in посилання. Перевір інсталяцію через Play Store. Канал підходить для швидкої перевірки малою групою.</li><li><b>Closed testing</b> — обмежена група. Для особистих акаунтів, створених після 13.11.2023, потрібні щонайменше 12 тестерів, які безперервно залишаються opted in не менше 14 днів. Додай тестерів у вкладці <b>Testers</b>, опублікуй тестовий реліз і поділися посиланням. Запрошення саме по собі не зараховується. Якщо людина вийшла й повернулась, для неї строк іде заново.</li><li><b>Open testing</b> — публічний тест для охочих. Доступність каналу залежить від акаунта та доступу до production. Перевір сторінку магазину перед відкриттям тесту.</li><li>Після реальних тестів і виправлень відкрий <b>Dashboard → Apply for production access</b>, якщо це потрібно для твого акаунта. Опиши, хто тестував, що перевіряли, які дефекти виправили й чому реліз готовий. Якщо Google попросить додаткові тести, прочитай причину й продовж тестування.</li><li>Переглянь <b>Pre-launch report</b> після завантаження, перевір падіння, доступність і сумісність. У <b>Production → Create new release</b> вибери AAB, країни та регіони, додай release notes. Перевір попередження й надішли зміни на розгляд. У <b>Publishing overview</b> контролюй статус. За ввімкненого managed publishing схвалені зміни чекають твоєї команди публікації.</li></ol>
+<p><strong>Стан на 04.12.2026.</strong> Перший production rollout відкриває застосунок користувачам у вибраних країнах. Поетапний відсотковий rollout застосовуй для оновлень. У підтримуваному проєкті AI Studio шлях <b>Settings → Publish → Publish to Play Store</b> веде в Internal testing з підключеним акаунтом Play. Якщо почав із цього потоку й переходиш до ручної збірки, звір той самий запис застосунку, applicationId, versionCode та ключі в App integrity перед наступним завантаженням. Публікацію підтверджуй за доступністю сторінки магазину у вибраній країні.</p>
+  <figure class="diagram"><img src="assets/play.svg" alt="Internal для швидкого тесту, Closed для групи, Open за доступності, Production для релізу" width="420" height="216" loading="lazy"><figcaption>Схема</figcaption></figure>
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 17</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 17">Копіювати</button></div>
+  <pre>Склади план закритого тестування для групи студентів на 14 днів, форму відгуків та критерії готовності. Не вигадуй результати.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://support.google.com/googleplay/android-developer/answer/14151465">Вимоги до тестування</a> · <a href="https://support.google.com/googleplay/android-developer/answer/9845334">Тестові канали</a> · <a href="https://support.google.com/googleplay/android-developer/answer/9842757">Pre-launch report</a> · <a href="https://support.google.com/googleplay/android-developer/answer/9859348">Підготовка релізу</a> · <a href="https://aistudio.google.com/docs/aistudio-android#publish">Internal testing з AI Studio</a></p>
+  <label class="donebox"><input type="checkbox" data-done="17"> Розділ пройдено</label>
+</article>
+<article id="lesson-18" class="lesson" aria-labelledby="title-18">
+  <header class="lesson-header"><span class="lesson-number">18</span><h2 id="title-18">Оновлення після релізу</h2><a class="anchor" href="#lesson-18" aria-label="Посилання на розділ 18">#</a></header>
+  <ol><li>Збережи <code>applicationId</code> і сумісний підпис. Збільш <code>versionCode</code> (наприклад, 1 → 2) і зміни видиму версію <code>versionName</code> на <code>1.0.1</code>. У Git створи коміт і тег після перевірки.</li><li>На тестовому пристрої створи кілька справ у старій релізній версії. Встанови нову поверх неї із сумісним підписом, перевір дані, редагування й відсутність падінь. Для Play використовуй попередню Play-версію та відповідний тестовий канал.</li><li>Якщо змінилися дозволи, SDK, збір даних або можливості ШІ, онови декларації, політику, скриншоти й опис. Додай release notes з тим, що користувач справді побачить.</li><li>У Play вибери <b>Production → Create new release</b>, додай перевірену AAB і запусти доступний поетапний rollout. Перевір <b>Android vitals</b>, падіння, ANR і відгуки. Підвищуй відсоток після стабільних результатів. За регресії призупини rollout і подай виправлення з вищим <code>versionCode</code>. На GitHub створи новий Release, зберігаючи попередні примітки.</li></ol>
+<p><strong>Перевірка.</strong> У Play або GitHub видно стабільну версію й release notes, а список справ пережив оновлення. Занотуй проблеми, що залишилися, для наступної ітерації.</p>
+
+  <div class="prompt">
+  <div class="prompt-head"><h3>Промпт до розділу 18</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 18">Копіювати</button></div>
+  <pre>Підготуй версію 1.0.1 із фільтром виконаних справ. Збережи ідентифікатор, підпис і локальні дані, збільш versionCode, склади release notes та перевір оновлення поверх 1.0.0.</pre>
+</div>
+  <p class="sources"><b>Джерела</b> <a href="https://developer.android.com/studio/publish/versioning">Керування версіями</a> · <a href="https://support.google.com/googleplay/android-developer/answer/6346149">Поетапне розгортання</a> · <a href="https://developer.android.com/topic/performance/vitals">Android vitals</a></p>
+  <label class="donebox"><input type="checkbox" data-done="18"> Розділ пройдено</label>
+</article>
+        <h2 class="section-title" id="materials">Додаткові матеріали</h2>
+        <article id="route" class="resource">
+  <h2>Помічник маршруту</h2>
+  <p>Обери пристрій, спосіб збірки та ціль. Помічник покаже наступні кроки курсу.</p>
+  <form id="route-form" class="route-form">
+    <label for="device">Що маєш?
+      <select id="device"><option value="android">Android</option><option value="iphone">iPhone або немає Android</option></select>
+    </label>
+    <label for="build">Де хочеш почати?
+      <select id="build"><option value="local">Локально в Android Studio</option><option value="cloud">У хмарі в AI Studio</option></select>
+    </label>
+    <label for="goal">Що хочеш отримати?
+      <select id="goal"><option value="apk">APK для поширення</option><option value="play">Реліз у Google Play</option></select>
+    </label>
+  </form>
+  <div id="route-result" class="route-result" aria-live="polite"><p>Почни з <a href="#lesson-1">ідеї</a>, потім обери спосіб <a href="#lesson-3">створення першого проєкту</a>.</p></div>
+</article>
+<article id="costs" class="resource">
+  <h2>Витрати</h2>
+  <table><thead><tr><th scope="col">Стаття</th><th scope="col">Скільки та коли</th></tr></thead><tbody>
+    <tr><td>Android Studio, Git, SDK, локальний емулятор</td><td>Без оплати за інструменти. Потрібні комп’ютер, місце на диску й інтернет для завантаження</td></tr>
+    <tr><td>Google AI Studio</td><td>Перевір доступні квоти, модель і тарифи. Основний застосунок не викликає API після встановлення</td></tr>
+    <tr><td>Прямий APK, GitHub Releases</td><td>Без реєстраційного внеску Play. Звір вимоги Android developer verification для обраного сценарію</td></tr>
+    <tr><td>Google Play Console</td><td>Одноразово 25 доларів США за реєстрацію акаунта розробника. Комерційні операції мають окремі умови</td></tr>
+    <tr><td>Необов’язкові Gemini API, Firebase і хостинг</td><td>Залежить від моделі, провайдера, тарифу, регіону й обсягу, зокрема кількості запитів та токенів. Задай квоти й перевір білінг</td></tr>
+  </tbody></table>
+  <p class="sources">Стан на 04.12.2026. <a href="https://support.google.com/googleplay/android-developer/answer/6112435">Реєстрація Play</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Тарифи Gemini</a> · <a href="https://firebase.google.com/pricing">Тарифи Firebase</a></p>
+</article>
+<article id="release-checklist" class="resource">
+  <h2>Чекліст релізу</h2>
+  <p>Відмічай пункти для свого каналу поширення. Браузер зберігає відмітки на цьому пристрої.</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" data-check="flows"> Основні дії перевірено на підписаній збірці, зокрема офлайн і після перезапуску</label></li>
+    <li><label><input type="checkbox" data-check="upgrade"> Перевірено applicationId, рівні SDK і номер версії. Оновлення зі старої версії зберігає дані, якщо вона існує</label></li>
+    <li><label><input type="checkbox" data-check="sign"> Підпис та зашифровану резервну копію ключа перевірено. У Git і APK немає секретів</label></li>
+    <li><label><input type="checkbox" data-check="audit"> Перевірено дозволи, SDK, фактичну поведінку даних і текст політики</label></li>
+    <li><label><input type="checkbox" data-check="package"> Підготовлено APK для прямого встановлення або AAB для Play</label></li>
+    <li><label><input type="checkbox" data-check="assets"> Підготовлено скриншоти, опис та інші матеріали обраного каналу</label></li>
+    <li><label><input type="checkbox" data-check="testing"> Реальні тестери перевірили реліз. Для Play виконано застосовні вимоги акаунта й тестового каналу</label></li>
+    <li><label><input type="checkbox" data-check="listing"> Застосовні декларації підтверджено аудитом. Посилання й контакти працюють</label></li>
+    <li><label><input type="checkbox" data-check="delivery"> Перевірено країни, release notes і фактичну доступність релізу після публікації</label></li>
+  </ul>
+</article>
+<article id="group-testing" class="resource">
+  <h2>Групове тестування</h2>
+  <ol><li>Розподіли ролі: автор надсилає збірку й сценарії, тестери проходять кейси, координатор збирає результати. Розподіли різні версії Android, розміри екранів і перевірку доступності.</li><li>Для Closed testing запроси учасників із запасом, попроси приєднатися за opt-in посиланням і встановити саме тестову версію. Координатор фіксує дату приєднання та статус, автор звіряє кількість у Console.</li><li>На початку перевір основні дії, упродовж тесту збери зауваження, перед завершенням попроси повторити кейси на виправленій збірці. Якщо хтось вибув і поріг втрачено, подовж тест до реального виконання вимоги.</li><li>Подай фактичні результати та виправлення. Використовуй приватний канал відгуків. Публічні оцінки й вигадані анкети для зарахування тесту не потрібні.</li></ol>
+  <p><b>Форма звіту:</b> версія · пристрій та API · сценарій · кроки · очікування · фактичний результат · чи повторюється · очищений скриншот або Logcat, якщо доречно.</p>
+</article>
+<article id="privacy" class="resource">
+  <h2>Шаблон політики конфіденційності</h2>
+  <p>Заповни позначені поля після аудиту конкретного релізу. Цей навчальний шаблон потребує адаптації до фактичної поведінки й застосовних вимог.</p>
+  <div class="prompt"><div class="prompt-head"><h3>Текст для адаптації</h3><button class="copy" type="button">Копіювати</button></div>
+  <pre>Політика конфіденційності застосунку [НАЗВА]
+Дата набрання чинності: [ДАТА]. Розробник: [ІМ’Я АБО НАЗВА]. Контакт: [E-MAIL].
+
+Дані й мета: [ЯКІ ДАНІ ОБРОБЛЯЄМО І ДЛЯ ЧОГО]. Для локальних даних поясніть, де вони зберігаються та чи діють резервні копії Android.
+Передача: [КОМУ, КОЛИ І НАВІЩО ПЕРЕДАЮТЬСЯ ДАНІ, ЯКІ SDK ЗАЛУЧЕНІ]. Якщо працює функція ШІ, опишіть, що надсилається моделі та як вона вмикається.
+Захист і строк: [ЗАХОДИ ЗАХИСТУ, СТРОКИ ЗБЕРІГАННЯ Й ОБҐРУНТОВАНІ ВИНЯТКИ].
+Керування даними: [ЯК ОЧИСТИТИ ЛОКАЛЬНІ ДАНІ, ПОДАТИ ЗАПИТ, ВИДАЛИТИ АКАУНТ І ПОВ’ЯЗАНІ ДАНІ]. Для застосовного сценарію додайте [ВЕБПОСИЛАННЯ ДЛЯ ВИДАЛЕННЯ].
+Діти: [ЦІЛЬОВА АУДИТОРІЯ ТА ЗАСТОСОВНІ УМОВИ]. Оновлення політики: [ДЕ ПУБЛІКУЮТЬСЯ ЗМІНИ].</pre></div>
+</article>
+<article id="ideas" class="resource">
+  <h2>15 ідей для практики</h2>
+  <h3>Початковий рівень</h3>
+  <ol><li>Список покупок із локальними позначками.</li><li>Лічильник читання з денною ціллю.</li><li>Таймер для навчальних сесій.</li><li>Картки з термінами та самоперевіркою.</li><li>Калькулятор розподілу рахунку офлайн.</li></ol>
+  <h3>Середній рівень</h3>
+  <ol start="6"><li>Щоденник звичок із тижневим календарем.</li><li>Каталог книжок із пошуком і фільтром.</li><li>Менеджер рецептів з експортом локального файла.</li><li>Тренувальний план зі сповіщеннями.</li><li>Альбом рослин із фото через системний вибір файлів.</li></ol>
+  <h3>Поглиблений рівень</h3>
+  <ol start="11"><li>Інвентар майстерні зі скануванням QR.</li><li>Конструктор навчальних тестів з імпортом і експортом.</li><li>Планер подорожі з офлайн-даними та синхронізацією за запитом.</li><li>Локальний журнал нотаток із факультативним підсумком Gemini.</li><li>Командний список справ з акаунтами, розмежуванням доступу й видаленням даних.</li></ol>
+</article>
+
+<article id="prompts" class="resource"><h2>Банк промптів</h2><p>Скопіюй потрібний промпт. Додай контекст свого проєкту та перевір результат за сценарієм уроку.</p>
+<details class="prompt-group" id="prompt-group-1"><summary>Створення</summary>
+<div class="prompt">
+  <div class="prompt-head"><h3>Стартовий шаблон</h3><button class="copy" type="button" aria-label="Копіювати: Стартовий шаблон">Копіювати</button></div>
+  <pre>У відкритому локальному Android-проєкті Empty Activity створи «Мої справи» на Kotlin і Jetpack Compose Material 3. Працюй у наявному Gradle-модулі. Реалізуй додавання й відмітку про виконання, збережи дані локально, додай українські рядки. Виконай assembleDebug і повідом результат.</pre>
+</div>
+<div class="prompt">
+  <div class="prompt-head"><h3>Порожній список</h3><button class="copy" type="button" aria-label="Копіювати: Порожній список">Копіювати</button></div>
+  <pre>Додай порожній стан «Ще немає справ» із кнопкою «Додати справу». Використай тему Material 3. Повідом, які файли змінено і як перевірити порожній список та список з одним рядком.</pre>
+</div>
+<ul class="prompt-links">
+<li><a href="#lesson-1">Ідея та маршрут · промпт у розділі 1</a></li>
+<li><a href="#lesson-2">Встановлення Android Studio · промпт у розділі 2</a></li>
+<li><a href="#lesson-3">Перший проєкт в AI Studio · промпт у розділі 3</a></li>
+<li><a href="#lesson-4">Експорт ZIP та GitHub · промпт у розділі 4</a></li>
+</ul></details>
+<details class="prompt-group" id="prompt-group-2"><summary>Зміни</summary>
+<div class="prompt">
+  <div class="prompt-head"><h3>Фільтр справ</h3><button class="copy" type="button" aria-label="Копіювати: Фільтр справ">Копіювати</button></div>
+  <pre>Додай фільтри «Усі», «Активні» та «Виконані» до «Моїх справ». Збережи формат локальних даних. Опиши, як перевірити сортування, редагування та перехід між фільтрами.</pre>
+</div>
+<div class="prompt">
+  <div class="prompt-head"><h3>Скасування видалення</h3><button class="copy" type="button" aria-label="Копіювати: Скасування видалення">Копіювати</button></div>
+  <pre>Додай можливість скасувати видалення через Snackbar із дією «Повернути». Поясни, коли зміна стає остаточною. Перевір дві швидкі дії поспіль і збереження після перезапуску.</pre>
+</div>
+<div class="prompt">
+  <div class="prompt-head"><h3>Поворот і введення</h3><button class="copy" type="button" aria-label="Копіювати: Поворот і введення">Копіювати</button></div>
+  <pre>Збережи незавершений ввід під час повороту екрана, використовуючи поточну архітектуру. Перевір портретну й альбомну орієнтації. Покажи відмінність між відновленням стану форми та записом справи в сховище.</pre>
+</div>
+<ul class="prompt-links">
+<li><a href="#lesson-5">Реальний телефон або планшет · промпт у розділі 5</a></li>
+<li><a href="#lesson-6">Емулятор для власників iPhone · промпт у розділі 6</a></li>
+<li><a href="#lesson-7">Оновлення коду через ZIP або Git · промпт у розділі 7</a></li>
+</ul></details>
+<details class="prompt-group" id="prompt-group-3"><summary>Діагностика</summary>
+<div class="prompt">
+  <div class="prompt-head"><h3>Перша помилка Gradle</h3><button class="copy" type="button" aria-label="Копіювати: Перша помилка Gradle">Копіювати</button></div>
+  <pre>Проаналізуй першу змістовну помилку Gradle у виводі, який я додам. Звір Gradle Wrapper, AGP, JDK і compileSdk. Запропонуй одну мінімальну правку і спосіб її перевірити. Якщо логу недостатньо, запроси конкретний рядок без секретів.</pre>
+</div>
+<div class="prompt">
+  <div class="prompt-head"><h3>Пристрій offline</h3><button class="copy" type="button" aria-label="Копіювати: Пристрій offline">Копіювати</button></div>
+  <pre>Допоможи розібрати стан offline в adb devices. Дай послідовність перевірки від кабелю та підтвердження RSA до перезапуску adb. Для кожного кроку вкажи очікуваний стан і коли переходити далі.</pre>
+</div>
+<div class="prompt">
+  <div class="prompt-head"><h3>Збій після оновлення</h3><button class="copy" type="button" aria-label="Копіювати: Збій після оновлення">Копіювати</button></div>
+  <pre>Проаналізуй журнал падіння після оновлення «Моїх справ» із версії 1.0.0 на 1.0.1. Перевір міграцію локальних даних. Запропонуй мінімальне виправлення й кейс збереження справ без перевстановлення.</pre>
+</div>
+<ul class="prompt-links">
+<li><a href="#lesson-8">Помилки та Logcat · промпт у розділі 8</a></li>
+</ul></details>
+<details class="prompt-group" id="prompt-group-4"><summary>Перевірка</summary>
+<div class="prompt">
+  <div class="prompt-head"><h3>Матриця пристроїв</h3><button class="copy" type="button" aria-label="Копіювати: Матриця пристроїв">Копіювати</button></div>
+  <pre>Склади матрицю для «Моїх справ»: мінімальний API, актуальний API, вузький телефон, планшет, світла й темна теми. Дай кроки й очікуваний результат для кожного сценарію, залиш місце для фактичних результатів.</pre>
+</div>
+<div class="prompt">
+  <div class="prompt-head"><h3>TalkBack і клавіатура</h3><button class="copy" type="button" aria-label="Копіювати: TalkBack і клавіатура">Копіювати</button></div>
+  <pre>Перевір назви елементів, порядок фокусу, контраст і стан відмітки в Compose. Запропонуй мінімальні правки з кроками ручної перевірки у TalkBack та з клавіатурою.</pre>
+</div>
+<ul class="prompt-links">
+<li><a href="#lesson-9">Тестування застосунку · промпт у розділі 9</a></li>
+</ul></details>
+<details class="prompt-group" id="prompt-group-5"><summary>Аудит</summary>
+<div class="prompt">
+  <div class="prompt-head"><h3>Дозволи й SDK</h3><button class="copy" type="button" aria-label="Копіювати: Дозволи й SDK">Копіювати</button></div>
+  <pre>Перевір Merged Manifest для release, прямі й транзитивні SDK «Моїх справ». Для кожного дозволу наведи його джерело, фактичну потребу та крок перевірки після видалення зайвих дозволів.</pre>
+</div>
+<div class="prompt">
+  <div class="prompt-head"><h3>Дані Gemini</h3><button class="copy" type="button" aria-label="Копіювати: Дані Gemini">Копіювати</button></div>
+  <pre>За кодом і конфігурацією релізу опиши шлях даних від поля справи до Gemini, мету, одержувача, App Check, журнали й строки зберігання. Познач неперевірені припущення та дай перелік доказів для Data safety.</pre>
+</div>
+<ul class="prompt-links">
+<li><a href="#lesson-10">Функції ШІ з Gemini · промпт у розділі 10</a></li>
+<li><a href="#lesson-11">Безпека та приватність · промпт у розділі 11</a></li>
+</ul></details>
+<details class="prompt-group" id="prompt-group-6"><summary>Публікація</summary>
+<div class="prompt">
+  <div class="prompt-head"><h3>Опис магазину</h3><button class="copy" type="button" aria-label="Копіювати: Опис магазину">Копіювати</button></div>
+  <pre>Підготуй українську назву до 30, короткий опис до 80 і повний до 4000 символів для офлайн-версії «Мої справи». Використовуй лише додавання, редагування, видалення, позначення, локальне збереження й темну тему. Наведи кількість символів.</pre>
+</div>
+<div class="prompt">
+  <div class="prompt-head"><h3>Передавання релізу</h3><button class="copy" type="button" aria-label="Копіювати: Передавання релізу">Копіювати</button></div>
+  <pre>Зістав два плани для підтвердженого релізу «Моїх справ»: підписаний APK у GitHub Releases і AAB у Play Console. Для кожного вкажи артефакт, крок перевірки інсталяції, сумісність підпису та критерій готовності.</pre>
+</div>
+<ul class="prompt-links">
+<li><a href="#lesson-12">Підготовка застосунку до релізу · промпт у розділі 12</a></li>
+<li><a href="#lesson-13">Підписані APK та AAB · промпт у розділі 13</a></li>
+<li><a href="#lesson-14">Поширення поза Google Play · промпт у розділі 14</a></li>
+<li><a href="#lesson-15">Реєстрація в Google Play Console · промпт у розділі 15</a></li>
+<li><a href="#lesson-16">Декларації та сторінка Play · промпт у розділі 16</a></li>
+<li><a href="#lesson-17">Тестові канали та публікація · промпт у розділі 17</a></li>
+<li><a href="#lesson-18">Оновлення після релізу · промпт у розділі 18</a></li>
+</ul></details>
+</article>
+<article id="glossary" class="resource"><h2>Глосарій</h2><dl class="definitions">
+<dt>Android SDK</dt><dd>Набір інструментів і платформ для створення Android-застосунків.</dd>
+<dt>Android Studio</dt><dd>Середовище, що відкриває, збирає та запускає Android-проєкти.</dd>
+<dt>Google AI Studio</dt><dd>Браузерний інструмент Gemini, зокрема для побудови та перегляду застосунків.</dd>
+<dt>Kotlin</dt><dd>Мова програмування наскрізного Android-проєкту.</dd>
+<dt>Jetpack Compose</dt><dd>Інструментарій побудови нативного Android-інтерфейсу.</dd>
+<dt>Material 3</dt><dd>Дизайн-система з компонентами, кольорами й правилами інтерфейсу.</dd>
+<dt>APK</dt><dd>Файл пакета, який можна встановити на Android.</dd>
+<dt>AAB</dt><dd>Формат подання у Play, з якого магазин формує APK для пристроїв.</dd>
+<dt>Gradle</dt><dd>Система керування залежностями, збіркою і тестовими завданнями.</dd>
+<dt>Gradle Wrapper</dt><dd>Сценарії та конфігурація, які запускають версію Gradle проєкту.</dd>
+<dt>AGP</dt><dd>Android Gradle Plugin, який додає до Gradle підтримку Android.</dd>
+<dt>JDK / JBR</dt><dd>Середовище для роботи інструментів Java. JBR постачається зі Studio.</dd>
+<dt>Gradle Sync</dt><dd>Читання конфігурації та узгодження модулів і залежностей із Studio.</dd>
+<dt>Platform-Tools</dt><dd>Пакет SDK, до якого належить adb.</dd>
+<dt>adb</dt><dd>Міст між комп’ютером і Android для налагодження та встановлення.</dd>
+<dt>AVD</dt><dd>Конфігурація віртуального Android-пристрою.</dd>
+<dt>Logcat</dt><dd>Інструмент перегляду журналів Android.</dd>
+<dt>Stack trace</dt><dd>Перелік викликів, який допомагає знайти місце та причину падіння.</dd>
+<dt>Git</dt><dd>Система контролю версій файлів.</dd>
+<dt>GitHub</dt><dd>Хостинг Git-репозиторіїв і релізів.</dd>
+<dt>Репозиторій</dt><dd>Код проєкту та історія змін у Git.</dd>
+<dt>Коміт</dt><dd>Зафіксований знімок змін з автором та описом.</dd>
+<dt>Push / Pull / Clone</dt><dd>Надсилання комітів, отримання з інтеграцією та створення локальної копії.</dd>
+<dt>Гілка</dt><dd>Окрема лінія змін із посиланням на поточний коміт.</dd>
+<dt>ZIP</dt><dd>Архів файлів, який AI Studio надає для перенесення Android-коду.</dd>
+<dt>applicationId</dt><dd>Ідентифікатор встановленого застосунку та запису у Play.</dd>
+<dt>minSdk / targetSdk / compileSdk</dt><dd>Мінімальний API, цільовий API і API компіляції.</dd>
+<dt>versionCode / versionName</dt><dd>Внутрішній номер збірки та видима назва версії.</dd>
+<dt>Merged Manifest</dt><dd>Підсумкові налаштування застосунку з урахуванням бібліотек і варіанта збірки.</dd>
+<dt>Keystore / alias</dt><dd>Сховище ключів і назва конкретного ключа в ньому.</dd>
+<dt>Upload key</dt><dd>Ключ, яким розробник підписує пакет для завантаження у Play.</dd>
+<dt>App signing key</dt><dd>Ключ, яким підписано APK для користувача.</dd>
+<dt>Firebase AI Logic</dt><dd>Сервіс і SDK для доступу до моделей Gemini із застосунку.</dd>
+<dt>App Check</dt><dd>Механізм Firebase для перевірки автентичності клієнтських запитів.</dd>
+<dt>Data safety</dt><dd>Декларація Play про збір, передачу та захист даних.</dd>
+<dt>Opt-in</dt><dd>Явне приєднання тестера до тестового каналу.</dd>
+<dt>Rollout</dt><dd>Поширення релізу серед користувачів.</dd>
+<dt>ANR / Android vitals</dt><dd>Стан «застосунок не відповідає» і розділ Play з показниками стабільності.</dd>
+<dt>D-U-N-S</dt><dd>Ідентифікатор організації, який використовують для перевірки акаунта.</dd>
+</dl></article>
+<article id="faq" class="resource"><h2>Часті запитання</h2>
+<details id="faq-1"><summary>Чи треба знати Kotlin?</summary><p>Почни з промпту для «Моїх справ». Перевір код через збірку й сценарії користувача. <a href="#lesson-3">Перший проєкт</a>.</p></details>
+<details id="faq-2"><summary>Чи треба встановлювати Java?</summary><p>Android Studio постачається з JBR. Окрема JDK потрібна, коли проєкт має конкретну вимогу. <a href="#lesson-2">Налаштування</a>.</p></details>
+<details id="faq-3"><summary>Чи можна почати без Android-телефона?</summary><p>Так, спробуй хмарний Preview або локальний емулятор. Play може окремо вимагати фізичний пристрій для перевірки акаунта. <a href="#lesson-6">Емулятор</a>.</p></details>
+<details id="faq-4"><summary>Чи відкриється APK на iPhone?</summary><p>APK призначений для Android. На iPhone можна відкрити браузерний інтерфейс, якщо він доступний, а перевіряти APK слід на Android.</p></details>
+<details id="faq-5"><summary>Де знайти Android-режим AI Studio?</summary><p>У Build вибери Android у перемикачі платформи. Якщо режим недоступний, використай локальний шаблон Empty Activity та агента. <a href="#lesson-3">Альтернатива</a>.</p></details>
+<details id="faq-6"><summary>Чи працює ZIP як Git Pull?</summary><p>ZIP дає копію файлів на момент експорту. Pull отримує та інтегрує коміти з віддаленої гілки. <a href="#lesson-7">Процес змін</a>.</p></details>
+<details id="faq-7"><summary>Чи є прямий GitHub-експорт з Android-проєкту AI Studio?</summary><p>За Android-документацією, перевіреною 04.12.2026, доступний ZIP. <a href="https://aistudio.google.com/docs/aistudio-android#export-limitations">Обмеження експорту</a>.</p></details>
+<details id="faq-8"><summary>Яку папку відкривати після ZIP?</summary><p>Ту, де є settings.gradle.kts або settings.gradle і Gradle Wrapper. <a href="#lesson-4">Відкриття проєкту</a>.</p></details>
+<details id="faq-9"><summary>Чому Gradle Sync не працює?</summary><p>Перевір першу помилку у Build, SDK, Gradle JDK, мережу та корінь проєкту. <a href="#lesson-8">Діагностика</a>.</p></details>
+<details id="faq-10"><summary>Чому телефон не видно в Studio?</summary><p>Перевір кабель передачі даних, USB debugging, RSA-підтвердження та драйвер на Windows. <a href="#lesson-5">Підключення</a>.</p></details>
+<details id="faq-11"><summary>Що означає unauthorized у adb?</summary><p>Пристрій видно, але він ще не підтвердив довіру до цього комп’ютера. Розблокуй його та підтвердь RSA.</p></details>
+<details id="faq-12"><summary>Де шукати помилку після натискання кнопки?</summary><p>У Logcat вибери пристрій і відфільтруй <code>package:mine is:crash</code>. <a href="#lesson-8">Порядок дій</a>.</p></details>
+<details id="faq-13"><summary>Чи потрібен Gemini в готовому застосунку?</summary><p>Офлайн-версія «Моїх справ» працює локально. Пропозиції Gemini — факультативне розширення. <a href="#lesson-10">Функції ШІ</a>.</p></details>
+<details id="faq-14"><summary>Де тримати ключ Gemini?</summary><p>Для серверного сценарію тримай секрет на сервері. Для Firebase дотримуйся налаштувань AI Logic та App Check. <a href="#lesson-10">Два варіанти</a>.</p></details>
+<details id="faq-15"><summary>Що відправляти другові: APK чи AAB?</summary><p>Для встановлення на Android надішли підписаний APK. AAB завантажують у Play. <a href="#lesson-13">Підписування</a>.</p></details>
+<details id="faq-16"><summary>Навіщо резервна копія keystore?</summary><p>Сумісність підпису потрібна для оновлення. Створи зашифровану копію й перевір доступ до неї. <a href="#lesson-13">Ключі</a>.</p></details>
+<details id="faq-17"><summary>Чи потрібні 25 доларів для локального APK?</summary><p>Внесок стосується реєстрації Play Console. Вимоги для поширення поза Play звір окремо. <a href="#costs">Витрати</a>.</p></details>
+<details id="faq-18"><summary>Чи можна опублікувати без Google Play?</summary><p>Так, наприклад через GitHub Releases. Перед поширенням звір правила Android для цільового регіону. <a href="#lesson-14">Канали</a>.</p></details>
+<details id="faq-19"><summary>Чи потрібна політика застосунку без мережі?</summary><p>Для публікації в Play підготуй політику навіть для базової версії. Опиши фактичне зберігання й результати аудиту. <a href="#privacy">Шаблон</a>.</p></details>
+<details id="faq-20"><summary>Чи можна автоматично відповісти «Data safety: немає даних»?</summary><p>Спочатку перевір SDK, мережу та поведінку конкретної релізної збірки. <a href="#lesson-16">Приклади відповідей</a>.</p></details>
+<details id="faq-21"><summary>Скільки тестерів потрібно для нового особистого акаунта?</summary><p>Для акаунтів після 13.11.2023 потрібно щонайменше 12 учасників Closed testing з безперервним opt-in від 14 днів. <a href="#lesson-17">Тестові канали</a>.</p></details>
+<details id="faq-22"><summary>Чи є публікація з AI Studio готовим production-релізом?</summary><p>Документований потік AI Studio публікує у внутрішній тестовий канал. <a href="#lesson-17">Production у Play Console</a>.</p></details>
+<details id="faq-23"><summary>Чому оновлення просить видалити стару версію?</summary><p>Перевір applicationId, версії і підписи. Видалення може стерти локальні справи. <a href="#lesson-18">Перевірка оновлення</a>.</p></details>
+</article>
+      </div>
+    </main>
+  </div>
+  <footer class="footer"><strong>Android AI Lab</strong><span>Навчальний курс українською</span><a href="https://github.com/sunmeat/ai_android">Репозиторій GitHub</a></footer>
+  <div id="feedback" class="sr-only" role="status"></div>
+</body>
+</html>

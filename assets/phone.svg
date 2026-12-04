@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" width="360" height="330">
+  <defs>
+    <linearGradient id="device" x2="1" y2="1"><stop stop-color="#5e796b"/><stop offset="1" stop-color="#1d3f33"/></linearGradient>
+    <linearGradient id="screen" x2="0" y2="1"><stop stop-color="#ecf8e0"/><stop offset="1" stop-color="#d7efcc"/></linearGradient>
+  </defs>
+  <g fill="none" stroke="#a0d3ac" opacity=".27">
+    <circle cx="198" cy="163" r="127"/><circle cx="198" cy="163" r="149" stroke-dasharray="2 8"/>
+    <path d="M29 164h32m268 0h21M200 12v32m0 241v29M60 66h25M73 53v25m227 176h28m-14-14v28"/>
+  </g>
+  <g fill="#a8e18b"><circle cx="60" cy="164" r="3"/><circle cx="329" cy="164" r="3"/><circle cx="198" cy="36" r="3"/></g>
+  <g transform="translate(119 20) rotate(10 76 144)">
+    <rect x="-3" y="6" width="164" height="289" rx="31" fill="#071b14" opacity=".46"/>
+    <rect width="154" height="289" rx="27" fill="url(#device)" stroke="#a2b8a5" stroke-width="1.2"/>
+    <rect x="6" y="6" width="142" height="277" rx="23" fill="url(#screen)" stroke="#172e25" stroke-width="2"/>
+    <rect x="62" y="14" width="30" height="6" rx="3" fill="#19392d"/>
+    <g font-family="system-ui,sans-serif" fill="#223c2e">
+      <text x="19" y="45" font-size="8" font-weight="700" letter-spacing="1.2">СЬОГОДНІ</text>
+      <text x="18" y="65" font-size="17" font-weight="800">Мої справи</text>
+    </g>
+    <g fill="#fff" fill-opacity=".67" stroke="#afc9a8" stroke-width=".6"><rect x="15" y="86" width="124" height="30" rx="8"/><rect x="15" y="123" width="124" height="30" rx="8"/><rect x="15" y="160" width="124" height="30" rx="8"/></g>
+    <g font-family="system-ui,sans-serif" font-size="8.4" fill="#223c2e"><text x="37" y="105">Купити хліб</text><text x="37" y="142">Прочитати розділ</text><text x="37" y="179">Перевірити APK</text></g>
+    <circle cx="26" cy="101" r="5" fill="#26714c"/><path d="m23.5 101 1.7 1.8 3.1-3.3" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="none" stroke="#548368"><circle cx="26" cy="138" r="5"/><circle cx="26" cy="175" r="5"/></g>
+    <rect x="105" y="230" width="31" height="31" rx="10" fill="#28664b"/><path d="M121 239v13m-6-7h12" stroke="#e8ffdf" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="59" y="272" width="36" height="2.5" rx="1.2" fill="#426954"/>
+  </g>
+  <g transform="translate(41 185)">
+    <rect width="75" height="43" rx="10" fill="#bafa7b" stroke="#ddffbe"/>
+    <path d="m13 13-6 8 6 8m8-16 6 8-6 8" stroke="#214230" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="36" y="25" font-size="11" font-weight="800" font-family="system-ui,sans-serif" fill="#214230">APK</text>
+  </g>
+  <g transform="translate(278 80)" stroke="#c2f69c" stroke-linecap="round" stroke-width="2" fill="none"><path d="M22 0c0 15 5 20 22 22-17 1-22 8-22 22C22 30 16 23 0 22 16 20 22 15 22 0Z"/><path d="M45 2v12m-6-6h12"/></g>
+</svg>
