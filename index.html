@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Безкоштовний український курс із 24 практичних розділи. Створи Android-застосунок із ШІ, протестуй, збери APK і підготуй публікацію у Google Play.">
+  <meta name="description" content="Безкоштовний український курс із 25 практичних розділів. Створи Android-застосунок із ШІ, протестуй, збери APK і підготуй публікацію у Google Play.">
   <meta property="og:title" content="Android AI Lab — від промпту до Google Play">
   <meta property="og:description" content="Практичний український курс зі створення Android-застосунків за допомогою ШІ.">
   <meta property="og:type" content="website">
@@ -11,6 +11,20 @@
   <link rel="canonical" href="https://sunmeat.github.io/ai_android/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css?v=3">
+  <script>
+    try {
+      const key = "android-ai-lab-progress";
+      const migration = "android-ai-lab-progress-lovable-v1";
+      if (!localStorage.getItem(migration)) {
+        const saved = JSON.parse(localStorage.getItem(key) || "[]");
+        if (Array.isArray(saved)) localStorage.setItem(key, JSON.stringify(saved.map(value => {
+          const id = String(value);
+          return ["22", "23", "24"].includes(id) ? String(Number(id) + 1) : id;
+        })));
+        localStorage.setItem(migration, "1");
+      }
+    } catch {}
+  </script>
   <script src="assets/app.js?v=3" defer></script>
   <title>Android AI Lab — від промпту до Google Play</title>
 </head>
@@ -33,8 +47,8 @@
   <div id="top" class="layout">
     <aside id="sidebar" class="sidebar" aria-label="Зміст курсу">
       <div class="progress-panel">
-        <div><label for="progress">Твій прогрес</label><output id="count" for="progress">0 / 24</output></div>
-        <progress id="progress" max="24" value="0"></progress>
+        <div><label for="progress">Твій прогрес</label><output id="count" for="progress">0 / 25</output></div>
+        <progress id="progress" max="25" value="0"></progress>
       </div>
       <nav class="lab-switch" aria-label="Інші лабораторії">
         <h2>Лабораторії</h2>
@@ -68,9 +82,10 @@
 <a href="#lesson-19" data-index="19"><span class="nav-number">19</span><span>React Native · Expo Go · Codex</span></a>
 <a href="#lesson-20" data-index="20"><span class="nav-number">20</span><span>FlutterFlow + AI</span></a>
 <a href="#lesson-21" data-index="21"><span class="nav-number">21</span><span>Rork / Replit Agent</span></a>
-<a href="#lesson-22" data-index="22"><span class="nav-number">22</span><span>Web + Capacitor</span></a>
-<a href="#lesson-23" data-index="23"><span class="nav-number">23</span><span>Kotlin Multiplatform</span></a>
-<a href="#lesson-24" data-index="24"><span class="nav-number">24</span><span>Нативна iOS · SwiftUI · Xcode</span></a>
+<a href="#lesson-22" data-index="22"><span class="nav-number">22</span><span>Lovable · Mobile Apps</span></a>
+<a href="#lesson-23" data-index="23"><span class="nav-number">23</span><span>Web + Capacitor</span></a>
+<a href="#lesson-24" data-index="24"><span class="nav-number">24</span><span>Kotlin Multiplatform</span></a>
+<a href="#lesson-25" data-index="25"><span class="nav-number">25</span><span>Нативна iOS · SwiftUI · Xcode</span></a>
 <h2>Матеріали</h2>
 <a href="#route" class="resource-link">Помічник маршруту</a>
 <a href="#costs" class="resource-link">Витрати</a>
@@ -98,7 +113,7 @@
             <div class="hero-actions"><a class="primary" href="#lesson-1">Почати навчання</a><a class="secondary" href="#route">Обрати маршрут</a></div>
           </div>
           <img class="hero-art" src="assets/phone.svg" alt="Ілюстрація застосунку «Мої справи» з позначками виконання" width="360" height="330">
-          <div class="hero-meta"><span>24 розділи</span><span>Для початківців</span><span>Kotlin · Expo · Flutter · Swift</span></div>
+          <div class="hero-meta"><span>25 розділів</span><span>Для початківців</span><span>Kotlin · Expo · Flutter · Swift</span></div>
         </section>
         <div class="shortcuts" aria-label="Швидкі посилання">
           <a href="#prompts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7 5 5-5 5m6 0h5M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>Банк промптів</a>
@@ -581,11 +596,40 @@ npx eas-cli@latest build --platform android --profile preview</pre></div>
 <p class="sources"><b>Джерела</b> <a href="https://rork.com/pricing">Rork Pricing</a> · <a href="https://rork.com/faq">Rork FAQ</a> · <a href="https://docs.rork.com/android/rork-android">Rork Android</a> · <a href="https://replit.com/mobile-apps">Replit Mobile</a> · <a href="https://replit.com/pricing">Replit Pricing</a> · <a href="https://docs.replit.com/category/billing">Replit Billing</a> · <a href="https://expo.dev/pricing">EAS Pricing</a></p>
 <h3>Практична робота</h3>
 <ul class="checks"><li><label><input type="checkbox" data-check="rork-replit-1"> Обрано платформу і створено прототип.</label></li><li><label><input type="checkbox" data-check="rork-replit-2"> Перевірено доступні екрани та навігацію.</label></li><li><label><input type="checkbox" data-check="rork-replit-3"> Задокументовано, яка технологія та кодова база згенеровані.</label></li><li><label><input type="checkbox" data-check="rork-replit-4"> За доступного плану отримано APK або експорт коду; без платного доступу — продемонстровано доступний прототип.</label></li></ul>
-<p><strong>Що здати:</strong> скриншоти, початковий промпт, опис архітектури й обмежень тарифу; за можливості — GitHub та APK. Альтернативний безкоштовний маршрут для повноцінної збірки — <a href="#lesson-19">Expo</a> або <a href="#lesson-22">Capacitor</a>.</p>
+<p><strong>Що здати:</strong> скриншоти, початковий промпт, опис архітектури й обмежень тарифу; за можливості — GitHub та APK. Альтернативний безкоштовний маршрут для повноцінної збірки — <a href="#lesson-19">Expo</a> або <a href="#lesson-23">Capacitor</a>.</p>
 <label class="donebox"><input type="checkbox" data-done="21"> Розділ пройдено</label>
 </article>
 <article id="lesson-22" class="lesson" aria-labelledby="title-22">
-<header class="lesson-header"><span class="lesson-number">22</span><h2 id="title-22">Web + Capacitor: перетворення сайту на мобільний застосунок</h2><a class="anchor" href="#lesson-22" aria-label="Посилання на розділ 22">#</a></header>
+<header class="lesson-header"><span class="lesson-number">22</span><h2 id="title-22">Lovable: нативні Android та iOS-застосунки з AI</h2><a class="anchor" href="#lesson-22" aria-label="Посилання на розділ 22">#</a></header>
+<p><strong>Новинка 17 грудня 2026 року.</strong> <a href="https://lovable.dev/">Lovable</a> додав нативну мобільну розробку (beta). Тепер можна згенерувати не лише адаптивний сайт, а й застосунок на React Native та Expo зі спільною кодовою базою для Android та iOS. Є браузерний перегляд, хмарні пристрої, встановлення APK і публікація у магазинах. Android Studio для цього маршруту не обов’язкова.</p>
+<figure class="diagram"><svg viewBox="0 0 540 115" width="540" style="display:block;max-width:100%;height:auto" role="img" aria-labelledby="lovable-diagram"><title id="lovable-diagram">Промпт → Lovable → Android та iOS</title><g fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"><rect x="4" y="8" width="160" height="92" rx="12"/><rect x="190" y="8" width="160" height="92" rx="12"/><rect x="376" y="8" width="160" height="92" rx="12"/></g><g stroke="var(--muted)" fill="none" stroke-width="2"><path d="M164 54h23m-7-5 7 5-7 5 M350 54h23m-7-5 7 5-7 5"/></g><g fill="currentColor" text-anchor="middle" font-size="15"><text x="84" y="49">Промпт</text><text x="84" y="69" font-size="12">Ідея й дизайн</text><text x="270" y="49">Lovable</text><text x="270" y="69" font-size="12">Expo · React Native</text><text x="456" y="49">Android / iOS</text><text x="456" y="69" font-size="12">APK · TestFlight · Git</text></g></svg><figcaption>Мобільний код, хмарний backend за потреби та власний Git-репозиторій.</figcaption></figure>
+<h3>1. Створи мобільний проєкт</h3>
+<p>Увійди на <a href="https://lovable.dev/">lovable.dev</a>. У новому проєкті попроси створити саме native mobile app для iPhone та Android, а не mobile-friendly website. Можна також додати мобільну версію до наявного проєкту Lovable на новому стеку TanStack Start. Старі вебпроєкти мають інші обмеження.</p>
+<div class="prompt"><div class="prompt-head"><h3>Промпт · перший мобільний застосунок</h3><button class="copy" type="button" aria-label="Копіювати: Промпт · перший мобільний застосунок">Копіювати</button></div><pre>Створи нативний мобільний застосунок «Мій університет» для Android та iOS на Expo і React Native, а не вебсайт або PWA. Українська мова, три екрани: розклад, список справ, налаштування. Додай нативну навігацію, темну тему, порожній стан, локальне збереження. Не підключай платні API без мого дозволу. Підготуй застосунок до встановлення на телефон.</pre></div>
+<h3>2. Швидкий перегляд і зміни</h3>
+<ol><li>Перевір браузерний Preview.</li><li>Відкрий хмарний перегляд пристрою iPhone або Android; перевір навігацію, жести, дозволи та розміри екранів.</li><li>Уточнюй дизайн і функціональність короткими промптами. Не проси перебудовувати весь проєкт після кожної зміни.</li><li>Камеру, GPS та інші фізичні функції остаточно перевіряй на реальному пристрої.</li></ol>
+<h3>3. Встанови самостійний APK</h3>
+<ol><li>Під мобільним Preview натисни <strong>Install → Try on Android</strong>.</li><li>Після готовності збірки відскануй QR-код телефоном, завантаж APK та встанови його, за потреби дозволивши встановлення з цього джерела.</li><li>Відкрий застосунок із власної іконки. Локальний Metro Bundler, Expo Go та увімкнений комп’ютер не потрібні.</li><li>Перевір офлайн-функції без інтернету. Якщо є Lovable Cloud, зовнішній API або синхронізація, ці можливості потребують доступного backend.</li></ol>
+<p>Для прямого тестового APK акаунт Google Play не потрібний. Для публікації Lovable готує підписаний AAB та матеріали сторінки магазину; завантаж їх у Play Console. Дивись <a href="https://docs.lovable.dev/features/mobile-apps-google-play">інструкцію Google Play</a> і <a href="#lesson-17">розділ 17</a>.</p>
+<h3>4. iPhone: TestFlight та App Store</h3>
+<p>У меню Install обери Try on iOS, підключи свій Apple Developer Account і встанови TestFlight. Lovable надсилає збірку до Apple; відкрий тестове запрошення на телефоні. Для стабільного поширення підготуй сторінку App Store та надішли застосунок на перевірку. TestFlight-збірки мають строк дії до 90 днів; це не вільне встановлення IPA. Для цього маршруту потрібне платне членство Apple, навіть якщо Lovable використовується безкоштовно.</p>
+<h3>5. Експорт та синхронізація з GitHub</h3>
+<ol><li>У налаштуваннях workspace підключи GitHub із потрібними правами.</li><li>У проєкті відкрий <strong>More → Developer → Git → GitHub</strong> або GitHub у меню дій чату.</li><li>Обери акаунт/організацію та зв’яжи проєкт. Lovable створить новий репозиторій (типово приватний).</li><li>Перевір, що в GitHub є код мобільної частини та потрібні конфігурації, а не лише вебсайт. Склонуй репозиторій у Codex.</li><li>Git sync доступний навіть на Free. Пряме завантаження ZIP і редагування коду у вбудованому редакторі залежать від тарифу. Не коміть .env, ключі, токени й файли підписування.</li></ol>
+<div class="prompt"><div class="prompt-head"><h3>Промпт для Codex після експорту</h3><button class="copy" type="button" aria-label="Копіювати: Промпт для Codex після експорту">Копіювати</button></div><pre>Проаналізуй клонований Lovable-проєкт. Знайди мобільний Expo-пакет, package.json, конфігурацію app.json/app.config та залежності. Не створюй проєкт заново. Поясни, як запустити мобільну частину локально, які сервіси backend необхідні та які змінні середовища потрібні (без значень секретів). Якщо проєкт сумісний з EAS, підготуй preview-профіль для APK, перевір залежності та дай команди збірки.</pre></div>
+<p>Після експорту можна продовжити розробку самостійно; конкретні команди залежать від структури репозиторію. Для сумісного Expo-проєкту використовуй <a href="#lesson-19">розділ 19</a>. Git sync не є автоматичним імпортом довільного наявного GitHub-репозиторію.</p>
+<h3>6. Backend, API та дані</h3>
+<p>Lovable Cloud може забезпечити авторизацію, базу даних, файлове сховище та серверну логіку для веб і мобільної частин. Для власного AI API використовуй серверні функції та HTTPS; секрети залишай на сервері. Перевір доступ до даних різних користувачів, валідацію, правила доступу, дозволи та видалення даних.</p>
+<h3>7. Тарифи та ліміти станом на 22.12.2026</h3>
+<table><thead><tr><th scope="col">План / ресурс</th><th scope="col">Умови</th></tr></thead><tbody><tr><td>Free</td><td>$0; 5 build-кредитів на день, максимум 30 на місяць; Git sync та створення mobile apps.</td></tr><tr><td>Pro</td><td>Від $25/місяць за 100 підписних кредитів; додаткові щоденні кредити, редагування та ZIP-експорт коду.</td></tr><tr><td>Business</td><td>Від $50/місяць за 100 підписних кредитів; розширені командні налаштування та контроль.</td></tr><tr><td>Хмарні пристрої</td><td>10 безкоштовних кредитів на тиждень на workspace, приблизно 2 години перегляду; після цього витрати за хвилини.</td></tr><tr><td>Cloud / AI / конектори</td><td>Окремі щомісячні гранти: 20 Cloud, 4 AI та 1 connector credit на Free/Pro/Business; додаткове використання може коштувати грошей.</td></tr><tr><td>Магазини</td><td>Google Play $25 одноразово; Apple Developer Program $99/рік для TestFlight і стандартної публікації.</td></tr></tbody></table>
+<p><strong>Тимчасова акція:</strong> до 31.12.2026 перший промпт створення мобільного застосунку покривається до 20 кредитів (один раз, не в Goal Mode; перевір умови акції в акаунті). Це не постійний безліміт. Кількість кредитів не дорівнює кількості промптів. Викладачі можуть <a href="https://lovable.dev/students">подати заявку на кредити для групи</a>, студенти — перевірити освітню знижку.</p>
+<p class="sources"><b>Джерела</b> <a href="https://lovable.dev/en/blog/native-mobile-apps-in-lovable">Анонс від 17.12.2026</a> · <a href="https://docs.lovable.dev/features/mobile-apps">Mobile apps (beta)</a> · <a href="https://docs.lovable.dev/introduction/subscription-plans">Плани й квоти</a> · <a href="https://lovable.dev/pricing">Актуальні ціни</a> · <a href="https://docs.lovable.dev/introduction/faq">Git sync та FAQ</a></p>
+<h3>Практична робота</h3>
+<ul class="checks"><li><label><input type="checkbox" data-check="lovable-project"> Створено native mobile app, а не сайт.</label></li><li><label><input type="checkbox" data-check="lovable-preview"> Перевірено мобільний інтерфейс.</label></li><li><label><input type="checkbox" data-check="lovable-apk"> Встановлено APK на Android і перевірено без локального сервера.</label></li><li><label><input type="checkbox" data-check="lovable-git"> Підключено GitHub, перевірено мобільний код.</label></li></ul>
+<p><strong>Що здати:</strong> GitHub, APK або посилання на збірку, два скриншоти, опис використаних кредитів та перевірених функцій. Не купуй тариф лише заради оцінки.</p>
+<label class="donebox"><input type="checkbox" data-done="22"> Розділ пройдено</label>
+</article>
+<article id="lesson-23" class="lesson" aria-labelledby="title-23">
+<header class="lesson-header"><span class="lesson-number">23</span><h2 id="title-23">Web + Capacitor: перетворення сайту на мобільний застосунок</h2><a class="anchor" href="#lesson-23" aria-label="Посилання на розділ 23">#</a></header>
 
 <p><strong>Найкращий спосіб використати готовий вебпроєкт.</strong> <a href="https://capacitorjs.com/">Capacitor</a> — відкритий нативний runtime, який вбудовує зібраний HTML/CSS/JavaScript у мобільний WebView та дає доступ до можливостей пристрою через плагіни. Це не просто ярлик сайту й не повністю нативний UI: вебінтерфейс виконується всередині нативного контейнера.</p>
 <figure class="diagram"><svg viewBox="0 0 540 106" width="540" style="display:block;max-width:100%;height:auto" role="img" aria-labelledby="cap-diagram-title"><title id="cap-diagram-title">React / Vue|HTML · CSS · JS → Capacitor|WebView + плагіни → Android / iOS|Власний пакет</title><g fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"><rect x="4" y="8" width="160" height="88" rx="12"/><rect x="190" y="8" width="160" height="88" rx="12"/><rect x="376" y="8" width="160" height="88" rx="12"/></g><g stroke="var(--muted)" fill="none" stroke-width="2"><path d="M164 52h23m-7-5 7 5-7 5 M350 52h23m-7-5 7 5-7 5"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="84" y="48">React / Vue</text><text x="84" y="67" font-size="12">HTML · CSS · JS</text><text x="270" y="48">Capacitor</text><text x="270" y="67" font-size="12">WebView + плагіни</text><text x="456" y="48">Android / iOS</text><text x="456" y="67" font-size="12">Власний пакет</text></g></svg><figcaption>Від ідеї до результату: React / Vue — HTML · CSS · JS → Capacitor — WebView + плагіни → Android / iOS — Власний пакет.</figcaption></figure>
@@ -638,10 +682,10 @@ npx cap open ios</pre></div>
 <h3>Практична робота</h3>
 <ul class="checks"><li><label><input type="checkbox" data-check="cap-1"> Вибрано готовий вебпроєкт і створено статичну збірку.</label></li><li><label><input type="checkbox" data-check="cap-2"> Додано Capacitor Android.</label></li><li><label><input type="checkbox" data-check="cap-3"> Перевірено роботу одного нативного плагіна.</label></li><li><label><input type="checkbox" data-check="cap-4"> Отримано APK та перевірено його без локального вебсервера.</label></li></ul>
 <p><strong>Що здати:</strong> GitHub, APK, два скриншоти та коротке пояснення, що працює офлайн, а для чого потрібен backend.</p>
-<label class="donebox"><input type="checkbox" data-done="22"> Розділ пройдено</label>
+<label class="donebox"><input type="checkbox" data-done="23"> Розділ пройдено</label>
 </article>
-<article id="lesson-23" class="lesson" aria-labelledby="title-23">
-<header class="lesson-header"><span class="lesson-number">23</span><h2 id="title-23">Kotlin Multiplatform в Android Studio</h2><a class="anchor" href="#lesson-23" aria-label="Посилання на розділ 23">#</a></header>
+<article id="lesson-24" class="lesson" aria-labelledby="title-24">
+<header class="lesson-header"><span class="lesson-number">24</span><h2 id="title-24">Kotlin Multiplatform в Android Studio</h2><a class="anchor" href="#lesson-24" aria-label="Посилання на розділ 24">#</a></header>
 
 <p><strong>Спільний Kotlin-код для Android та iOS.</strong> <a href="https://kotlinlang.org/multiplatform/">Kotlin Multiplatform (KMP)</a> дає змогу повторно використовувати бізнес-логіку, мережевий шар та моделі даних. <a href="https://www.jetbrains.com/compose-multiplatform/">Compose Multiplatform</a> додатково дозволяє спільний UI. Це особливо корисно після розділів про Kotlin і Jetpack Compose.</p>
 <figure class="diagram"><svg viewBox="0 0 540 106" width="540" style="display:block;max-width:100%;height:auto" role="img" aria-labelledby="kmp-diagram-title"><title id="kmp-diagram-title">Kotlin commonMain|Логіка · дані → Compose UI|Або нативний UI → Android / iOS|Платформні API</title><g fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"><rect x="4" y="8" width="160" height="88" rx="12"/><rect x="190" y="8" width="160" height="88" rx="12"/><rect x="376" y="8" width="160" height="88" rx="12"/></g><g stroke="var(--muted)" fill="none" stroke-width="2"><path d="M164 52h23m-7-5 7 5-7 5 M350 52h23m-7-5 7 5-7 5"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="84" y="48">Kotlin commonMain</text><text x="84" y="67" font-size="12">Логіка · дані</text><text x="270" y="48">Compose UI</text><text x="270" y="67" font-size="12">Або нативний UI</text><text x="456" y="48">Android / iOS</text><text x="456" y="67" font-size="12">Платформні API</text></g></svg><figcaption>Від ідеї до результату: Kotlin commonMain — Логіка · дані → Compose UI — Або нативний UI → Android / iOS — Платформні API.</figcaption></figure>
@@ -674,10 +718,10 @@ npx cap open ios</pre></div>
 <h3>Практична робота</h3>
 <ul class="checks"><li><label><input type="checkbox" data-check="kmp-1"> Створено KMP-проєкт в Android Studio.</label></li><li><label><input type="checkbox" data-check="kmp-2"> Реалізовано спільну логіку та UI.</label></li><li><label><input type="checkbox" data-check="kmp-3"> Перевірено Android і отримано APK.</label></li><li><label><input type="checkbox" data-check="kmp-4"> За наявності Mac перевірено iOS; за його відсутності чесно позначено, що iOS не тестувався.</label></li></ul>
 <p><strong>Що здати:</strong> GitHub, Android APK, скриншот структури модулів та пояснення, що саме спільне між платформами.</p>
-<label class="donebox"><input type="checkbox" data-done="23"> Розділ пройдено</label>
+<label class="donebox"><input type="checkbox" data-done="24"> Розділ пройдено</label>
 </article>
-<article id="lesson-24" class="lesson" aria-labelledby="title-24">
-<header class="lesson-header"><span class="lesson-number">24</span><h2 id="title-24">Нативна розробка iOS: Swift, SwiftUI та Xcode</h2><a class="anchor" href="#lesson-24" aria-label="Посилання на розділ 24">#</a></header>
+<article id="lesson-25" class="lesson" aria-labelledby="title-25">
+<header class="lesson-header"><span class="lesson-number">25</span><h2 id="title-25">Нативна розробка iOS: Swift, SwiftUI та Xcode</h2><a class="anchor" href="#lesson-25" aria-label="Посилання на розділ 25">#</a></header>
 
 <p><strong>Окремий нативний шлях для Apple.</strong> Swift — мова програмування, SwiftUI — декларативний UI-фреймворк Apple, Xcode — IDE та інструментарій збірки. На відміну від Expo чи Flutter, цей проєкт орієнтований на Apple-платформи. Android-версія потребуватиме окремої реалізації або спільного модуля KMP.</p>
 <figure class="diagram"><svg viewBox="0 0 540 106" width="540" style="display:block;max-width:100%;height:auto" role="img" aria-labelledby="ios-diagram-title"><title id="ios-diagram-title">Промпт|Codex / AI → Swift + SwiftUI|Xcode на macOS → iPhone|Simulator · TestFlight</title><g fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"><rect x="4" y="8" width="160" height="88" rx="12"/><rect x="190" y="8" width="160" height="88" rx="12"/><rect x="376" y="8" width="160" height="88" rx="12"/></g><g stroke="var(--muted)" fill="none" stroke-width="2"><path d="M164 52h23m-7-5 7 5-7 5 M350 52h23m-7-5 7 5-7 5"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="84" y="48">Промпт</text><text x="84" y="67" font-size="12">Codex / AI</text><text x="270" y="48">Swift + SwiftUI</text><text x="270" y="67" font-size="12">Xcode на macOS</text><text x="456" y="48">iPhone</text><text x="456" y="67" font-size="12">Simulator · TestFlight</text></g></svg><figcaption>Від ідеї до результату: Промпт — Codex / AI → Swift + SwiftUI — Xcode на macOS → iPhone — Simulator · TestFlight.</figcaption></figure>
@@ -714,7 +758,7 @@ xcrun simctl list devices available</pre></div>
 <h3>Практична робота</h3>
 <ul class="checks"><li><label><input type="checkbox" data-check="ios-native-1"> Створено SwiftUI-проєкт або підготовлено його вихідний код.</label></li><li><label><input type="checkbox" data-check="ios-native-2"> Реалізовано мінімум два екрани та інтерактивність.</label></li><li><label><input type="checkbox" data-check="ios-native-3"> За наявності Mac перевірено Simulator або власний iPhone.</label></li><li><label><input type="checkbox" data-check="ios-native-4"> Задокументовано Bundle Identifier, спосіб підписування та обмеження поширення.</label></li></ul>
 <p><strong>Що здати:</strong> GitHub, відео або скриншоти реального запуску, короткий опис середовища. Якщо Mac недоступний, виконай альтернативний маршрут із розділу 19 або 21; не видавай вебмакет за запущений нативний SwiftUI-застосунок.</p>
-<label class="donebox"><input type="checkbox" data-done="24"> Розділ пройдено</label>
+<label class="donebox"><input type="checkbox" data-done="25"> Розділ пройдено</label>
 </article>
         <h2 class="section-title" id="materials">Додаткові матеріали</h2>
         <article id="route" class="resource">
@@ -884,9 +928,10 @@ xcrun simctl list devices available</pre></div>
 <li><a href="#lesson-19">Expo Go та EAS Build · промпти у розділі 19</a></li>
 <li><a href="#lesson-20">FlutterFlow + AI · промпти у розділі 20</a></li>
 <li><a href="#lesson-21">Rork / Replit Agent · промпти у розділі 21</a></li>
-<li><a href="#lesson-22">Web + Capacitor · промпти у розділі 22</a></li>
-<li><a href="#lesson-23">Kotlin Multiplatform · промпти у розділі 23</a></li>
-<li><a href="#lesson-24">SwiftUI та Xcode · промпти у розділі 24</a></li>
+<li><a href="#lesson-22">Lovable · промпти у розділі 22</a></li>
+<li><a href="#lesson-23">Web + Capacitor · промпти у розділі 23</a></li>
+<li><a href="#lesson-24">Kotlin Multiplatform · промпти у розділі 24</a></li>
+<li><a href="#lesson-25">SwiftUI та Xcode · промпти у розділі 25</a></li>
 </ul></details>
 </article>
 <article id="glossary" class="resource"><h2>Глосарій</h2><dl class="definitions">
@@ -937,6 +982,7 @@ xcrun simctl list devices available</pre></div>
 <dt>Flutter / Dart</dt><dd>Кросплатформний UI-фреймворк і мова його застосунків.</dd>
 <dt>FlutterFlow</dt><dd>Візуальне та AI-середовище створення Flutter-проєктів.</dd>
 <dt>Rork / Replit Agent</dt><dd>AI-конструктори застосунків із генерацією коду та тестуванням.</dd>
+<dt>Lovable</dt><dd>AI-конструктор веб- і нативних мобільних застосунків; мобільний режим використовує Expo та React Native.</dd>
 <dt>Capacitor</dt><dd>Нативний runtime для вебзастосунків із доступом до платформних API.</dd>
 <dt>WebView</dt><dd>Компонент для відображення вебінтерфейсу всередині мобільного застосунку.</dd>
 <dt>Kotlin Multiplatform</dt><dd>Технологія спільного Kotlin-коду для різних платформ.</dd>
@@ -974,8 +1020,8 @@ xcrun simctl list devices available</pre></div>
 <details id="faq-22"><summary>Чи є публікація з AI Studio готовим production-релізом?</summary><p>Документований потік AI Studio публікує у внутрішній тестовий канал. <a href="#lesson-17">Production у Play Console</a>.</p></details>
 <details id="faq-expo-metro"><summary>Чи треба постійно запускати Metro для Expo?</summary><p>Для локального перегляду в Expo Go — так. Самостійний APK із профілем preview та вбудованим кодом працює без Metro й комп’ютера. <a href="#lesson-19">Покрокова збірка</a>.</p></details>
 <details id="faq-flutterflow-free"><summary>Чи можна безкоштовно завантажити APK із FlutterFlow?</summary><p>Звичайний Free не включає завантаження APK або коду. Перевір Education або альтернативу Expo / Capacitor. <a href="#lesson-20">Тарифи FlutterFlow</a>.</p></details>
-<details id="faq-ios-windows"><summary>Чи можна розробляти для iOS на Windows?</summary><p>Так, можна створювати спільний код і використовувати хмарну збірку або віддалений Mac. Локальний Xcode та iOS Simulator потребують macOS. <a href="#lesson-24">Нативна iOS</a>.</p></details>
-<details id="faq-capacitor-server"><summary>Чи потрібний вебсервер для APK Capacitor?</summary><p>Ні, якщо статичний вебкод вбудовано в APK. Зовнішній backend потрібен лише для функцій, що до нього звертаються. <a href="#lesson-22">Збірка Capacitor</a>.</p></details>
+<details id="faq-ios-windows"><summary>Чи можна розробляти для iOS на Windows?</summary><p>Так, можна створювати спільний код і використовувати хмарну збірку або віддалений Mac. Локальний Xcode та iOS Simulator потребують macOS. <a href="#lesson-25">Нативна iOS</a>.</p></details>
+<details id="faq-capacitor-server"><summary>Чи потрібний вебсервер для APK Capacitor?</summary><p>Ні, якщо статичний вебкод вбудовано в APK. Зовнішній backend потрібен лише для функцій, що до нього звертаються. <a href="#lesson-23">Збірка Capacitor</a>.</p></details>
 <details id="faq-23"><summary>Чому оновлення просить видалити стару версію?</summary><p>Перевір applicationId, версії і підписи. Видалення може стерти локальні справи. <a href="#lesson-18">Перевірка оновлення</a>.</p></details>
 </article>
       </div>
