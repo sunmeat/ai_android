@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Безкоштовний український курс із 18 практичних розділів. Створи Android-застосунок із ШІ, протестуй, збери APK і підготуй публікацію у Google Play.">
+  <meta name="description" content="Безкоштовний український курс із 19 практичних розділів. Створи Android-застосунок із ШІ, протестуй, збери APK і підготуй публікацію у Google Play.">
   <meta property="og:title" content="Android AI Lab — від промпту до Google Play">
   <meta property="og:description" content="Практичний український курс зі створення Android-застосунків за допомогою ШІ.">
   <meta property="og:type" content="website">
@@ -33,8 +33,8 @@
   <div id="top" class="layout">
     <aside id="sidebar" class="sidebar" aria-label="Зміст курсу">
       <div class="progress-panel">
-        <div><label for="progress">Твій прогрес</label><output id="count" for="progress">0 / 18</output></div>
-        <progress id="progress" max="18" value="0"></progress>
+        <div><label for="progress">Твій прогрес</label><output id="count" for="progress">0 / 19</output></div>
+        <progress id="progress" max="19" value="0"></progress>
       </div>
       <nav class="lab-switch" aria-label="Інші лабораторії">
         <h2>Лабораторії</h2>
@@ -64,6 +64,8 @@
 <a href="#lesson-16" data-index="16"><span class="nav-number">16</span><span>Декларації та сторінка Play</span></a>
 <a href="#lesson-17" data-index="17"><span class="nav-number">17</span><span>Тестові канали та публікація</span></a>
 <a href="#lesson-18" data-index="18"><span class="nav-number">18</span><span>Оновлення після релізу</span></a>
+<h2>Кросплатформна розробка</h2>
+<a href="#lesson-19" data-index="19"><span class="nav-number">19</span><span>React Native · Expo Go · Codex</span></a>
 <h2>Матеріали</h2>
 <a href="#route" class="resource-link">Помічник маршруту</a>
 <a href="#costs" class="resource-link">Витрати</a>
@@ -91,7 +93,7 @@
             <div class="hero-actions"><a class="primary" href="#lesson-1">Почати навчання</a><a class="secondary" href="#route">Обрати маршрут</a></div>
           </div>
           <img class="hero-art" src="assets/phone.svg" alt="Ілюстрація застосунку «Мої справи» з позначками виконання" width="360" height="330">
-          <div class="hero-meta"><span>18 розділів</span><span>Для початківців</span><span>Kotlin · Jetpack Compose</span></div>
+          <div class="hero-meta"><span>19 розділів</span><span>Для початківців</span><span>Kotlin · Jetpack Compose · Expo</span></div>
         </section>
         <div class="shortcuts" aria-label="Швидкі посилання">
           <a href="#prompts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7 5 5-5 5m6 0h5M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>Банк промптів</a>
@@ -390,6 +392,117 @@ Keystore file '…/debug.keystore' not found for signing config 'debugConfig'.</
   <p class="sources"><b>Джерела</b> <a href="https://developer.android.com/studio/publish/versioning">Керування версіями</a> · <a href="https://support.google.com/googleplay/android-developer/answer/6346149">Поетапне розгортання</a> · <a href="https://developer.android.com/topic/performance/vitals">Android vitals</a></p>
   <label class="donebox"><input type="checkbox" data-done="18"> Розділ пройдено</label>
 </article>
+<article id="lesson-19" class="lesson" aria-labelledby="title-19">
+  <header class="lesson-header"><span class="lesson-number">19</span><h2 id="title-19">Android та iOS з React Native, Expo Go і Codex</h2><a class="anchor" href="#lesson-19" aria-label="Посилання на розділ 19">#</a></header>
+  <p><strong>Альтернативний маршрут для вайбкодерів.</strong> Створи один проєкт для Android та iOS, переглянь його на реальному смартфоні й отримай власний APK. Не потрібно вручну писати Kotlin або Swift. На початковому етапі не потрібні Android Studio, емулятор чи Mac.</p>
+  <p><strong>Результат практики:</strong> святковий застосунок «Новорічна ялинка» з анімованими гірляндами, який запускається навіть тоді, коли комп’ютер вимкнено.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 540 230" width="540" style="display:block;max-width:100%;height:auto" role="img" aria-labelledby="expo-diagram-title expo-diagram-desc">
+      <title id="expo-diagram-title">Від промпту до мобільного застосунку</title><desc id="expo-diagram-desc">Студент і Codex створюють проєкт React Native та Expo. Для розробки застосовують Metro і Expo Go, для готового застосунку — EAS Build, APK або iOS-збірку.</desc>
+      <g fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"><rect x="155" y="4" width="230" height="43" rx="10"/><rect x="135" y="65" width="270" height="43" rx="10"/><rect x="5" y="133" width="250" height="42" rx="10"/><rect x="285" y="133" width="250" height="42" rx="10"/><rect x="5" y="190" width="250" height="35" rx="10"/><rect x="285" y="190" width="250" height="35" rx="10"/></g>
+      <g stroke="var(--muted)" fill="none" stroke-width="1.5"><path d="M270 47v18 M270 108v12H130v13 M270 120H410v13 M130 175v15 M410 175v15"/></g>
+      <g fill="currentColor" font-size="14" text-anchor="middle"><text x="270" y="30">Студент + Codex</text><text x="270" y="91">React Native + Expo</text><text x="130" y="159">Metro + Expo Go</text><text x="410" y="159">EAS Build</text><text x="130" y="212">Розробка · QR-код</text><text x="410" y="212">Готовий APK / iOS</text></g>
+    </svg>
+    <figcaption>Одна кодова база. Два режими: швидкий перегляд і самостійна збірка.</figcaption>
+  </figure>
+  <h3>1. Що таке React Native, Expo та Expo Go</h3>
+  <table><thead><tr><th scope="col">Інструмент</th><th scope="col">Для чого потрібний</th></tr></thead><tbody>
+    <tr><td><a href="https://reactnative.dev/">React Native</a></td><td>Фреймворк для мобільних застосунків із JavaScript або TypeScript. Інтерфейс відображається за допомогою нативних компонентів.</td></tr>
+    <tr><td><a href="https://expo.dev/">Expo</a></td><td>Інструменти, SDK та сервіси для розробки, тестування, збірки й публікації.</td></tr>
+    <tr><td><a href="https://expo.dev/go">Expo Go</a></td><td>Готовий застосунок-контейнер для швидкого перегляду навчального проєкту на телефоні. Не підтримує довільний нативний код.</td></tr>
+    <tr><td>Codex</td><td>AI-агент, який створює та змінює файли, виконує команди й допомагає діагностувати помилки.</td></tr>
+    <tr><td><a href="https://docs.expo.dev/build/introduction/">EAS Build</a></td><td>Хмарна збірка самостійних застосунків для Android та iOS.</td></tr>
+  </tbody></table>
+  <p>Спільний код можна також запускати у браузері, якщо використані компоненти й бібліотеки підтримують Web. Окремі функції Android та iOS можуть вимагати різних налаштувань.</p>
+  <h3>2. Підготуй інструменти</h3>
+  <ol><li>Встанови актуальну LTS-версію <a href="https://nodejs.org/">Node.js</a> і <a href="https://git-scm.com/">Git</a>.</li><li>Встанови Codex або інший AI-агент, здатний працювати з локальними файлами.</li><li>Створи безкоштовний <a href="https://expo.dev/signup">акаунт Expo</a>.</li><li>На смартфоні встанови <a href="https://expo.dev/go">Expo Go</a> з Google Play або App Store.</li><li>Відкрий PowerShell через меню «Пуск». Перевір інструменти.</li></ol>
+  <div class="prompt"><div class="prompt-head"><h3>PowerShell · перевірка інструментів</h3><button class="copy" type="button" aria-label="Копіювати: PowerShell · перевірка інструментів">Копіювати</button></div><pre>node -v
+npm -v
+git --version</pre></div>
+  <h3>3. Підключи офіційні Expo Skills до Codex</h3>
+  <p>Плагін надає агенту спеціалізовані інструкції та доступ до Expo MCP Server. Він допомагає працювати з версією SDK, бібліотеками й сервісами Expo. У Codex відкрий <code>/plugins</code> і знайди <code>expo2</code> у каталозі <code>openai-curated-remote</code> або виконай команду:</p>
+  <div class="prompt"><div class="prompt-head"><h3>Встановлення плагіна Expo</h3><button class="copy" type="button" aria-label="Копіювати: Встановлення плагіна Expo">Копіювати</button></div><pre>codex plugin add expo2@openai-curated-remote</pre></div>
+  <p>Якщо синтаксис із символом @ не спрацював:</p>
+  <div class="prompt"><div class="prompt-head"><h3>Альтернативна команда</h3><button class="copy" type="button" aria-label="Копіювати: Альтернативна команда">Копіювати</button></div><pre>codex plugin add expo2 --marketplace openai-curated-remote</pre></div>
+  <p>Якщо PowerShell пише <code>codex is not recognized</code>, встанови CLI або скористайся меню плагінів у застосунку Codex. Шлях до вбудованого codex.exe залежить від версії та способу встановлення; не копіюй чужий абсолютний шлях. Після встановлення відкрий новий чат агента. Якщо каталог недоступний, перевір мережу та повтори команду; Expo CLI працює і без цього плагіна.</p>
+  <p class="sources"><a href="https://docs.expo.dev/agents/codex/">Codex + Expo</a> · <a href="https://docs.expo.dev/skills/">Expo Skills</a> · <a href="https://docs.expo.dev/tutorial/build-with-ai/set-up-your-tools/">Офіційний практикум із ШІ</a></p>
+  <h3>4. Створи перший проєкт</h3>
+  <p>У PowerShell перейди в папку, де зберігаєш навчальні проєкти, та виконуй команди послідовно. Обирай SDK, сумісний із встановленим Expo Go.</p>
+  <div class="prompt"><div class="prompt-head"><h3>Створення проєкту hello</h3><button class="copy" type="button" aria-label="Копіювати: Створення проєкту hello">Копіювати</button></div><pre>npx create-expo-app@latest hello
+cd hello
+npm install</pre></div>
+  <p>Відкрий папку <code>hello</code> в Codex. У ній є <code>package.json</code>, конфігурація застосунку та файли екранів (наприклад, <code>src/app</code> або <code>app</code> залежно від шаблону). Не створюй другий проєкт усередині першого. Якщо Expo повідомляє, що модуль <code>expo</code> не встановлений, спочатку виконай <code>npm install</code> у корені наявного проєкту.</p>
+  <h3>5. Запусти сервер розробки Metro</h3>
+  <div class="prompt"><div class="prompt-head"><h3>Запуск Expo</h3><button class="copy" type="button" aria-label="Копіювати: Запуск Expo">Копіювати</button></div><pre>npx expo start</pre></div>
+  <p>Metro Bundler готує JavaScript-код та передає його клієнту. У терміналі з’являються QR-код, адреса <code>exp://…:8081</code> і команди керування. Для перегляду у браузері можна натиснути <kbd>w</kbd>, якщо встановлено потрібні Web-залежності.</p>
+  <p><strong>Metro — це не сервер готового застосунку.</strong> Він потрібен для швидких змін під час розробки. Коли PowerShell закрито або комп’ютер вимкнено, цей режим перестає працювати. Готовий APK із вбудованим кодом Metro не потребує.</p>
+  <h3>6. Перевір застосунок на Android та iPhone</h3>
+  <ol><li>Підключи смартфон і комп’ютер до однієї локальної мережі Wi-Fi.</li><li>На Android відкрий сканер у Expo Go, на iPhone — системну камеру. Відскануй QR-код із термінала або відкрий відповідне посилання в Expo Go, якщо такий спосіб доступний.</li><li>Не закривай термінал, поки тестуєш проєкт.</li></ol>
+  <p><strong>Якщо з’явилася помилка Failed to download remote update</strong>, перевір, чи запущено Metro, чи не змінилась адреса, чи дозволено Node.js у брандмауері для приватної мережі, чи сумісні версії SDK і Expo Go. Якщо локальна мережа блокує підключення, зупини сервер через Ctrl+C та спробуй тунель:</p>
+  <div class="prompt"><div class="prompt-head"><h3>Підключення через Tunnel</h3><button class="copy" type="button" aria-label="Копіювати: Підключення через Tunnel">Копіювати</button></div><pre>npx expo login
+npx expo start --tunnel</pre></div>
+  <p>Відскануй новий QR-код, а не стару LAN-адресу. Тунель потребує інтернету; якщо він недоступний, перевір <a href="https://docs.expo.dev/get-started/start-developing/">поточні інструкції Expo</a>. Якщо QR-код не поміщається в терміналі, збільш вікно, зменш шрифт або використай посилання з рядка Metro. Для очищення кешу:</p>
+  <div class="prompt"><div class="prompt-head"><h3>Перезапуск Metro з очищенням кешу</h3><button class="copy" type="button" aria-label="Копіювати: Перезапуск Metro з очищенням кешу">Копіювати</button></div><pre>npx expo start --clear</pre></div>
+  <h3>7. Вайбкодинг: перетвори шаблон на власний застосунок</h3>
+  <div class="prompt"><div class="prompt-head"><h3>Промпт · новорічна ялинка</h3><button class="copy" type="button" aria-label="Копіювати: Промпт · новорічна ялинка">Копіювати</button></div><pre>У відкритому Expo-проєкті створи українськомовний застосунок «Новорічна ялинка» на React Native та TypeScript. Додай ялинку із зіркою, подарунки, анімований сніг, гірлянди й кнопку увімкнення та вимкнення вогнів. Підтримай Android та iOS, світлу й темну теми, різні розміри екранів. Використовуй бібліотеки, сумісні з поточною версією Expo SDK та Expo Go. Збережи працездатність, не створюй новий проєкт. Перевір TypeScript і повідом, які файли змінив та як перевірити результат.</pre></div>
+  <p>Fast Refresh показує більшість змін одразу. Після зміни нативних залежностей або конфігурації може знадобитися нова збірка. Попроси агента виправити конкретну помилку, приклавши повний текст журналу, а не лише скриншот.</p>
+  <h3>8. Камера, GPS, дані та ШІ</h3>
+  <table><thead><tr><th scope="col">Бібліотека</th><th scope="col">Практичне завдання</th></tr></thead><tbody>
+    <tr><td><code>expo-camera</code></td><td>Фото предмета, сканування QR</td></tr><tr><td><code>expo-location</code></td><td>Погода для поточного міста</td></tr><tr><td><code>expo-sensors</code></td><td>Реакція на рух телефона</td></tr><tr><td><code>expo-notifications</code></td><td>Нагадування</td></tr><tr><td><code>expo-image-picker</code></td><td>Вибір фото з галереї</td></tr><tr><td><code>expo-audio</code></td><td>Запис і відтворення звуку</td></tr><tr><td><code>expo-video</code></td><td>Відеоплеєр</td></tr><tr><td><code>expo-sqlite</code></td><td>Локальна база даних</td></tr><tr><td><code>expo-file-system</code></td><td>Робота з файлами</td></tr><tr><td><code>expo-local-authentication</code></td><td>Біометрична перевірка</td></tr>
+  </tbody></table>
+  <p>Встановлюй бібліотеки через <code>npx expo install назва-пакета</code>, щоб узгодити їх із SDK. Перевір у <a href="https://docs.expo.dev/versions/latest/">каталозі Expo SDK</a>, які можливості підтримує Expo Go, а для яких потрібна власна <a href="https://docs.expo.dev/develop/development-builds/introduction/">development build</a> (наприклад, деякі push-сповіщення або нативні модулі).</p>
+  <p>Для AI-функцій використовуй схему <strong>смартфон → HTTPS API твого сервера → AI-модель → відповідь</strong>. Наприклад, Android або iPhone фотографує предмет, сервер на Vercel передає фото моделі, а застосунок показує опис. Секретний API-ключ зберігай тільки на сервері, не в мобільному коді, Git або змінних EXPO_PUBLIC_*. Додай обмеження запитів, обробку помилок та згоду на передачу фото.</p>
+  <h3>9. Збери власний APK, який працює без Expo Go та Metro</h3>
+  <p><strong>Ключова відмінність:</strong> для готового застосунку потрібна не development build, а самостійна preview або release-збірка із вбудованим JavaScript-кодом.</p>
+  <table><thead><tr><th scope="col">Expo Go</th><th scope="col">Самостійний APK</th></tr></thead><tbody><tr><td>Швидкий перегляд через QR</td><td>Власна назва, іконка та пакет</td></tr><tr><td>Потрібен Metro для звичайної локальної розробки</td><td>Працює при вимкненому комп’ютері</td></tr><tr><td>Зміни через Fast Refresh</td><td>Для нового бінарного релізу потрібна збірка</td></tr><tr><td>Обмежений набір нативних модулів</td><td>Власні нативні залежності та налаштування</td></tr></tbody></table>
+  <h4>Крок 1. Підготуй EAS CLI</h4><p>Зупини Metro через Ctrl+C. У корені проєкту виконай:</p>
+  <div class="prompt"><div class="prompt-head"><h3>Авторизація та налаштування EAS</h3><button class="copy" type="button" aria-label="Копіювати: Авторизація та налаштування EAS">Копіювати</button></div><pre>npx eas-cli@latest login
+npx eas-cli@latest build:configure</pre></div>
+  <p>CLI може запропонувати створити або прив’язати проєкт Expo — підтвердь свій акаунт і проєкт. Альтернативно встанови CLI глобально командою <code>npm install -g eas-cli</code> і далі використовуй <code>eas</code> замість <code>npx eas-cli@latest</code>.</p>
+  <h4>Крок 2. Налаштуй профіль preview</h4>
+  <p>У корені проєкту відкрий <code>eas.json</code>. Додай або об’єднай ці параметри з наявними, не видаляючи інші потрібні профілі:</p>
+  <div class="prompt"><div class="prompt-head"><h3>eas.json · приклад конфігурації</h3><button class="copy" type="button" aria-label="Копіювати: eas.json · приклад конфігурації">Копіювати</button></div><pre>{
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "developmentClient": false,
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {}
+  }
+}</pre></div>
+  <p>У конфігурації Expo задай власну назву, іконку, splash screen, унікальний <code>android.package</code> (наприклад, <code>com.student.newyeartree</code>) та версію. Для оновлень зберігай ідентифікатор і сумісний ключ підпису.</p>
+  <h4>Крок 3. Запусти хмарну збірку</h4>
+  <div class="prompt"><div class="prompt-head"><h3>EAS Build · Android APK</h3><button class="copy" type="button" aria-label="Копіювати: EAS Build · Android APK">Копіювати</button></div><pre>npx eas-cli@latest build --platform android --profile preview</pre></div>
+  <p>Якщо це перша збірка й EAS пропонує створити Android Keystore, погодься для нового застосунку. Для вже опублікованого використовуй сумісний ключ. Не додавай keystore і паролі до Git. Збережи безпечну резервну копію ключа.</p>
+  <p>Збірка відбувається у хмарі. Статус і результат доступні в <a href="https://expo.dev/accounts">панелі Expo</a>. Безкоштовний тариф має обмеження на кількість і пріоритет збірок; перевір актуальні умови на <a href="https://expo.dev/pricing">сторінці тарифів</a> перед запуском.</p>
+  <h4>Крок 4. Встанови APK і перевір незалежність</h4>
+  <ol><li>Після успішної збірки відкрий отримане посилання на APK на Android.</li><li>Завантаж APK та дозволь встановлення з цього джерела, якщо Android попросить. Встанови лише власну перевірену збірку.</li><li>Запусти застосунок з його власної іконки. Expo Go для цього не потрібний.</li><li>Зупини Metro, вимкни комп’ютер і повтори запуск. Для офлайн-функцій додатково вимкни інтернет.</li><li>Перевір гірлянди, анімацію, повторне відкриття, поворот екрана та відсутність падінь. Якщо застосунок звертається до API, інтернет і доступний віддалений сервер усе ще потрібні для цих функцій.</li></ol>
+  <div class="prompt"><div class="prompt-head"><h3>Промпт до розділу 19 · самостійний APK</h3><button class="copy" type="button" aria-label="Копіювати: Промпт до розділу 19 · самостійний APK">Копіювати</button></div><pre>Підготуй наявний Expo-проєкт до збірки самостійного Android-застосунку. Збережи функціональність. Перевір залежності й конфігурацію, додай назву, власну іконку, splash screen та унікальний android.package. Налаштуй eas.json: preview, distribution: internal, developmentClient: false, android.buildType: apk. Не видаляй наявні профілі та не змінюй чинний ідентифікатор чи ключ підпису без потреби. Запусти перевірку TypeScript і npx expo-doctor, потім хмарну збірку через EAS. Якщо потрібна моя авторизація або рішення щодо ключа підпису, повідом. Після успішної збірки надай посилання на APK і чекліст тестування. Застосунок повинен запускатися без Expo Go, Metro, тунелю та увімкненого комп’ютера. Не стверджуй, що APK встановлено або перевірено на телефоні, якщо цього не було.</pre></div>
+  <p class="sources"><a href="https://docs.expo.dev/build-reference/apk/">Офіційна інструкція APK</a> · <a href="https://docs.expo.dev/build/setup/">Перша EAS-збірка</a> · <a href="https://docs.expo.dev/build/eas-json/">Профілі eas.json</a></p>
+  <h3>10. Збірка для iOS та публікація</h3>
+  <table><thead><tr><th scope="col">Формат</th><th scope="col">Призначення</th></tr></thead><tbody><tr><td>APK</td><td>Пряме встановлення на Android</td></tr><tr><td>AAB</td><td>Завантаження у Google Play</td></tr><tr><td>IPA</td><td>Підписана збірка iOS для дозволеного каналу поширення</td></tr><tr><td>Web</td><td>Браузерний варіант за наявності Web-підтримки</td></tr></tbody></table>
+  <div class="prompt"><div class="prompt-head"><h3>Production · Android та iOS</h3><button class="copy" type="button" aria-label="Копіювати: Production · Android та iOS">Копіювати</button></div><pre>npx eas-cli@latest build --platform android --profile production
+npx eas-cli@latest build --platform ios --profile production</pre></div>
+  <p>Для збірки обох платформ одночасно можна використати <code>--platform all</code>. Переконайся, що production-профіль призначений для магазинів і Android генерує AAB. Збірка сама собою не публікує застосунок. Для Google Play дотримуйся <a href="#lesson-15">вимог Play Console</a>.</p>
+  <p>Хмарна збірка iOS доступна з Windows без власного Mac. Для звичайного розповсюдження на фізичних iPhone потрібні підписування та відповідне членство Apple Developer Program (зазвичай 99 USD на рік; для деяких навчальних закладів можливе звільнення від внеску). Використовуй TestFlight, App Store або дозволений Ad Hoc-канал із зареєстрованими пристроями. IPA не можна встановлювати довільно так само, як APK. Для першої практики на iPhone достатньо Expo Go.</p>
+  <p class="sources"><a href="https://docs.expo.dev/build/internal-distribution/">Внутрішнє поширення</a> · <a href="https://docs.expo.dev/deploy/build-project/">Збірки для магазинів</a> · <a href="https://developer.apple.com/programs/">Apple Developer Program</a></p>
+  <h3>Практична робота · від ідеї до APK</h3>
+  <p>Створи «Новорічну ялинку» або власний застосунок: таймер, список справ, каталог фото, прогноз погоди чи розпізнавання предметів. Мінімум два стани інтерфейсу та одна інтерактивна функція.</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" data-check="expo-setup"> Створено Expo-проєкт і підключено AI-агента.</label></li>
+    <li><label><input type="checkbox" data-check="expo-preview"> Перевірено застосунок у Expo Go на телефоні.</label></li>
+    <li><label><input type="checkbox" data-check="expo-feature"> Реалізовано власний дизайн та інтерактивність.</label></li>
+    <li><label><input type="checkbox" data-check="expo-build"> Отримано підписаний APK зі збірки preview.</label></li>
+    <li><label><input type="checkbox" data-check="expo-offline"> APK встановлено й запущено з власної іконки при зупиненому Metro.</label></li>
+    <li><label><input type="checkbox" data-check="expo-delivery"> Підготовлено репозиторій і посилання на APK або файл APK, без секретів.</label></li>
+  </ul>
+  <p><strong>Що здати:</strong> посилання на GitHub, APK або посилання на його завантаження, два скриншоти застосунку та короткий опис тестування без Metro. Якщо маєш лише iPhone, покажи Expo Go та результат хмарної Android-збірки; тест APK виконай на доступному Android-пристрої або разом із одногрупником. Не підміняй фактичний тест скриншотом збірки.</p>
+  <p class="sources"><b>Джерела</b> <a href="https://docs.expo.dev/">Expo Docs</a> · <a href="https://docs.expo.dev/tutorial/build-with-ai/create-your-first-app/">Перший застосунок із ШІ</a> · <a href="https://docs.expo.dev/troubleshooting/development-server-connection/">Діагностика з’єднання</a> · <a href="https://docs.expo.dev/build-reference/apk/">Збірка APK</a></p>
+  <label class="donebox"><input type="checkbox" data-done="19"> Розділ пройдено</label>
+</article>
         <h2 class="section-title" id="materials">Додаткові матеріали</h2>
         <article id="route" class="resource">
   <h2>Помічник маршруту</h2>
@@ -555,6 +668,7 @@ Keystore file '…/debug.keystore' not found for signing config 'debugConfig'.</
 <li><a href="#lesson-16">Декларації та сторінка Play · промпт у розділі 16</a></li>
 <li><a href="#lesson-17">Тестові канали та публікація · промпт у розділі 17</a></li>
 <li><a href="#lesson-18">Оновлення після релізу · промпт у розділі 18</a></li>
+<li><a href="#lesson-19">Expo Go та EAS Build · промпти у розділі 19</a></li>
 </ul></details>
 </article>
 <article id="glossary" class="resource"><h2>Глосарій</h2><dl class="definitions">
@@ -595,6 +709,13 @@ Keystore file '…/debug.keystore' not found for signing config 'debugConfig'.</
 <dt>Data safety</dt><dd>Декларація Play про збір, передачу та захист даних.</dd>
 <dt>Opt-in</dt><dd>Явне приєднання тестера до тестового каналу.</dd>
 <dt>Rollout</dt><dd>Поширення релізу серед користувачів.</dd>
+<dt>React Native</dt><dd>Фреймворк для створення мобільних застосунків зі спільною кодовою базою.</dd>
+<dt>Expo SDK</dt><dd>Набір бібліотек і засобів розробки для React Native.</dd>
+<dt>Expo Go</dt><dd>Застосунок для швидкого тестування проєкту з підтримуваними нативними модулями.</dd>
+<dt>Metro Bundler</dt><dd>Сервер розробки, що готує JavaScript-код для запуску.</dd>
+<dt>Fast Refresh</dt><dd>Механізм швидкого відображення змін коду під час розробки.</dd>
+<dt>EAS Build</dt><dd>Сервіс створення самостійних Android та iOS-збірок.</dd>
+<dt>IPA</dt><dd>Формат пакета застосунку iOS, поширення якого потребує відповідного підпису.</dd>
 <dt>ANR / Android vitals</dt><dd>Стан «застосунок не відповідає» і розділ Play з показниками стабільності.</dd>
 <dt>D-U-N-S</dt><dd>Ідентифікатор організації, який використовують для перевірки акаунта.</dd>
 </dl></article>
@@ -622,6 +743,7 @@ Keystore file '…/debug.keystore' not found for signing config 'debugConfig'.</
 <details id="faq-20"><summary>Чи можна автоматично відповісти «Data safety: немає даних»?</summary><p>Спочатку перевір SDK, мережу та поведінку конкретної релізної збірки. <a href="#lesson-16">Приклади відповідей</a>.</p></details>
 <details id="faq-21"><summary>Скільки тестерів потрібно для нового особистого акаунта?</summary><p>Для акаунтів після 13.11.2023 потрібно щонайменше 12 учасників Closed testing з безперервним opt-in від 14 днів. <a href="#lesson-17">Тестові канали</a>.</p></details>
 <details id="faq-22"><summary>Чи є публікація з AI Studio готовим production-релізом?</summary><p>Документований потік AI Studio публікує у внутрішній тестовий канал. <a href="#lesson-17">Production у Play Console</a>.</p></details>
+<details id="faq-expo-metro"><summary>Чи треба постійно запускати Metro для Expo?</summary><p>Для локального перегляду в Expo Go — так. Самостійний APK із профілем preview та вбудованим кодом працює без Metro й комп’ютера. <a href="#lesson-19">Покрокова збірка</a>.</p></details>
 <details id="faq-23"><summary>Чому оновлення просить видалити стару версію?</summary><p>Перевір applicationId, версії і підписи. Видалення може стерти локальні справи. <a href="#lesson-18">Перевірка оновлення</a>.</p></details>
 </article>
       </div>
