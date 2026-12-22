@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Безкоштовний український курс із 19 практичних розділів. Створи Android-застосунок із ШІ, протестуй, збери APK і підготуй публікацію у Google Play.">
+  <meta name="description" content="Безкоштовний український курс із 24 практичних розділи. Створи Android-застосунок із ШІ, протестуй, збери APK і підготуй публікацію у Google Play.">
   <meta property="og:title" content="Android AI Lab — від промпту до Google Play">
   <meta property="og:description" content="Практичний український курс зі створення Android-застосунків за допомогою ШІ.">
   <meta property="og:type" content="website">
@@ -33,8 +33,8 @@
   <div id="top" class="layout">
     <aside id="sidebar" class="sidebar" aria-label="Зміст курсу">
       <div class="progress-panel">
-        <div><label for="progress">Твій прогрес</label><output id="count" for="progress">0 / 19</output></div>
-        <progress id="progress" max="19" value="0"></progress>
+        <div><label for="progress">Твій прогрес</label><output id="count" for="progress">0 / 24</output></div>
+        <progress id="progress" max="24" value="0"></progress>
       </div>
       <nav class="lab-switch" aria-label="Інші лабораторії">
         <h2>Лабораторії</h2>
@@ -66,6 +66,11 @@
 <a href="#lesson-18" data-index="18"><span class="nav-number">18</span><span>Оновлення після релізу</span></a>
 <h2>Кросплатформна розробка</h2>
 <a href="#lesson-19" data-index="19"><span class="nav-number">19</span><span>React Native · Expo Go · Codex</span></a>
+<a href="#lesson-20" data-index="20"><span class="nav-number">20</span><span>FlutterFlow + AI</span></a>
+<a href="#lesson-21" data-index="21"><span class="nav-number">21</span><span>Rork / Replit Agent</span></a>
+<a href="#lesson-22" data-index="22"><span class="nav-number">22</span><span>Web + Capacitor</span></a>
+<a href="#lesson-23" data-index="23"><span class="nav-number">23</span><span>Kotlin Multiplatform</span></a>
+<a href="#lesson-24" data-index="24"><span class="nav-number">24</span><span>Нативна iOS · SwiftUI · Xcode</span></a>
 <h2>Матеріали</h2>
 <a href="#route" class="resource-link">Помічник маршруту</a>
 <a href="#costs" class="resource-link">Витрати</a>
@@ -93,7 +98,7 @@
             <div class="hero-actions"><a class="primary" href="#lesson-1">Почати навчання</a><a class="secondary" href="#route">Обрати маршрут</a></div>
           </div>
           <img class="hero-art" src="assets/phone.svg" alt="Ілюстрація застосунку «Мої справи» з позначками виконання" width="360" height="330">
-          <div class="hero-meta"><span>19 розділів</span><span>Для початківців</span><span>Kotlin · Jetpack Compose · Expo</span></div>
+          <div class="hero-meta"><span>24 розділи</span><span>Для початківців</span><span>Kotlin · Expo · Flutter · Swift</span></div>
         </section>
         <div class="shortcuts" aria-label="Швидкі посилання">
           <a href="#prompts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7 5 5-5 5m6 0h5M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>Банк промптів</a>
@@ -489,7 +494,10 @@ npx eas-cli@latest build --platform ios --profile production</pre></div>
   <p>Для збірки обох платформ одночасно можна використати <code>--platform all</code>. Переконайся, що production-профіль призначений для магазинів і Android генерує AAB. Збірка сама собою не публікує застосунок. Для Google Play дотримуйся <a href="#lesson-15">вимог Play Console</a>.</p>
   <p>Хмарна збірка iOS доступна з Windows без власного Mac. Для звичайного розповсюдження на фізичних iPhone потрібні підписування та відповідне членство Apple Developer Program (зазвичай 99 USD на рік; для деяких навчальних закладів можливе звільнення від внеску). Використовуй TestFlight, App Store або дозволений Ad Hoc-канал із зареєстрованими пристроями. IPA не можна встановлювати довільно так само, як APK. Для першої практики на iPhone достатньо Expo Go.</p>
   <p class="sources"><a href="https://docs.expo.dev/build/internal-distribution/">Внутрішнє поширення</a> · <a href="https://docs.expo.dev/deploy/build-project/">Збірки для магазинів</a> · <a href="https://developer.apple.com/programs/">Apple Developer Program</a></p>
-  <h3>Практична робота · від ідеї до APK</h3>
+  <h3>11. Тарифи та ліміти Expo</h3>
+<table><thead><tr><th scope="col">Компонент</th><th scope="col">Умови</th></tr></thead><tbody><tr><td>React Native, Expo SDK, Expo Go</td><td>$0; локальна розробка без квоти EAS.</td></tr><tr><td>EAS Free</td><td>$0; до 15 Android та 15 iOS хмарних збірок на місяць, нижчий пріоритет; 60 хвилин CI/CD.</td></tr><tr><td>Платні EAS плани</td><td>Більше ресурсів і пріоритету; перевір тариф перед збіркою.</td></tr><tr><td>Магазини, AI API та backend</td><td>Окремі витрати залежно від способу поширення та функцій.</td></tr></tbody></table>
+<p>Квоти перевірено 22.12.2026; можуть змінитися. Зупинка Metro не впливає на готовий APK. Не плутай квоту хмарних збірок із локальним тестуванням. <a href="https://expo.dev/pricing">Поточні тарифи Expo</a>.</p>
+<h3>Практична робота · від ідеї до APK</h3>
   <p>Створи «Новорічну ялинку» або власний застосунок: таймер, список справ, каталог фото, прогноз погоди чи розпізнавання предметів. Мінімум два стани інтерфейсу та одна інтерактивна функція.</p>
   <ul class="checks">
     <li><label><input type="checkbox" data-check="expo-setup"> Створено Expo-проєкт і підключено AI-агента.</label></li>
@@ -502,6 +510,211 @@ npx eas-cli@latest build --platform ios --profile production</pre></div>
   <p><strong>Що здати:</strong> посилання на GitHub, APK або посилання на його завантаження, два скриншоти застосунку та короткий опис тестування без Metro. Якщо маєш лише iPhone, покажи Expo Go та результат хмарної Android-збірки; тест APK виконай на доступному Android-пристрої або разом із одногрупником. Не підміняй фактичний тест скриншотом збірки.</p>
   <p class="sources"><b>Джерела</b> <a href="https://docs.expo.dev/">Expo Docs</a> · <a href="https://docs.expo.dev/tutorial/build-with-ai/create-your-first-app/">Перший застосунок із ШІ</a> · <a href="https://docs.expo.dev/troubleshooting/development-server-connection/">Діагностика з’єднання</a> · <a href="https://docs.expo.dev/build-reference/apk/">Збірка APK</a></p>
   <label class="donebox"><input type="checkbox" data-done="19"> Розділ пройдено</label>
+</article>
+<article id="lesson-20" class="lesson" aria-labelledby="title-20">
+<header class="lesson-header"><span class="lesson-number">20</span><h2 id="title-20">FlutterFlow + AI: візуальна розробка Android та iOS</h2><a class="anchor" href="#lesson-20" aria-label="Посилання на розділ 20">#</a></header>
+
+<p><strong>Найкращий візуальний підхід.</strong> <a href="https://flutterflow.io/">FlutterFlow</a> поєднує AI-генерацію, візуальний редактор та Flutter. Один проєкт може працювати на Android, iOS і Web. Для першого прототипу не потрібно встановлювати Flutter SDK чи писати Dart вручну.</p>
+<figure class="diagram"><svg viewBox="0 0 540 106" width="540" style="display:block;max-width:100%;height:auto" role="img" aria-labelledby="ff-diagram-title"><title id="ff-diagram-title">Промпт|AI-агент → FlutterFlow|Екрани й логіка → Flutter|Android · iOS</title><g fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"><rect x="4" y="8" width="160" height="88" rx="12"/><rect x="190" y="8" width="160" height="88" rx="12"/><rect x="376" y="8" width="160" height="88" rx="12"/></g><g stroke="var(--muted)" fill="none" stroke-width="2"><path d="M164 52h23m-7-5 7 5-7 5 M350 52h23m-7-5 7 5-7 5"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="84" y="48">Промпт</text><text x="84" y="67" font-size="12">AI-агент</text><text x="270" y="48">FlutterFlow</text><text x="270" y="67" font-size="12">Екрани й логіка</text><text x="456" y="48">Flutter</text><text x="456" y="67" font-size="12">Android · iOS</text></g></svg><figcaption>Від ідеї до результату: Промпт — AI-агент → FlutterFlow — Екрани й логіка → Flutter — Android · iOS.</figcaption></figure>
+<h3>1. Що потрібно для старту</h3>
+<p>Комп’ютер із браузером, обліковий запис FlutterFlow, інтернет і смартфон для перевірки. Відкрий <a href="https://build.flutterflow.io/">FlutterFlow</a> або <a href="https://app.flutterflow.io/">FlutterFlow Studio</a>. Назви та доступність кнопок можуть відрізнятися між цими інтерфейсами.</p>
+<h3>2. Створи застосунок промптом</h3>
+<p>Створи новий проєкт або почни з AI-агента. Обери мобільний формат. Для практики використай каталог студентських справ.</p>
+<div class="prompt"><div class="prompt-head"><h3>Промпт · перший застосунок</h3><button class="copy" type="button" aria-label="Копіювати: Промпт · перший застосунок">Копіювати</button></div><pre>Створи українськомовний мобільний застосунок «Мої справи» для Android та iOS. Три екрани: список справ, додавання справи, налаштування. Додай категорії, відмітку виконання, видалення, порожній стан, світлу й темну теми. Спочатку використовуй локальні дані без реєстрації. Не додавай платних інтеграцій.</pre></div>
+<h3>3. Візуальний редактор</h3>
+<ol><li>Відкрий дерево віджетів і вибери потрібний екран.</li><li>Додай Text, Button, TextField, ListView, Image; налаштуй відступи та кольори.</li><li>Перевір розміри через мобільний Preview, не фіксуй ширину всіх елементів.</li><li>У Theme задай спільну палітру, типографіку й темну тему.</li></ol>
+<h3>4. Навігація та логіка без ручного коду</h3>
+<p>У Studio використовуй Actions та Action Flow Editor: On Tap → Navigate To, Set State, Validate Form, API Call. Створи змінну App State для спільних даних; Page State — для стану окремого екрана. Якщо дані мають переживати перезапуск, явно налаштуй збереження.</p>
+<h3>5. API, база даних та AI</h3>
+<table><thead><tr><th scope="col">Можливість</th><th scope="col">Як реалізувати</th></tr></thead><tbody><tr><td>REST API</td><td>API Calls: URL, HTTP-метод, JSON, змінні, тест запиту й прив’язка відповіді до віджетів.</td></tr><tr><td>Firebase</td><td>Firestore та Authentication через інтеграцію; перевір Security Rules.</td></tr><tr><td>Supabase</td><td>Таблиці й авторизація; перевір політики RLS.</td></tr><tr><td>AI-функція</td><td>Застосунок викликає власний HTTPS endpoint, сервер звертається до моделі. Не вбудовуй секретний ключ у клієнт.</td></tr></tbody></table>
+<p>Наприклад, створи екран погоди: введення міста → GET до власного API → відображення температури й поради. Оброби завантаження, порожню відповідь, помилку мережі та повторний запит.</p>
+<div class="prompt"><div class="prompt-head"><h3>Промпт · підключення API</h3><button class="copy" type="button" aria-label="Копіювати: Промпт · підключення API">Копіювати</button></div><pre>Додай екран прогнозу погоди. Використай мій HTTPS API [URL] з параметром city. Покажи температуру, опис та пораду. Налаштуй стан завантаження, обробку неуспішного HTTP-коду й повторний запит. Не зберігай приватні API-ключі у клієнті.</pre></div>
+<h3>6. Тестування</h3>
+<p>Спочатку запусти браузерний Preview / Test Mode. Перевір кожну кнопку, навігацію, валідацію, темну тему, повторний запуск. Вебперегляд не гарантує працездатність нативних дозволів, камери чи сповіщень — для них потрібна перевірка мобільної збірки.</p>
+<h3>7. Як отримати самостійний APK</h3>
+<ol><li>У налаштуваннях застосунку задай назву, іконку, Android package ID та версію.</li><li>Збережи зміни; у новому FlutterFlow за потреби виконай Push.</li><li>Відкрий Releases або в Studio знайди Download APK. Ця можливість залежить від тарифу.</li><li>Після успішної збірки завантаж APK, встанови його на Android і перевір запуск з власної іконки при закритому редакторі.</li></ol>
+<p>На тарифі, що дозволяє експорт коду, можна також завантажити Flutter-проєкт і продовжити з агентом локально. Після встановлення Flutter SDK та Android-інструментів виконай:</p>
+<div class="prompt"><div class="prompt-head"><h3>Локальна збірка експортованого Flutter-проєкту</h3><button class="copy" type="button" aria-label="Копіювати: Локальна збірка експортованого Flutter-проєкту">Копіювати</button></div><pre>flutter doctor
+flutter pub get
+flutter build apk --release</pre></div>
+<p>Перед поширенням налаштуй власний release-підпис і перевір його. APK зазвичай знаходиться в <code>build/app/outputs/flutter-apk/</code>. Для Play потрібен AAB, для iOS — підписана збірка, TestFlight чи App Store. FlutterFlow може допомогти з хмарним розгортанням, але не скасовує вимоги магазинів.</p>
+<h3>8. Тарифи та ліміти</h3>
+<table><thead><tr><th scope="col">План</th><th scope="col">USD/місяць</th><th scope="col">Що важливо студенту</th></tr></thead><tbody><tr><td>Free</td><td>$0</td><td>2 проєкти у Studio, обмежений AI-бюджет, до 2 API endpoints; без експорту коду й APK.</td></tr><tr><td>Basic</td><td>$39</td><td>Необмежені проєкти, AI-бюджет для простого застосунку, експорт коду, APK та розгортання у магазинах.</td></tr><tr><td>Pro</td><td>$80</td><td>2,5× AI-бюджету Basic, додаткові функції командної роботи та GitHub.</td></tr><tr><td>Max</td><td>$150</td><td>5× AI-бюджету Basic, розширені можливості.</td></tr></tbody></table>
+<p><strong>Для студентів та викладачів:</strong> на сторінці тарифів є Education — можливість подати заявку на безкоштовний рік FlutterFlow Studio. Це не автоматичне схвалення; перевір умови та доступні функції перед заняттям. Ціни перевірено 22.12.2026, місячна оплата без річної знижки; регіональні ціни можуть відрізнятися. Firebase, Supabase, AI API та акаунти магазинів оплачуються окремо за потреби.</p>
+<p class="sources"><b>Джерела</b> <a href="https://flutterflow.io/pricing">Актуальні тарифи та Education</a> · <a href="https://docs.flutterflow.io/">Документація</a> · <a href="https://docs.flutterflow.io/ffx/android-test-build">Android test build</a> · <a href="https://docs.flutterflow.io/ffx/platforms">Платформи</a></p>
+<h3>Практична робота</h3>
+<ul class="checks"><li><label><input type="checkbox" data-check="ff-1"> Створено щонайменше три екрани.</label></li><li><label><input type="checkbox" data-check="ff-2"> Налаштовано навігацію та інтерактивну дію.</label></li><li><label><input type="checkbox" data-check="ff-3"> Перевірено збереження даних або один API-запит.</label></li><li><label><input type="checkbox" data-check="ff-4"> Зроблено браузерний тест; за доступного тарифу зібрано APK і перевірено на Android.</label></li></ul>
+<p><strong>Що здати:</strong> посилання на проєкт або відео демонстрації, скриншоти трьох екранів; APK — якщо доступний експорт. Не купуй тариф лише заради оцінки без погодження з викладачем.</p>
+<label class="donebox"><input type="checkbox" data-done="20"> Розділ пройдено</label>
+</article>
+<article id="lesson-21" class="lesson" aria-labelledby="title-21">
+<header class="lesson-header"><span class="lesson-number">21</span><h2 id="title-21">Rork / Replit Agent: мобільний застосунок із промпту</h2><a class="anchor" href="#lesson-21" aria-label="Посилання на розділ 21">#</a></header>
+
+<p><strong>Найпростіший старт із AI-агентом.</strong> <a href="https://rork.com/">Rork</a> та <a href="https://replit.com/">Replit</a> працюють у браузері: описуєш ідею, агент генерує проєкт, ти тестуєш та уточнюєш результат. Локальне IDE не обов’язкове для першого прототипу.</p>
+<table><thead><tr><th scope="col">Параметр</th><th scope="col">Rork</th><th scope="col">Replit Agent</th></tr></thead><tbody><tr><td>Технологія</td><td>Нові нативні iOS — SwiftUI; Android — Kotlin + Jetpack Compose. Старі Expo-проєкти можуть залишатися Expo.</td><td>Мобільний маршрут на React Native + Expo.</td></tr><tr><td>Кодова база</td><td>Дві окремі нативні реалізації в одному проєкті можуть мати спільний backend і чат.</td><td>Спільний мобільний код; backend може працювати окремо.</td></tr><tr><td>Перегляд</td><td>Вбудовані хмарні симулятори / емулятори залежно від плану.</td><td>Preview та Expo Go, за потреби власна збірка.</td></tr><tr><td>Експорт</td><td>GitHub залежно від тарифу.</td><td>Експорт або Git-репозиторій і подальша збірка через EAS.</td></tr></tbody></table>
+<h3>1. Rork: створення проєкту</h3>
+<p>Увійди на <a href="https://rork.com/">rork.com</a>, обери цільову платформу й опиши застосунок. На безкоштовному плані спочатку можна спробувати дизайн, а генерація робочого нативного застосунку потребує доступу до Build mode.</p>
+<div class="prompt"><div class="prompt-head"><h3>Промпт · Rork</h3><button class="copy" type="button" aria-label="Копіювати: Промпт · Rork">Копіювати</button></div><pre>Створи українськомовний застосунок «Мій університет»: розклад, список завдань, екран налаштувань. Дані спочатку локальні. Використай нативний інтерфейс цільової платформи, темну тему й доступні кнопки. Не додавай платних сервісів без мого дозволу.</pre></div>
+<p>Якщо створюєш iPhone-версію, для Android додай платформу через кнопку + біля Preview або попроси агента створити нативний Android-застосунок у цьому ж проєкті. Не вважай, що зміна SwiftUI автоматично змінює Kotlin: перевір обидві реалізації.</p>
+<h3>2. Rork: тестування, код і реліз</h3>
+<ol><li>Перевір основні дії у хмарному Preview, виправляй проблеми невеликими промптами.</li><li>Попроси агента показати, які файли належать кожній платформі та чи є спільний backend.</li><li>За наявності доступу експортуй вихідний код до GitHub.</li><li>Для Android отримай доступний артефакт або клонуй нативний Gradle-проєкт у Android Studio. Створи підписаний APK через Generate Signed Bundle / APK (<a href="#lesson-13">розділ 13</a>). Не плутай AAB для магазину з APK для встановлення.</li><li>Для iOS використовуй доступний процес підписування та TestFlight / App Store; альтернативно відкрий експортований Swift-проєкт у Xcode на Mac.</li></ol>
+<h3>3. Replit Agent: створення мобільного проєкту</h3>
+<p>Відкрий <a href="https://replit.com/">Replit</a> у браузері комп’ютера. Обери тип Mobile app, якщо доступний, а не Website. Створи проєкт через Agent. Попроси спочатку спланувати екрани, дані та спосіб тестування.</p>
+<div class="prompt"><div class="prompt-head"><h3>Промпт · Replit Agent</h3><button class="copy" type="button" aria-label="Копіювати: Промпт · Replit Agent">Копіювати</button></div><pre>Build a mobile app for Android and iOS using React Native and Expo, not a website. App language: Ukrainian. Create «Мій університет» with timetable, assignments and settings. Use local data initially, no paid APIs. Include loading and empty states, dark mode and accessible navigation. Run the project and tell me how to preview it in Expo Go.</pre></div>
+<h3>4. Replit: перегляд на телефоні</h3>
+<p>Запусти Preview, відкрий QR-код у Expo Go та перевір реальний смартфон. Якщо потрібен нативний модуль, якого Expo Go не підтримує, використовуй development build. Звичайний Preview не є готовим APK.</p>
+<h3>5. Самостійна збірка Replit-проєкту</h3>
+<p>Збережи код через доступний Git або експорт. Якщо проєкт справді використовує Expo, відкрий його у локальному агенті, встанови залежності та застосуй профіль preview з <a href="#lesson-19">розділу 19</a>. Можна виконати EAS CLI у сумісному середовищі, де доступна авторизація.</p>
+<div class="prompt"><div class="prompt-head"><h3>Команди · Expo-проєкт</h3><button class="copy" type="button" aria-label="Копіювати: Команди · Expo-проєкт">Копіювати</button></div><pre>npm install
+npx eas-cli@latest login
+npx eas-cli@latest build:configure
+# Після налаштування eas.json: preview, internal, buildType apk
+npx eas-cli@latest build --platform android --profile preview</pre></div>
+<p>Якщо застосунок використовує сервер Replit, самостійний APK не замінює цей сервер. Опублікуй backend окремо, налаштуй його URL та перевір тарифи. Не розміщуй серверні секрети в мобільному коді.</p>
+<h3>6. Як економити AI-кредити</h3>
+<p>Один чіткий промпт на одну зміну; спочатку план, потім реалізація; перевірка після кожного етапу; Git-коміт перед великим рефакторингом. Не проси агента багато разів переписувати весь проєкт. У Replit перевір Usage, бюджет та ліміти, перш ніж запускати платний режим.</p>
+<h3>7. Тарифи та ліміти</h3>
+<table><thead><tr><th scope="col">Rork</th><th scope="col">Місячна оплата</th><th scope="col">Квота</th></tr></thead><tbody><tr><td>Free</td><td>$0</td><td>5 design credits/місяць; лише дизайн.</td></tr><tr><td>Starter</td><td>$20</td><td>100 credits/місяць, 1 година simulator time.</td></tr><tr><td>Pro</td><td>$50</td><td>250 credits/місяць, 2,5 години simulator time.</td></tr><tr><td>Ultra</td><td>від $200</td><td>від 1000 credits/місяць, від 10 годин simulator time.</td></tr></tbody></table>
+<p>Rork має також річну оплату зі знижкою; квоти скидаються щомісяця. Credits — не гарантована кількість промптів. Тарифи й доступність можуть відрізнятися за регіоном або акаунтом.</p>
+<table><thead><tr><th scope="col">Replit</th><th scope="col">Що врахувати</th></tr></thead><tbody><tr><td>Starter</td><td>За документацією з листопада 2026 не доступний новим користувачам; старі акаунти зберігають обмежені можливості.</td></tr><tr><td>Core</td><td>Платна підписка з кредитами; до 5 запрошених учасників. Можливий 3-денний trial для відповідних акаунтів.</td></tr><tr><td>Pro</td><td>Платний план із більшим пулом кредитів, до 15 учасників і 10 паралельних завдань Agent.</td></tr><tr><td>Додаткове використання</td><td>AI, hosting, база даних і deployment можуть витрачати спільні кредити; перевищення може тарифікуватися окремо.</td></tr></tbody></table>
+<p>Точна ціна Core / Pro залежить від доступної пропозиції: публічна сторінка не показала її у перевіреному тексті. Перед оплатою відкрий Pricing та Billing. Не вважай Free Mode безкоштовною підпискою: це режим роботи в межах доступного плану. EAS і магазини мають окремі умови. Дані перевірено 22.12.2026.</p>
+<p class="sources"><b>Джерела</b> <a href="https://rork.com/pricing">Rork Pricing</a> · <a href="https://rork.com/faq">Rork FAQ</a> · <a href="https://docs.rork.com/android/rork-android">Rork Android</a> · <a href="https://replit.com/mobile-apps">Replit Mobile</a> · <a href="https://replit.com/pricing">Replit Pricing</a> · <a href="https://docs.replit.com/category/billing">Replit Billing</a> · <a href="https://expo.dev/pricing">EAS Pricing</a></p>
+<h3>Практична робота</h3>
+<ul class="checks"><li><label><input type="checkbox" data-check="rork-replit-1"> Обрано платформу і створено прототип.</label></li><li><label><input type="checkbox" data-check="rork-replit-2"> Перевірено доступні екрани та навігацію.</label></li><li><label><input type="checkbox" data-check="rork-replit-3"> Задокументовано, яка технологія та кодова база згенеровані.</label></li><li><label><input type="checkbox" data-check="rork-replit-4"> За доступного плану отримано APK або експорт коду; без платного доступу — продемонстровано доступний прототип.</label></li></ul>
+<p><strong>Що здати:</strong> скриншоти, початковий промпт, опис архітектури й обмежень тарифу; за можливості — GitHub та APK. Альтернативний безкоштовний маршрут для повноцінної збірки — <a href="#lesson-19">Expo</a> або <a href="#lesson-22">Capacitor</a>.</p>
+<label class="donebox"><input type="checkbox" data-done="21"> Розділ пройдено</label>
+</article>
+<article id="lesson-22" class="lesson" aria-labelledby="title-22">
+<header class="lesson-header"><span class="lesson-number">22</span><h2 id="title-22">Web + Capacitor: перетворення сайту на мобільний застосунок</h2><a class="anchor" href="#lesson-22" aria-label="Посилання на розділ 22">#</a></header>
+
+<p><strong>Найкращий спосіб використати готовий вебпроєкт.</strong> <a href="https://capacitorjs.com/">Capacitor</a> — відкритий нативний runtime, який вбудовує зібраний HTML/CSS/JavaScript у мобільний WebView та дає доступ до можливостей пристрою через плагіни. Це не просто ярлик сайту й не повністю нативний UI: вебінтерфейс виконується всередині нативного контейнера.</p>
+<figure class="diagram"><svg viewBox="0 0 540 106" width="540" style="display:block;max-width:100%;height:auto" role="img" aria-labelledby="cap-diagram-title"><title id="cap-diagram-title">React / Vue|HTML · CSS · JS → Capacitor|WebView + плагіни → Android / iOS|Власний пакет</title><g fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"><rect x="4" y="8" width="160" height="88" rx="12"/><rect x="190" y="8" width="160" height="88" rx="12"/><rect x="376" y="8" width="160" height="88" rx="12"/></g><g stroke="var(--muted)" fill="none" stroke-width="2"><path d="M164 52h23m-7-5 7 5-7 5 M350 52h23m-7-5 7 5-7 5"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="84" y="48">React / Vue</text><text x="84" y="67" font-size="12">HTML · CSS · JS</text><text x="270" y="48">Capacitor</text><text x="270" y="67" font-size="12">WebView + плагіни</text><text x="456" y="48">Android / iOS</text><text x="456" y="67" font-size="12">Власний пакет</text></g></svg><figcaption>Від ідеї до результату: React / Vue — HTML · CSS · JS → Capacitor — WebView + плагіни → Android / iOS — Власний пакет.</figcaption></figure>
+<h3>1. Підготуй середовище</h3>
+<p>Потрібні Node.js, Git, AI-агент і Android Studio з SDK для Android. Для локальної iOS-збірки — macOS та сумісний Xcode. Звір вимоги поточної версії Capacitor до Node, JDK, Android Studio й Xcode.</p>
+<h3>2. Вибери вебпроєкт</h3>
+<p>Підійде React, Vue, Svelte, звичайний HTML/CSS/JS або інший фронтенд, який має статичний результат збірки з <code>index.html</code>. Next.js з SSR та серверними API не можна просто упакувати як статичну папку: адаптуй клієнтську частину, а сервер залиш на HTTPS-хостингу. Для прикладу створи Vite-проєкт:</p>
+<div class="prompt"><div class="prompt-head"><h3>Старт React + Vite</h3><button class="copy" type="button" aria-label="Копіювати: Старт React + Vite">Копіювати</button></div><pre>npm create vite@latest mobile-web -- --template react-ts
+cd mobile-web
+npm install
+npm run build</pre></div>
+<p>У Vite результат зазвичай міститься в <code>dist</code>. Для іншого проєкту визнач справжню вихідну папку. Перевір мобільний дизайн, відсутність горизонтального скролу й зручну навігацію.</p>
+<h3>3. Підключи Capacitor</h3>
+<div class="prompt"><div class="prompt-head"><h3>Ініціалізація Capacitor</h3><button class="copy" type="button" aria-label="Копіювати: Ініціалізація Capacitor">Копіювати</button></div><pre>npm install @capacitor/core
+npm install -D @capacitor/cli
+npx cap init "Мої справи" com.student.tasks --web-dir dist
+npm install @capacitor/android
+npx cap add android
+npm run build
+npx cap sync android
+npx cap open android</pre></div>
+<p>Перевір <code>capacitor.config.ts</code> або JSON-конфігурацію: <code>appId</code>, <code>appName</code>, <code>webDir</code>. У релізі не повинно бути <code>server.url</code>, який вказує на локальний dev-сервер. Нативний проєкт лежить у <code>android/</code>.</p>
+<h3>4. Запусти й отримай APK</h3>
+<ol><li>В Android Studio дочекайся завершення Gradle Sync.</li><li>Підключи телефон або вибери емулятор та натисни Run.</li><li>Після перевірки створи підписаний APK через Build → Generate Signed Bundle / APK, як у <a href="#lesson-13">розділі 13</a>.</li><li>Встанови файл на телефоні. Якщо вебресурси вбудовані, застосунок запускається без Vite, localhost і комп’ютера.</li></ol>
+<h3>5. Як оновлювати застосунок</h3>
+<p>Після змін фронтенду не треба повторювати <code>cap add</code>. Збери вебчастину, синхронізуй і запусти нативний проєкт знову:</p>
+<div class="prompt"><div class="prompt-head"><h3>Оновлення після змін</h3><button class="copy" type="button" aria-label="Копіювати: Оновлення після змін">Копіювати</button></div><pre>npm run build
+npx cap sync android
+npx cap open android</pre></div>
+<h3>6. Плагіни для смартфона</h3>
+<table><thead><tr><th scope="col">Плагін</th><th scope="col">Приклад</th></tr></thead><tbody><tr><td>@capacitor/camera</td><td>Фото предмета або документа</td></tr><tr><td>@capacitor/geolocation</td><td>Поточне місто</td></tr><tr><td>@capacitor/local-notifications</td><td>Локальні нагадування</td></tr><tr><td>@capacitor/preferences</td><td>Невеликі налаштування</td></tr><tr><td>@capacitor/filesystem</td><td>Файли</td></tr><tr><td>@capacitor/share</td><td>Поділитися результатом</td></tr></tbody></table>
+<div class="prompt"><div class="prompt-head"><h3>Приклад встановлення плагіна</h3><button class="copy" type="button" aria-label="Копіювати: Приклад встановлення плагіна">Копіювати</button></div><pre>npm install @capacitor/camera
+npx cap sync</pre></div>
+<p>Використовуй сумісні версії пакетів, налаштуй дозволи Android та пояснення використання в iOS, перевір поведінку при відмові користувача. Доступність API може відрізнятися на Web.</p>
+<h3>7. Сервер, API та безпека</h3>
+<p>Упакований фронтенд не переносить Node.js-сервер або базу даних у телефон. Зовнішній API має бути доступним за HTTPS; налаштуй CORS, авторизацію і тайм-аути. Секретні ключі залишай на сервері. Перевір safe area, системну кнопку Back, клавіатуру, офлайн-режим та продуктивність WebView.</p>
+<div class="prompt"><div class="prompt-head"><h3>Промпт · конвертація готового сайту</h3><button class="copy" type="button" aria-label="Копіювати: Промпт · конвертація готового сайту">Копіювати</button></div><pre>Адаптуй існуючий вебпроєкт для Capacitor, не створюючи його заново. Визнач папку статичної збірки, додай Capacitor Android, налаштуй appId, appName і webDir. Не вказуй localhost або dev-сервер у release-конфігурації. Збережи API на HTTPS-сервері, не переносити секрети в клієнт. Перевір мобільний UI, safe area, системну кнопку Back, офлайн-поведінку. Виконай npm run build та npx cap sync android, повідом шлях до Android-проєкту і як отримати підписаний APK.</pre></div>
+<h3>8. Збірка під iOS</h3>
+<p>На Mac з Xcode виконай команди нижче. Платформу iOS додають один раз. У Xcode налаштуй Signing &amp; Capabilities, Team і Bundle Identifier, перевір симулятор та реальний iPhone. Для поширення використовуй Archive і дозволений канал.</p>
+<div class="prompt"><div class="prompt-head"><h3>Capacitor iOS · на macOS</h3><button class="copy" type="button" aria-label="Копіювати: Capacitor iOS · на macOS">Копіювати</button></div><pre>npm install @capacitor/ios
+npx cap add ios
+npm run build
+npx cap sync ios
+npx cap open ios</pre></div>
+<p>На Windows можна змінювати вебкод і збирати Android. Для iOS необхідний Mac із Xcode — власний, віддалений або сумісний macOS CI. Vercel може хостити сайт/API, але не є заміною Xcode.</p>
+<h3>9. Тарифи та ліміти</h3>
+<table><thead><tr><th scope="col">Компонент</th><th scope="col">Витрати</th></tr></thead><tbody><tr><td>Capacitor та основні відкриті плагіни</td><td>$0; немає платної квоти на локальні збірки.</td></tr><tr><td>Android Studio / Node.js</td><td>$0.</td></tr><tr><td>Хмарна збірка iOS / CI</td><td>Залежить від сервісу, хвилин macOS і тарифу.</td></tr><tr><td>Платні плагіни, backend, AI</td><td>Окремі тарифи за потреби.</td></tr><tr><td>Google Play / Apple Developer</td><td>$25 одноразово за Play Console; Apple Developer Program — $99/рік для стандартного поширення.</td></tr></tbody></table>
+<p>Capacitor не вимагає підписки для локального Android APK. Комерційні хмарні сервіси та сторонні SDK не є частиною безкоштовного ядра. Умови магазинів і хостингів перевіряй перед публікацією.</p>
+<p class="sources"><b>Джерела</b> <a href="https://capacitorjs.com/docs/getting-started">Встановлення</a> · <a href="https://capacitorjs.com/docs/getting-started/environment-setup">Вимоги</a> · <a href="https://capacitorjs.com/docs/android">Android</a> · <a href="https://capacitorjs.com/docs/ios">iOS</a> · <a href="https://capacitorjs.com/docs/plugins">Плагіни</a></p>
+<h3>Практична робота</h3>
+<ul class="checks"><li><label><input type="checkbox" data-check="cap-1"> Вибрано готовий вебпроєкт і створено статичну збірку.</label></li><li><label><input type="checkbox" data-check="cap-2"> Додано Capacitor Android.</label></li><li><label><input type="checkbox" data-check="cap-3"> Перевірено роботу одного нативного плагіна.</label></li><li><label><input type="checkbox" data-check="cap-4"> Отримано APK та перевірено його без локального вебсервера.</label></li></ul>
+<p><strong>Що здати:</strong> GitHub, APK, два скриншоти та коротке пояснення, що працює офлайн, а для чого потрібен backend.</p>
+<label class="donebox"><input type="checkbox" data-done="22"> Розділ пройдено</label>
+</article>
+<article id="lesson-23" class="lesson" aria-labelledby="title-23">
+<header class="lesson-header"><span class="lesson-number">23</span><h2 id="title-23">Kotlin Multiplatform в Android Studio</h2><a class="anchor" href="#lesson-23" aria-label="Посилання на розділ 23">#</a></header>
+
+<p><strong>Спільний Kotlin-код для Android та iOS.</strong> <a href="https://kotlinlang.org/multiplatform/">Kotlin Multiplatform (KMP)</a> дає змогу повторно використовувати бізнес-логіку, мережевий шар та моделі даних. <a href="https://www.jetbrains.com/compose-multiplatform/">Compose Multiplatform</a> додатково дозволяє спільний UI. Це особливо корисно після розділів про Kotlin і Jetpack Compose.</p>
+<figure class="diagram"><svg viewBox="0 0 540 106" width="540" style="display:block;max-width:100%;height:auto" role="img" aria-labelledby="kmp-diagram-title"><title id="kmp-diagram-title">Kotlin commonMain|Логіка · дані → Compose UI|Або нативний UI → Android / iOS|Платформні API</title><g fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"><rect x="4" y="8" width="160" height="88" rx="12"/><rect x="190" y="8" width="160" height="88" rx="12"/><rect x="376" y="8" width="160" height="88" rx="12"/></g><g stroke="var(--muted)" fill="none" stroke-width="2"><path d="M164 52h23m-7-5 7 5-7 5 M350 52h23m-7-5 7 5-7 5"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="84" y="48">Kotlin commonMain</text><text x="84" y="67" font-size="12">Логіка · дані</text><text x="270" y="48">Compose UI</text><text x="270" y="67" font-size="12">Або нативний UI</text><text x="456" y="48">Android / iOS</text><text x="456" y="67" font-size="12">Платформні API</text></g></svg><figcaption>Від ідеї до результату: Kotlin commonMain — Логіка · дані → Compose UI — Або нативний UI → Android / iOS — Платформні API.</figcaption></figure>
+<h3>1. Два варіанти архітектури</h3>
+<table><thead><tr><th scope="col">Підхід</th><th scope="col">Що спільне</th><th scope="col">Що окреме</th></tr></thead><tbody><tr><td>KMP + нативний UI</td><td>Моделі, репозиторії, API, бізнес-логіка.</td><td>Android: Jetpack Compose; iOS: SwiftUI.</td></tr><tr><td>KMP + Compose Multiplatform</td><td>Логіка і значна частина інтерфейсу.</td><td>Дозволи, окремі системні API, підпис, інтеграція платформ.</td></tr></tbody></table>
+<p>Для першої практики обери спільний Compose UI. Це не означає, що на Windows можна запустити iOS Simulator.</p>
+<h3>2. Встановлення середовища</h3>
+<ol><li>Встанови актуальну Android Studio, Android SDK та JDK, сумісні з проєктом.</li><li>Відкрий Settings → Plugins → Marketplace, знайди Kotlin Multiplatform та встанови сумісну версію плагіна, якщо її ще немає. Перезапусти IDE.</li><li>Для iOS потрібен Mac із Xcode, завантажені Simulator runtimes та прийнята ліцензія Xcode. Перевір preflight checks у плагіні KMP.</li></ol>
+<h3>3. Створення проєкту</h3>
+<p>File → New → New Project → Kotlin Multiplatform (назва шаблону може залежати від версії Studio). Обери Android, iOS та спільний Compose UI. Якщо майстер відсутній, використай <a href="https://kmp.jetbrains.com/">Kotlin Multiplatform Wizard</a> і відкрий отриманий Gradle-проєкт. Дочекайся Gradle Sync.</p>
+<h3>4. Структура проєкту</h3>
+<table><thead><tr><th scope="col">Папка / модуль</th><th scope="col">Призначення</th></tr></thead><tbody><tr><td>commonMain</td><td>Спільний Kotlin-код, моделі, логіка, спільний Compose UI.</td></tr><tr><td>androidMain</td><td>Android-специфічна реалізація.</td></tr><tr><td>iosMain</td><td>iOS-специфічна реалізація.</td></tr><tr><td>commonTest</td><td>Тести спільного коду.</td></tr><tr><td>iosApp</td><td>Xcode-проєкт або iOS-обгортка.</td></tr><tr><td>androidApp / composeApp</td><td>Модуль запуску або спільний UI; фактичні назви залежать від шаблону.</td></tr></tbody></table>
+<p><code>expect</code> / <code>actual</code> — один зі способів описати спільний контракт і його платформні реалізації. Не використовуй Android SDK напряму у commonMain.</p>
+<h3>5. Вайбкодинг у KMP</h3>
+<div class="prompt"><div class="prompt-head"><h3>Промпт · спільний Compose-застосунок</h3><button class="copy" type="button" aria-label="Копіювати: Промпт · спільний Compose-застосунок">Копіювати</button></div><pre>У наявному Kotlin Multiplatform-проєкті створи українськомовний застосунок «Лічильник звичок» для Android та iOS. Спільний UI на Compose Multiplatform, стан і бізнес-логіка у commonMain. Додай список звичок, кнопку відмітки, прогрес і темну тему. Не використовуй Android-only API у commonMain. Для платформних можливостей використовуй сумісні бібліотеки або expect/actual. Не змінюй версії Gradle, Kotlin чи AGP без обґрунтування. Перевір доступні тести та Android-збірку.</pre></div>
+<h3>6. API та збереження</h3>
+<p>Для спільного HTTP-клієнта розглянь Ktor Client, для JSON — kotlinx.serialization, для асинхронних операцій — kotlinx.coroutines, для локальної бази — сумісну multiplatform-бібліотеку на кшталт Room або SQLDelight. Перевір підтримку всіх цільових платформ. Приватні ключі тримай на сервері, як у попередніх уроках.</p>
+<h3>7. Запуск і APK</h3>
+<p>У Run Configurations обери Android app та телефон/емулятор, натисни Run. У Windows можна переглянути Gradle-завдання:</p>
+<div class="prompt"><div class="prompt-head"><h3>Gradle · Windows PowerShell</h3><button class="copy" type="button" aria-label="Копіювати: Gradle · Windows PowerShell">Копіювати</button></div><pre>.\gradlew.bat projects
+.\gradlew.bat tasks --all</pre></div>
+<p>Виконай assembleDebug для фактичного Android application-модуля (наприклад, <code>.\gradlew.bat :androidApp:assembleDebug</code>, якщо він так називається). Для підписаного release APK використай Android Studio та <a href="#lesson-13">розділ 13</a>. Не підставляй назву модуля навмання.</p>
+<h3>8. iOS: симулятор, телефон, реліз</h3>
+<p>На macOS відкрий той самий репозиторій. Налаштуй iOS run configuration, вибери Simulator і натисни Run. Для фізичного iPhone налаштуй Team та signing у Xcode. Збірка iOS виконується інструментами Apple; можна також використовувати macOS CI з підписуванням. На Windows спільний код можна редагувати, але локально зібрати та запустити iOS-частину не можна.</p>
+<p>Для релізу відкрий iOS-проєкт у Xcode, налаштуй Bundle Identifier, версію, підпис та виконай Archive. Перевір TestFlight або інший дозволений спосіб встановлення.</p>
+<h3>9. Тарифи та ліміти</h3>
+<table><thead><tr><th scope="col">Компонент</th><th scope="col">Вартість / обмеження</th></tr></thead><tbody><tr><td>Kotlin, Compose Multiplatform, Android Studio</td><td>$0 за основні інструменти; локальні збірки не мають тарифної квоти.</td></tr><tr><td>Xcode</td><td>$0; необхідна сумісна macOS.</td></tr><tr><td>Mac або macOS CI</td><td>Власне обладнання або платний/квотований хмарний сервіс.</td></tr><tr><td>AI-агент</td><td>Тариф та ліміти обраного провайдера.</td></tr><tr><td>Публікація</td><td>Google Play $25 одноразово; Apple Developer Program $99/рік.</td></tr></tbody></table>
+<p>Платна підписка JetBrains не потрібна для цього навчального маршруту в Android Studio. Сумісність Gradle, Kotlin, AGP, плагіна KMP і Xcode важливіша за вибір найновіших версій.</p>
+<p class="sources"><b>Джерела</b> <a href="https://kotlinlang.org/docs/multiplatform/quickstart.html">KMP Quickstart</a> · <a href="https://kotlinlang.org/docs/multiplatform/build-and-run-kmp.html">Збірка і запуск</a> · <a href="https://kotlinlang.org/docs/multiplatform/faq.html">FAQ</a> · <a href="https://developer.android.com/kotlin/multiplatform">Android Developers</a></p>
+<h3>Практична робота</h3>
+<ul class="checks"><li><label><input type="checkbox" data-check="kmp-1"> Створено KMP-проєкт в Android Studio.</label></li><li><label><input type="checkbox" data-check="kmp-2"> Реалізовано спільну логіку та UI.</label></li><li><label><input type="checkbox" data-check="kmp-3"> Перевірено Android і отримано APK.</label></li><li><label><input type="checkbox" data-check="kmp-4"> За наявності Mac перевірено iOS; за його відсутності чесно позначено, що iOS не тестувався.</label></li></ul>
+<p><strong>Що здати:</strong> GitHub, Android APK, скриншот структури модулів та пояснення, що саме спільне між платформами.</p>
+<label class="donebox"><input type="checkbox" data-done="23"> Розділ пройдено</label>
+</article>
+<article id="lesson-24" class="lesson" aria-labelledby="title-24">
+<header class="lesson-header"><span class="lesson-number">24</span><h2 id="title-24">Нативна розробка iOS: Swift, SwiftUI та Xcode</h2><a class="anchor" href="#lesson-24" aria-label="Посилання на розділ 24">#</a></header>
+
+<p><strong>Окремий нативний шлях для Apple.</strong> Swift — мова програмування, SwiftUI — декларативний UI-фреймворк Apple, Xcode — IDE та інструментарій збірки. На відміну від Expo чи Flutter, цей проєкт орієнтований на Apple-платформи. Android-версія потребуватиме окремої реалізації або спільного модуля KMP.</p>
+<figure class="diagram"><svg viewBox="0 0 540 106" width="540" style="display:block;max-width:100%;height:auto" role="img" aria-labelledby="ios-diagram-title"><title id="ios-diagram-title">Промпт|Codex / AI → Swift + SwiftUI|Xcode на macOS → iPhone|Simulator · TestFlight</title><g fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"><rect x="4" y="8" width="160" height="88" rx="12"/><rect x="190" y="8" width="160" height="88" rx="12"/><rect x="376" y="8" width="160" height="88" rx="12"/></g><g stroke="var(--muted)" fill="none" stroke-width="2"><path d="M164 52h23m-7-5 7 5-7 5 M350 52h23m-7-5 7 5-7 5"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="84" y="48">Промпт</text><text x="84" y="67" font-size="12">Codex / AI</text><text x="270" y="48">Swift + SwiftUI</text><text x="270" y="67" font-size="12">Xcode на macOS</text><text x="456" y="48">iPhone</text><text x="456" y="67" font-size="12">Simulator · TestFlight</text></g></svg><figcaption>Від ідеї до результату: Промпт — Codex / AI → Swift + SwiftUI — Xcode на macOS → iPhone — Simulator · TestFlight.</figcaption></figure>
+<h3>1. Що потрібно для розробки</h3>
+<table><thead><tr><th scope="col">Ресурс</th><th scope="col">Обов’язковість</th></tr></thead><tbody><tr><td>Mac із сумісною macOS</td><td>Для локального Xcode, компіляції iOS, Simulator та налагодження. Mac mini, MacBook чи віддалений Mac.</td></tr><tr><td>Xcode</td><td>Безкоштовно з Mac App Store або Apple Developer. Версія має підтримувати цільову iOS.</td></tr><tr><td>Apple Account</td><td>Безкоштовно для початку, Personal Team та тестування на власному пристрої.</td></tr><tr><td>iPhone</td><td>Необов’язковий для Simulator, потрібний для реального тесту камери, датчиків, дозволів і продуктивності.</td></tr><tr><td>AI-агент</td><td>Codex, Claude Code або інший агент з доступом до файлів проєкту.</td></tr><tr><td>Apple Developer Program</td><td>Для стандартного TestFlight, App Store та розповсюдження через відповідні платні канали.</td></tr></tbody></table>
+<h3>2. Якщо є тільки Windows</h3>
+<p>Офіційного Xcode для Windows та локального iOS Simulator немає. На Windows можна писати Swift-код і працювати з Git, але Swift toolchain для Windows не надає iOS SDK чи SwiftUI runtime. Для нативної збірки використовуй віддалений Mac або сумісний macOS CI. Для початківця без Mac альтернативи — <a href="#lesson-19">Expo Go</a>, <a href="#lesson-20">FlutterFlow</a> чи <a href="#lesson-21">Rork</a>. Хмарний AI-сервіс не скасовує підписування Apple.</p>
+<h3>3. Встанови Xcode</h3>
+<ol><li>Відкрий <a href="https://developer.apple.com/xcode/">Xcode</a> та перевір вимоги macOS.</li><li>Встанови Xcode, відкрий його, погодься з ліцензією та завантаж iOS Simulator runtime через налаштування Components/Platforms, якщо потрібно.</li><li>У Xcode → Settings → Accounts додай Apple Account.</li><li>Переконайся, що Xcode відкривається, обрано необхідні інструменти та доступний симулятор.</li></ol>
+<div class="prompt"><div class="prompt-head"><h3>Перевірка Xcode · Terminal на Mac</h3><button class="copy" type="button" aria-label="Копіювати: Перевірка Xcode · Terminal на Mac">Копіювати</button></div><pre>xcodebuild -version
+xcode-select -p
+xcrun simctl list devices available</pre></div>
+<h3>4. Створи перший SwiftUI-проєкт</h3>
+<p>File → New → Project → iOS → App. Назва <code>MyTasks</code>, Interface: SwiftUI, Language: Swift. Задай унікальний Organization Identifier, вибери Team за потреби, збережи проєкт у локальній папці та відкрий цю папку в AI-агенті.</p>
+<table><thead><tr><th scope="col">Файл або поняття</th><th scope="col">Призначення</th></tr></thead><tbody><tr><td>MyTasksApp.swift</td><td>Точка входу, вікно та стартовий екран.</td></tr><tr><td>ContentView.swift</td><td>Основний SwiftUI-інтерфейс.</td></tr><tr><td>Assets.xcassets</td><td>Іконка, зображення, кольори.</td></tr><tr><td>Swift Package Manager</td><td>Підключення зовнішніх бібліотек.</td></tr><tr><td>Info.plist / target settings</td><td>Параметри, дозволи, системна конфігурація. Info.plist може генеруватися Xcode.</td></tr><tr><td>SwiftData / UserDefaults</td><td>Локальні дані та налаштування за відповідного сценарію.</td></tr></tbody></table>
+<h3>5. Створення застосунку за допомогою ШІ</h3>
+<div class="prompt"><div class="prompt-head"><h3>Промпт · SwiftUI</h3><button class="copy" type="button" aria-label="Копіювати: Промпт · SwiftUI">Копіювати</button></div><pre>У відкритому Xcode-проєкті створи українськомовний iOS-застосунок «Мої справи» на Swift і SwiftUI. Додай NavigationStack, список справ, форму створення, відмітку виконання, видалення, порожній стан, локальне збереження та темну тему. Підтримай Dynamic Type та VoiceOver. Не додавай платних SDK, не змінюй Bundle Identifier. Виконай доступну збірку й тести, поясни як запустити в Simulator.</pre></div>
+<p>Попроси агента дотримуватися мінімальної цільової версії iOS, не використовувати API, яких вона не підтримує, та не приховувати помилки компіляції.</p>
+<h3>6. Перегляд та тестування</h3>
+<p>Вибери iPhone Simulator у верхній панелі Xcode та натисни Run (Cmd+R). SwiftUI Preview зручний для окремого екрана, Simulator — для повних сценаріїв. Перевір клавіатуру, safe area, темну тему, різні розміри шрифту, збереження після перезапуску та помилки мережі. Для діагностики використовуй Xcode Console і текст першої помилки.</p>
+<h3>7. Встановлення на власний iPhone без App Store</h3>
+<ol><li>Підключи iPhone до Mac та підтвердь довіру. За потреби увімкни Developer Mode на телефоні.</li><li>У Target → Signing &amp; Capabilities вибери Automatically manage signing та свою Personal Team.</li><li>Встанови унікальний Bundle Identifier, вибери фізичний iPhone як Run Destination та натисни Run.</li><li>Якщо система попросить, підтвердь довіру до власного developer-підпису. Після завершення програма має власну іконку.</li></ol>
+<p>Безкоштовне підписування Personal Team обмежене в часі та можливостях. Профілі зазвичай діють 7 днів; після завершення строку потрібна повторна збірка / підпис. Це тестування на власних пристроях, а не спосіб масового поширення.</p>
+<h3>8. Робота з функціями iPhone</h3>
+<table><thead><tr><th scope="col">Apple-фреймворк</th><th scope="col">Приклад</th></tr></thead><tbody><tr><td>AVFoundation / PhotosUI</td><td>Камера, відео та вибір фото</td></tr><tr><td>Core Location</td><td>GPS</td></tr><tr><td>UserNotifications</td><td>Локальні та push-сповіщення</td></tr><tr><td>Core Motion</td><td>Датчики руху</td></tr><tr><td>SwiftData</td><td>Локальні моделі й дані</td></tr><tr><td>URLSession</td><td>HTTP-запити</td></tr><tr><td>LocalAuthentication</td><td>Біометрична перевірка</td></tr></tbody></table>
+<p>Використовуй потрібні дозволи та пояснення, тестуй відмову доступу. Для AI-запитів використовуй HTTPS API власного сервера; Keychain доречний для користувацьких токенів, але не робить вбудований універсальний секрет API безпечним.</p>
+<h3>9. Archive, TestFlight та App Store</h3>
+<ol><li>Вступи до Apple Developer Program або приєднайся до команди навчального закладу з належними правами.</li><li>Створи запис застосунку в <a href="https://appstoreconnect.apple.com/">App Store Connect</a>, узгодь Bundle ID, версію і build number.</li><li>У Xcode обери пристрій призначення для архівування та Product → Archive. У Organizer виконай Validate / Distribute App за обраним каналом.</li><li>Завантаж збірку в App Store Connect, налаштуй TestFlight, перевір запрошення та встановлення.</li><li>Для App Store підготуй скриншоти, метадані, privacy declarations, віковий рейтинг, контакти й надішли на App Review.</li></ol>
+<p><strong>IPA ≠ APK.</strong> Підписаний IPA можна встановити лише у відповідному дозволеному сценарії (TestFlight, App Store, Ad Hoc тощо). Наявність файла не означає можливість встановити його на будь-який iPhone. TestFlight-збірка зазвичай доступна для тестування до 90 днів.</p>
+<h3>10. Тарифи та ліміти</h3>
+<table><thead><tr><th scope="col">Інструмент / послуга</th><th scope="col">Ціна та обмеження</th></tr></thead><tbody><tr><td>Xcode, Swift, SwiftUI, Simulator</td><td>$0; потрібні сумісний Mac та місце для SDK.</td></tr><tr><td>Безкоштовний Apple Account / Personal Team</td><td>$0; обмежене тестування на власних пристроях, до 10 App IDs, які спливають через 7 днів; профілі також спливають через 7 днів.</td></tr><tr><td>Apple Developer Program</td><td>$99 на рік або локальний еквівалент; App Store, TestFlight, додаткові можливості.</td></tr><tr><td>Навчальний заклад</td><td>Акредитовані заклади можуть подати заявку на звільнення від внеску за умовами Apple.</td></tr><tr><td>Віддалений Mac, AI, backend</td><td>Окрема оплата та квоти за потреби.</td></tr></tbody></table>
+<p>Дані перевірено 22.12.2026. Для першого заняття з Mac не обов’язково купувати членство. Перед орендою Mac перевір доступ до Xcode, Simulator, підписування й правила зберігання облікових даних.</p>
+<p class="sources"><b>Джерела</b> <a href="https://developer.apple.com/xcode/">Xcode</a> · <a href="https://developer.apple.com/tutorials/swiftui">SwiftUI</a> · <a href="https://developer.apple.com/help/account/basics/about-your-developer-account">Free account та Personal Team</a> · <a href="https://developer.apple.com/programs/enroll/">Apple Developer Program</a> · <a href="https://developer.apple.com/testflight/">TestFlight</a> · <a href="https://developer.apple.com/app-store/review/guidelines/">App Review</a></p>
+<h3>Практична робота</h3>
+<ul class="checks"><li><label><input type="checkbox" data-check="ios-native-1"> Створено SwiftUI-проєкт або підготовлено його вихідний код.</label></li><li><label><input type="checkbox" data-check="ios-native-2"> Реалізовано мінімум два екрани та інтерактивність.</label></li><li><label><input type="checkbox" data-check="ios-native-3"> За наявності Mac перевірено Simulator або власний iPhone.</label></li><li><label><input type="checkbox" data-check="ios-native-4"> Задокументовано Bundle Identifier, спосіб підписування та обмеження поширення.</label></li></ul>
+<p><strong>Що здати:</strong> GitHub, відео або скриншоти реального запуску, короткий опис середовища. Якщо Mac недоступний, виконай альтернативний маршрут із розділу 19 або 21; не видавай вебмакет за запущений нативний SwiftUI-застосунок.</p>
+<label class="donebox"><input type="checkbox" data-done="24"> Розділ пройдено</label>
 </article>
         <h2 class="section-title" id="materials">Додаткові матеріали</h2>
         <article id="route" class="resource">
@@ -669,6 +882,11 @@ npx eas-cli@latest build --platform ios --profile production</pre></div>
 <li><a href="#lesson-17">Тестові канали та публікація · промпт у розділі 17</a></li>
 <li><a href="#lesson-18">Оновлення після релізу · промпт у розділі 18</a></li>
 <li><a href="#lesson-19">Expo Go та EAS Build · промпти у розділі 19</a></li>
+<li><a href="#lesson-20">FlutterFlow + AI · промпти у розділі 20</a></li>
+<li><a href="#lesson-21">Rork / Replit Agent · промпти у розділі 21</a></li>
+<li><a href="#lesson-22">Web + Capacitor · промпти у розділі 22</a></li>
+<li><a href="#lesson-23">Kotlin Multiplatform · промпти у розділі 23</a></li>
+<li><a href="#lesson-24">SwiftUI та Xcode · промпти у розділі 24</a></li>
 </ul></details>
 </article>
 <article id="glossary" class="resource"><h2>Глосарій</h2><dl class="definitions">
@@ -716,6 +934,17 @@ npx eas-cli@latest build --platform ios --profile production</pre></div>
 <dt>Fast Refresh</dt><dd>Механізм швидкого відображення змін коду під час розробки.</dd>
 <dt>EAS Build</dt><dd>Сервіс створення самостійних Android та iOS-збірок.</dd>
 <dt>IPA</dt><dd>Формат пакета застосунку iOS, поширення якого потребує відповідного підпису.</dd>
+<dt>Flutter / Dart</dt><dd>Кросплатформний UI-фреймворк і мова його застосунків.</dd>
+<dt>FlutterFlow</dt><dd>Візуальне та AI-середовище створення Flutter-проєктів.</dd>
+<dt>Rork / Replit Agent</dt><dd>AI-конструктори застосунків із генерацією коду та тестуванням.</dd>
+<dt>Capacitor</dt><dd>Нативний runtime для вебзастосунків із доступом до платформних API.</dd>
+<dt>WebView</dt><dd>Компонент для відображення вебінтерфейсу всередині мобільного застосунку.</dd>
+<dt>Kotlin Multiplatform</dt><dd>Технологія спільного Kotlin-коду для різних платформ.</dd>
+<dt>Compose Multiplatform</dt><dd>Фреймворк спільного декларативного UI.</dd>
+<dt>Swift / SwiftUI</dt><dd>Мова та декларативний UI-фреймворк Apple.</dd>
+<dt>Xcode</dt><dd>IDE Apple для розробки, тестування, підписування й архівування застосунків.</dd>
+<dt>TestFlight</dt><dd>Сервіс Apple для поширення тестових збірок.</dd>
+<dt>Personal Team</dt><dd>Безкоштовне підписування в Xcode для обмеженого тестування на власних пристроях.</dd>
 <dt>ANR / Android vitals</dt><dd>Стан «застосунок не відповідає» і розділ Play з показниками стабільності.</dd>
 <dt>D-U-N-S</dt><dd>Ідентифікатор організації, який використовують для перевірки акаунта.</dd>
 </dl></article>
@@ -744,6 +973,9 @@ npx eas-cli@latest build --platform ios --profile production</pre></div>
 <details id="faq-21"><summary>Скільки тестерів потрібно для нового особистого акаунта?</summary><p>Для акаунтів після 13.11.2023 потрібно щонайменше 12 учасників Closed testing з безперервним opt-in від 14 днів. <a href="#lesson-17">Тестові канали</a>.</p></details>
 <details id="faq-22"><summary>Чи є публікація з AI Studio готовим production-релізом?</summary><p>Документований потік AI Studio публікує у внутрішній тестовий канал. <a href="#lesson-17">Production у Play Console</a>.</p></details>
 <details id="faq-expo-metro"><summary>Чи треба постійно запускати Metro для Expo?</summary><p>Для локального перегляду в Expo Go — так. Самостійний APK із профілем preview та вбудованим кодом працює без Metro й комп’ютера. <a href="#lesson-19">Покрокова збірка</a>.</p></details>
+<details id="faq-flutterflow-free"><summary>Чи можна безкоштовно завантажити APK із FlutterFlow?</summary><p>Звичайний Free не включає завантаження APK або коду. Перевір Education або альтернативу Expo / Capacitor. <a href="#lesson-20">Тарифи FlutterFlow</a>.</p></details>
+<details id="faq-ios-windows"><summary>Чи можна розробляти для iOS на Windows?</summary><p>Так, можна створювати спільний код і використовувати хмарну збірку або віддалений Mac. Локальний Xcode та iOS Simulator потребують macOS. <a href="#lesson-24">Нативна iOS</a>.</p></details>
+<details id="faq-capacitor-server"><summary>Чи потрібний вебсервер для APK Capacitor?</summary><p>Ні, якщо статичний вебкод вбудовано в APK. Зовнішній backend потрібен лише для функцій, що до нього звертаються. <a href="#lesson-22">Збірка Capacitor</a>.</p></details>
 <details id="faq-23"><summary>Чому оновлення просить видалити стару версію?</summary><p>Перевір applicationId, версії і підписи. Видалення може стерти локальні справи. <a href="#lesson-18">Перевірка оновлення</a>.</p></details>
 </article>
       </div>
